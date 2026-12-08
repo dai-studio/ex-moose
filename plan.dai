@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dai="https://dai.studio/schema/dai/1.0" id="Definitions_plan" targetNamespace="https://dai.studio/workflow">
+  <bpmn:process id="Process_plan" name="Saddle Creek – Build Plan" isExecutable="false">
+    <bpmn:extensionElements>
+      <dai:workflowMeta description="Build plan for Saddle Creek, implementing design.dai. Work flows left to right. Milestone 1 (vertical slice) is P1–P8; Milestone 2 (full game) is P9–P14. Status lives in progress.dai." version="0.1.0">
+        <dai:taskTypeEntry type="dai.types.ai.context" stepType="context" description="Background knowledge, grounding data, or reference material that informs downstream steps. Does not produce output itself — it shapes how the AI reasons." />
+        <dai:taskTypeEntry type="dai.types.ai.rule" stepType="rule" description="A constraint, policy, or business rule the AI must respect and enforce throughout the workflow. Scope, priority, and enforcement level determine how strictly it applies." />
+      </dai:workflowMeta>
+    </bpmn:extensionElements>
+
+    <bpmn:task id="plan_rules" name="Plan Rules" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:content="design.dai is the source of truth. Every work item must trace back to a design card. Build in order: a step starts only after the steps before it work in the browser. Keep the game runnable after every step (npm run dev). Record status, decisions and deviations from the design in progress.dai." />
+
+    <!-- Milestone 1: vertical slice -->
+    <bpmn:task id="plan_p01" name="P1: Project Setup" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Design: Tech Stack, Low Polygon, Art Direction.&#10;Work: Vite + TypeScript + Three.js project. Renderer with sun, ambient light and fog. Low-poly helpers that build flat-shaded, non-indexed geometry with slight vertex jitter so facets read. Shared palette module.&#10;Done when: npm run dev shows a faceted test scene at 60 fps." />
+    <bpmn:task id="plan_p02" name="P2: Moose" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Design: The Moose, Movement and Controls.&#10;Work: A low-poly moose model (body, legs, head, dewlap, palmate antlers) with a walk cycle. A controller with momentum, a wide turning circle and a trot. Actions: grab/drag, antler swing, bellow, lower head. Keyboard and gamepad input.&#10;Done when: the moose walks, trots and performs every action in a test scene." />
+    <bpmn:task id="plan_p03" name="P3: World Physics and Objects" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Design: Objects, The Moose (size).&#10;Work: Lightweight custom physics with static box colliders and dynamic props that have gravity, friction and push-out. Three weight classes (small carry, medium drag, heavy push). Each prop has an owner and a home position. The antlers have their own hitbox that knocks props over.&#10;Done when: props can be carried, dragged, pushed and knocked off shelves." />
+    <bpmn:task id="plan_p04" name="P4: Human AI" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Design: Human AI, Tone, Cast.&#10;Work: Low-poly human figures. A finite-state machine with Routine, Alert, Shoo, Retrieve and Flee. Humans react to noise events and moved props, newest disturbance first. Speech-bubble barks.&#10;Done when: a test human follows a routine, investigates a knocked prop, returns it home, shoos the moose and flees from a bellow." />
+    <bpmn:task id="plan_p05" name="P5: Complaint Board and Levels" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Design: Complaint Board, Level Structure, Puzzle Pattern.&#10;Work: A Level interface (build, update, complaints, exit). An event bus for game events. A bulletin-board UI with a FILED stamp. The final complaint unlocks when the others are filed. Level transitions and a title screen.&#10;Done when: a level can be completed and the game moves to the next one." />
+    <bpmn:task id="plan_p06" name="P6: Camera and Audio" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Design: Camera, Audio.&#10;Work: A high third-person follow camera with limited orbit and automatic zoom. Procedural Web Audio for the bellow, hoof clops, bell, honk, stamp and barks. An adaptive western music loop that gets busier when humans chase the moose.&#10;Done when: the camera and sound respond to play." />
+    <bpmn:task id="plan_p07" name="P7: Level 0 – The Woods" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Design: Level 0: The Woods.&#10;Work: A forest clearing with a trail, a huckleberry bush, a trail map post, a hiker with trail mix, a log and the welcome sign. Four complaints plus the final one.&#10;Done when: the tutorial can be played start to finish and leads into Main Street." />
+    <bpmn:task id="plan_p08" name="P8: Level 1 – Main Street" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Design: Level 1: Main Street, Town, Cast.&#10;Work: A two-lane road with false-front storefronts and a boardwalk. Marge, Hank, the barber and customer, and Sheriff Dale. Six complaints including the newspaper-box pie trick, plus the stop-traffic final.&#10;Done when: Milestone 1 is complete and the vertical slice is playable." />
+
+    <!-- Milestone 2: full game -->
+    <bpmn:task id="plan_p09" name="P9: Level 2 – Gas Station and Motel" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Design: Level 2.&#10;Work: The pumps, mini-mart, motel, ice machine, pool, RV and tourists. The car-wash distraction for the jerky. The Room 7 check-in final." />
+    <bpmn:task id="plan_p10" name="P10: Level 3 – Feed Store and Ranch" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Design: Level 3.&#10;Work: The corral, horse, chicken coop with flocking chickens, gate, windmill tank and hay stack. The chicken distraction for the ribbon. The stall final." />
+    <bpmn:task id="plan_p11" name="P11: Level 4 – River Park" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Design: Level 4.&#10;Work: The river, which slows the moose, plus the bridge echo, canoes, barbecue and Lou. The canoe distraction. The legendary trout final." />
+    <bpmn:task id="plan_p12" name="P12: Level 5 – Saddle Creek Days" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Design: Level 5, Cast (characters remember the moose).&#10;Work: Main Street in parade dress with floats, the arena, the bandstand and the pie contest. Guarded routines. The Grand Marshal parade final." />
+    <bpmn:task id="plan_p13" name="P13: Moose Stash and Postgame" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Design: Moose Stash.&#10;Work: A hub scene that shows the trophies and saves progress in localStorage. Level select. Night versions of each level with bonus complaints." />
+    <bpmn:task id="plan_p14" name="P14: Polish and Playtest" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Work: Tuning, performance passes, accessibility (key remapping, reduced motion), bug fixing and a full playthrough." />
+
+    <bpmn:sequenceFlow id="f01" sourceRef="plan_p01" targetRef="plan_p02" />
+    <bpmn:sequenceFlow id="f02" sourceRef="plan_p02" targetRef="plan_p03" />
+    <bpmn:sequenceFlow id="f03" sourceRef="plan_p03" targetRef="plan_p04" />
+    <bpmn:sequenceFlow id="f04" sourceRef="plan_p04" targetRef="plan_p05" />
+    <bpmn:sequenceFlow id="f05" sourceRef="plan_p05" targetRef="plan_p06" />
+    <bpmn:sequenceFlow id="f06" sourceRef="plan_p06" targetRef="plan_p07" />
+    <bpmn:sequenceFlow id="f07" sourceRef="plan_p07" targetRef="plan_p08" />
+    <bpmn:sequenceFlow id="f08" sourceRef="plan_p08" targetRef="plan_p09" />
+    <bpmn:sequenceFlow id="f09" sourceRef="plan_p09" targetRef="plan_p10" />
+    <bpmn:sequenceFlow id="f10" sourceRef="plan_p10" targetRef="plan_p11" />
+    <bpmn:sequenceFlow id="f11" sourceRef="plan_p11" targetRef="plan_p12" />
+    <bpmn:sequenceFlow id="f12" sourceRef="plan_p12" targetRef="plan_p13" />
+    <bpmn:sequenceFlow id="f13" sourceRef="plan_p13" targetRef="plan_p14" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_plan">
+    <bpmndi:BPMNPlane id="BPMNPlane_plan" bpmnElement="Process_plan">
+      <bpmndi:BPMNShape id="plan_rules_di" bpmnElement="plan_rules"><dc:Bounds x="-91" y="-82" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="plan_p01_di" bpmnElement="plan_p01"><dc:Bounds x="-91" y="40" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="plan_p02_di" bpmnElement="plan_p02"><dc:Bounds x="49" y="40" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="plan_p03_di" bpmnElement="plan_p03"><dc:Bounds x="189" y="40" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="plan_p04_di" bpmnElement="plan_p04"><dc:Bounds x="329" y="40" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="plan_p05_di" bpmnElement="plan_p05"><dc:Bounds x="469" y="40" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="plan_p06_di" bpmnElement="plan_p06"><dc:Bounds x="609" y="40" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="plan_p07_di" bpmnElement="plan_p07"><dc:Bounds x="749" y="40" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="plan_p08_di" bpmnElement="plan_p08"><dc:Bounds x="889" y="40" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="plan_p09_di" bpmnElement="plan_p09"><dc:Bounds x="-91" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="plan_p10_di" bpmnElement="plan_p10"><dc:Bounds x="49" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="plan_p11_di" bpmnElement="plan_p11"><dc:Bounds x="189" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="plan_p12_di" bpmnElement="plan_p12"><dc:Bounds x="329" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="plan_p13_di" bpmnElement="plan_p13"><dc:Bounds x="469" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="plan_p14_di" bpmnElement="plan_p14"><dc:Bounds x="609" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f01_di" bpmnElement="f01"><di:waypoint x="9" y="80" /><di:waypoint x="49" y="80" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f02_di" bpmnElement="f02"><di:waypoint x="149" y="80" /><di:waypoint x="189" y="80" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f03_di" bpmnElement="f03"><di:waypoint x="289" y="80" /><di:waypoint x="329" y="80" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f04_di" bpmnElement="f04"><di:waypoint x="429" y="80" /><di:waypoint x="469" y="80" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f05_di" bpmnElement="f05"><di:waypoint x="569" y="80" /><di:waypoint x="609" y="80" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f06_di" bpmnElement="f06"><di:waypoint x="709" y="80" /><di:waypoint x="749" y="80" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f07_di" bpmnElement="f07"><di:waypoint x="849" y="80" /><di:waypoint x="889" y="80" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f08_di" bpmnElement="f08"><di:waypoint x="939" y="120" /><di:waypoint x="939" y="150" /><di:waypoint x="-41" y="150" /><di:waypoint x="-41" y="180" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f09_di" bpmnElement="f09"><di:waypoint x="9" y="220" /><di:waypoint x="49" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10"><di:waypoint x="149" y="220" /><di:waypoint x="189" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11"><di:waypoint x="289" y="220" /><di:waypoint x="329" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12"><di:waypoint x="429" y="220" /><di:waypoint x="469" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f13_di" bpmnElement="f13"><di:waypoint x="569" y="220" /><di:waypoint x="609" y="220" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

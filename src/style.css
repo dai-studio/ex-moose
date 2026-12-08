@@ -1,0 +1,92 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #9ccbe8; font-family: Georgia, 'Times New Roman', serif; user-select: none; }
+#app { position: fixed; inset: 0; }
+canvas { display: block; }
+#ui { position: fixed; inset: 0; pointer-events: none; }
+.hidden { display: none !important; }
+
+/* ---------- complaint board ---------- */
+.board {
+  position: absolute; top: 16px; right: 16px; width: 290px; max-height: calc(100vh - 80px);
+  background: #8a6440; border: 10px solid #5a3f28; border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35), inset 0 0 40px rgba(0,0,0,.25);
+  padding: 10px 10px 6px; overflow: hidden; transition: transform .35s ease;
+  background-image: radial-gradient(rgba(0,0,0,.12) 1px, transparent 1px); background-size: 6px 6px;
+}
+.board.collapsed { transform: translateX(calc(100% - 46px)); }
+.board-head { color: #f3e8cf; font-weight: bold; text-align: center; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; text-shadow: 0 1px 0 #3a281c; }
+.board-head small { display: block; font-size: 15px; letter-spacing: 0; text-transform: none; font-style: italic; margin-top: 2px; color: #ffe9a8; }
+.board-list { display: flex; flex-direction: column; gap: 8px; }
+.board-foot { color: #e7d6b5; opacity: .7; font-size: 11px; text-align: right; margin-top: 6px; }
+.note {
+  position: relative; background: #f4ecd6; padding: 9px 12px 7px; transform: rotate(var(--tilt));
+  box-shadow: 0 2px 5px rgba(0,0,0,.3); color: #2a2724; font-size: 14px; line-height: 1.25;
+}
+.note:nth-child(3n) { background: #f0e3b8; }
+.note:nth-child(3n+1) { background: #ece9df; }
+.note.final { background: #f6d9a6; border: 2px dashed #a4452c; font-weight: bold; }
+.note.reveal { animation: reveal .7s ease; }
+.pin { position: absolute; top: -4px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: #a4452c; box-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.note-author { font-style: italic; font-size: 12px; color: #6b5a45; text-align: right; margin-top: 3px; }
+.stamp {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%) rotate(-14deg) scale(2.4); opacity: 0;
+  color: #b3261e; border: 3px solid #b3261e; padding: 1px 7px; font-weight: bold; font-family: 'Courier New', monospace; letter-spacing: .1em;
+  font-size: 15px; transition: transform .25s cubic-bezier(.3,1.6,.6,1), opacity .2s;
+}
+.note.filed .stamp { opacity: .85; transform: translateY(-50%) rotate(-14deg) scale(1); }
+.note.filed .note-text { color: #7a6f63; }
+@keyframes reveal { from { transform: scale(.2) rotate(20deg); opacity: 0; } to { transform: rotate(var(--tilt)); opacity: 1; } }
+
+/* ---------- bubbles / hud ---------- */
+.bubble {
+  position: absolute; transform: translate(-50%, -100%); background: #fffaf0; color: #2a2724; padding: 5px 10px; border-radius: 12px;
+  font-size: 15px; font-weight: bold; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.3);
+}
+.bubble::after { content: ''; position: absolute; left: 50%; bottom: -7px; margin-left: -6px; border: 7px solid transparent; border-top-color: #fffaf0; border-bottom: 0; }
+.prompt {
+  position: absolute; bottom: 64px; left: 50%; transform: translateX(-50%); background: rgba(42,39,36,.75); color: #fff6df;
+  padding: 7px 16px; border-radius: 18px; font-size: 16px; transition: opacity .2s; opacity: 0;
+}
+.hint {
+  position: absolute; top: 18px; left: 50%; transform: translate(-50%, -140%); max-width: 560px; text-align: center;
+  background: #f4ecd6; color: #2a2724; border: 3px solid #5a3f28; padding: 10px 18px; border-radius: 6px; font-size: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3); transition: transform .4s ease;
+}
+.hint.show { transform: translate(-50%, 0); }
+.controls {
+  position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); color: #fff6df; font-size: 13px;
+  background: rgba(42,39,36,.55); padding: 6px 14px; border-radius: 14px; white-space: nowrap;
+}
+.controls b { color: #ffd27a; }
+.level-name { position: absolute; top: 30%; left: 0; right: 0; text-align: center; color: #fffaf0; opacity: 0; text-shadow: 0 3px 10px rgba(0,0,0,.45); }
+.level-name.show { animation: lname 4.5s ease forwards; }
+.ln-title { font-size: 56px; font-weight: bold; letter-spacing: .02em; }
+.ln-sub { font-size: 22px; font-style: italic; }
+@keyframes lname { 0% { opacity: 0; transform: translateY(12px); } 15%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* ---------- cards (title, pause, level complete) ---------- */
+.card {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: auto;
+  background: radial-gradient(ellipse at center, rgba(42,39,36,.35), rgba(42,39,36,.75));
+}
+.card-inner {
+  background: #f4ecd6; border: 12px solid #5a3f28; padding: 30px 46px; max-width: 620px; text-align: center; color: #2a2724;
+  box-shadow: 0 14px 40px rgba(0,0,0,.45); transform: rotate(-1deg);
+}
+.card h1 { font-size: 64px; margin: 0; color: #a4452c; letter-spacing: .03em; text-shadow: 2px 2px 0 #d9a33a; }
+.card h2 { font-size: 30px; margin: 0 0 8px; color: #a4452c; }
+.card p { font-size: 17px; line-height: 1.45; margin: 10px 0; }
+.card .tag { font-style: italic; color: #6b5a45; font-size: 19px; margin-top: 4px; }
+.card .keys { display: grid; grid-template-columns: auto auto; gap: 4px 18px; text-align: left; margin: 16px auto; width: max-content; font-size: 15px; }
+.card .keys b { color: #a4452c; }
+.card .go { margin-top: 18px; font-size: 20px; font-weight: bold; color: #2f4a35; animation: blink 1.4s infinite; }
+.card button {
+  font-family: inherit; font-size: 17px; margin: 6px; padding: 8px 18px; background: #a4452c; color: #fff6df; border: 0; border-radius: 4px; cursor: pointer;
+}
+.card button.alt { background: #5a3f28; }
+@keyframes blink { 50% { opacity: .35; } }
+.fade { position: absolute; inset: 0; background: #2a2724; opacity: 0; transition: opacity .8s; pointer-events: none; }
+.fade.on { opacity: 1; }
+
+.camflash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.camflash.on { animation: camflash .45s ease-out; }
+@keyframes camflash { 0% { opacity: .55; } 100% { opacity: 0; } }

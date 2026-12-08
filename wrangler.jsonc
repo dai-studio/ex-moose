@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Saddle Creek: a static Vite build served as Workers Static Assets (no Worker script).
+  "name": "saddle-creek",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    // `npm run build` writes the game here.
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    // Requires the dai.studio zone in the same Cloudflare account; Cloudflare creates the DNS record and certificate.
+    { "pattern": "moose.by.dai.studio", "custom_domain": true }
+  ],
+  // Don't also publish on *.workers.dev or preview URLs.
+  "workers_dev": false,
+  "preview_urls": false
+}
