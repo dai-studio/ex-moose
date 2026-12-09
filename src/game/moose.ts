@@ -48,6 +48,8 @@ export class Moose {
   worn: Prop[] = [];
   prompt = '';
   frozen = false;
+  /** Terrain speed multiplier (e.g. wading); levels set it every frame. */
+  speedScale = 1;
   /** 0..1: lying down (head lowered and standing still for a moment). */
   restAmt = 0;
   private stillT = 0;
@@ -149,6 +151,7 @@ export class Moose {
 
   /** Forget carried items (level load). */
   resetCarry() {
+    this.speedScale = 1;
     this.holding = null;
     this.dragging = null;
     this.worn = [];
@@ -183,6 +186,7 @@ export class Moose {
     this.trotting = inp.trot && mag > 0.1 && !this.headLowered && !this.dragging;
     let maxSpeed = this.headLowered ? 1.1 : this.trotting ? 5.2 : 2.4;
     if (this.dragging) maxSpeed *= 0.55;
+    maxSpeed *= this.speedScale;
     let desired = 0;
     const prevYaw = this.yaw;
     if (mag > 0.1) {
@@ -452,12 +456,23 @@ export class Moose {
   grabCandidate(reach: THREE.Vector3): Prop | null {
     let best: Prop | null = null, bd = 1e9;
     for (const p of this.world.props) {
-      if (p.removed || p.heldBy || p.weight === 'heavy' || p.data.noGrab) continue;
+      if (p.removed || p.heldBy || p.stashed || p.weight === 'heavy' || p.data.noGrab) continue;
       if (p.pos.y > this.pos.y + 3.0) continue;
       const d = Math.hypot(p.pos.x - reach.x, p.pos.z - reach.z) - p.radius;
       if (d < 1.0 && d < bd) { bd = d; best = p; }
     }
     return best;
+  }
+
+  /** Put a small prop straight into the moose's mouth (scripted catches). */
+  take(p: Prop) {
+    if (this.holding) this.drop();
+    p.vel.set(0, 0, 0);
+    p.everHeldByMoose = true;
+    p.heldBy = 'moose';
+    this.holding = p;
+    this.world.audio?.pop();
+    this.world.events.emit('grab', { prop: p });
   }
 
   drop() {

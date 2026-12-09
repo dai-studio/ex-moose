@@ -48,6 +48,8 @@ export interface HumanOpts {
   barks?: Partial<Record<'alert' | 'shoo' | 'flee' | 'retrieve' | 'snatch' | 'giveBack' | 'restore' | 'calm', string[]>>;
   /** Will not flee or shoo (e.g. seated customer). */
   passive?: boolean;
+  /** Never flees (e.g. a fisherman who will not leave the river). */
+  stoic?: boolean;
 }
 
 const DEFAULT_BARKS = {
@@ -81,6 +83,7 @@ export class Human {
   sight: number;
   voice: number;
   passive: boolean;
+  stoic: boolean;
   barks: typeof DEFAULT_BARKS;
   anim: RoutineStep['anim'] = 'idle';
   stateT = 0;
@@ -111,6 +114,7 @@ export class Human {
     this.sight = o.sight ?? 11;
     this.voice = o.voice ?? 220;
     this.passive = o.passive ?? false;
+    this.stoic = o.stoic ?? false;
     this.barks = { ...DEFAULT_BARKS, ...o.barks } as typeof DEFAULT_BARKS;
     this.build(o.look);
   }
@@ -213,7 +217,7 @@ export class Human {
   }
 
   flee() {
-    if (this.passive || this.state === 'script') return;
+    if (this.passive || this.stoic || this.state === 'script') return;
     if (this.state !== 'flee') this.say('flee', true);
     this.dropHeld();
     this.setState('flee');

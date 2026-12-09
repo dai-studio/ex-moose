@@ -75,14 +75,15 @@
    "id": "prog_p11",
    "plan": "plan_p11",
    "name": "P11: Level 4 \u2013 River Park",
-   "status": "todo",
-   "notes": "Next up: River Park."
+   "status": "done",
+   "notes": "River Park: a river that slows the moose (deep pool slower still) and carries loose props downstream; the old bridge; a gazebo; barbecue and picnic; River Rentals with a dock and three canoes; Lou, Gary, Ray and Pam. Verified headless in Chrome: bellow at Ray so he drops the hot dog; drag the picnic blanket into the river; bellow under the bridge for the echo; capsize a canoe on the grass; push a canoe into the river so Gary yells and Lou wades out after it, which puts his lucky hat back on the stump; grab Lou's line and circle the gazebo with it. For the final, hold C in the deep pool to catch the legendary trout, then carry it past Lou. The Ranch now hands off to River Park; Woods, Main Street, Gas Station and Ranch regression-tested; production build passes."
   },
   {
    "id": "prog_p12",
    "plan": "plan_p12",
    "name": "P12: Level 5 \u2013 Saddle Creek Days",
-   "status": "todo"
+   "status": "todo",
+   "notes": "Next up: Saddle Creek Days."
   },
   {
    "id": "prog_p13",
@@ -115,7 +116,12 @@
   "Animals use a lightweight steering model inside the level, not the human state machine: chickens flock, avoid each other and scatter from the moose; Duchess wanders the corral and bolts when the moose comes near or bellows.",
   "The gate puzzle triggers from Wes's movement goal: if the gate is shut and his routine or script target is on the other side of the corral fence, he is 'locked' and spends about 6s fumbling with the latch.",
   "False-front facades on hollow buildings now start at the roofline so they no longer cover doors. Solid buildings keep the full-height facade.",
-  "Passive NPCs collide with the world while running a script, so the buyer walks around the tractor instead of through it."
+  "Passive NPCs collide with the world while running a script, so the buyer walks around the tractor instead of through it.",
+  "Lou is 'stoic', a new human option: he never flees, so the only way to get him out of the river is the runaway-canoe script.",
+  "The river is a current zone: any loose prop in it drifts downstream. Canoes snag on reeds at the east edge, and anything else floats out of the level.",
+  "Wading sets a per-frame moose.speedScale (0.6 in the river, 0.4 in the deep pool), reset on level load.",
+  "Stashed items can no longer be grabbed, so a safe spot can be in reach, such as Lou's hat on his head.",
+  "The line tangle is measured as the winding angle of the moose around the gazebo while it carries the lure. One full loop files it."
  ],
  "log": [
   "2026-12-08: Created plan.dai and progress.dai from design.dai.",
@@ -124,6 +130,7 @@
   "2026-12-08: P8 done. Milestone 1 (vertical slice: Woods + Main Street) is complete and playable at npm run dev.",
   "2026-12-08: Progress tooling moved to tools/ (progress.json is the state; tools/progress.py updates it and regenerates progress.dai).",
   "2026-12-08: P9 done. Gas Station and Motel is playable as level 3 of 3. The Chrome extension disconnected, so tests now run headless through puppeteer-core with the local Chrome.",
-  "2026-12-08: P10 done. The Ranch is playable as level 4 of 4. Added farm sounds (squeak, neigh, cluck), a fence height option, and a level debug() hook for headless tests."
+  "2026-12-08: P10 done. The Ranch is playable as level 4 of 4. Added farm sounds (squeak, neigh, cluck), a fence height option, and a level debug() hook for headless tests.",
+  "2026-12-08: P11 done. River Park is playable as level 5 of 5. Added audio.echo() and moose.take() (used for the trout catch)."
  ]
 }

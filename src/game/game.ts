@@ -137,7 +137,7 @@ export class Game {
         <div class="tag">${this.level!.title}: ${this.level!.subtitle}</div>
         <p>Time in town: ${mins}:${String(secs).padStart(2, '0')}</p>
         ${trophy}
-        ${last ? '<p>That\'s as far as Saddle Creek goes for now. The river park and Saddle Creek Days are still to come.</p>' : ''}
+        ${last ? '<p>That\'s as far as Saddle Creek goes for now. Saddle Creek Days is still to come.</p>' : ''}
         <div class="go">${last ? 'Press Enter to play again' : 'Press Enter to keep wandering'}</div>
       </div>`);
     }, 1400);

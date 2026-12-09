@@ -84,9 +84,9 @@ export class Audio {
   }
 
   // ---------- sound effects ----------
-  bellow() {
+  bellow(vol = 0.7, delay = 0) {
     if (!this.ctx) return;
-    const ctx = this.ctx, t = this.t;
+    const ctx = this.ctx, t = this.t + delay;
     const o = ctx.createOscillator();
     o.type = 'sawtooth';
     o.frequency.setValueAtTime(95, t);
@@ -105,15 +105,15 @@ export class Audio {
     f.Q.value = 4;
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.7, t + 0.15);
-    g.gain.setValueAtTime(0.7, t + 0.9);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.15);
+    g.gain.setValueAtTime(vol, t + 0.9);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
     o.connect(f).connect(g).connect(this.sfx);
     o.start(t);
     lfo.start(t);
     o.stop(t + 1.5);
     lfo.stop(t + 1.5);
-    this.noise(t, 1.2, 0.08, 'bandpass', 400, 0.7);
+    this.noise(t, 1.2, 0.08 * vol / 0.7, 'bandpass', 400, 0.7);
   }
 
   clop(wood: boolean, trot: boolean) {
@@ -179,6 +179,12 @@ export class Audio {
   splash() {
     if (!this.ctx) return;
     this.noise(this.t, 0.5, 0.3, 'lowpass', 2000, 0.5);
+  }
+
+  /** The bellow comes back off the bridge, twice. */
+  echo() {
+    this.bellow(0.32, 0.5);
+    this.bellow(0.14, 1.05);
   }
 
   squeak() {
