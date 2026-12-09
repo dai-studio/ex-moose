@@ -526,7 +526,7 @@ export function makeRanch(): Level {
           buyer.script = (h, sdt) => {
             if (finalStage === 1) {
               // along the lane, then up to the gate (clear of the tractor)
-              if (h.pos.x < GATE_X - 1.2) h.scriptMove(GATE_X - 1, 1, sdt, 2.4);
+              if (!h.data.atLane) h.data.atLane = h.scriptMove(GATE_X - 1, 1, sdt, 2.4);
               else h.scriptMove(GATE_X - 1, 3.2, sdt, 2.2);
             }
             else h.scriptMove(GATE_X - 1.4, 18.6, sdt, 1.8);

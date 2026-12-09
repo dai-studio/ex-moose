@@ -113,6 +113,7 @@ export class Game {
     level.build(this.ctx);
     const [x, z, yaw] = level.spawn;
     this.moose.resetCarry();
+    this.audio.parade = false;
     this.moose.place(x, z, yaw);
     this.moose.frozen = false;
     this.moose.addTo(this.world.root);
@@ -137,7 +138,7 @@ export class Game {
         <div class="tag">${this.level!.title}: ${this.level!.subtitle}</div>
         <p>Time in town: ${mins}:${String(secs).padStart(2, '0')}</p>
         ${trophy}
-        ${last ? '<p>That\'s as far as Saddle Creek goes for now. Saddle Creek Days is still to come.</p>' : ''}
+        ${last ? '<p>Saddle Creek will never be the same. Thanks for playing!</p>' : ''}
         <div class="go">${last ? 'Press Enter to play again' : 'Press Enter to keep wandering'}</div>
       </div>`);
     }, 1400);

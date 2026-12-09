@@ -82,14 +82,15 @@
    "id": "prog_p12",
    "plan": "plan_p12",
    "name": "P12: Level 5 \u2013 Saddle Creek Days",
-   "status": "todo",
-   "notes": "Next up: Saddle Creek Days."
+   "status": "done",
+   "notes": "Saddle Creek Days (finale): Main Street in parade dress with bunting and storefronts; on the south side, Mayor Bev's bandstand, the pie-contest tent with an entries table and a judges' table, a calf pen, and a rodeo arena with Buckles the clown; parade floats at the east end. Every returning character has a 'remembers the moose' line and larger guard radii. Verified headless in Chrome: open the calf pen when Wes goes to help in the arena, and the calves stampede into the pie tent; Marge leaves her pie to shoo them, and Wes and Buckles go lasso them; put Marge's pie on the judges' table, which brings Mayor Bev and Sheriff Dale over; with them gone, take the sash from the bandstand; tip the clown's barrel; bellow during the speech; knock over Hank's paint cans and climb onto a float while he tidies; bellow at Rosa so she drops the cowboy hat. For the final, wear the sash and the hat to the start line: all 13 townsfolk fall in behind, the floats roll along at the back, and reaching the bandstand brings confetti. The River Park now hands off to Saddle Creek Days; all six levels regression-tested; production build passes."
   },
   {
    "id": "prog_p13",
    "plan": "plan_p13",
    "name": "P13: Moose Stash and Postgame",
-   "status": "todo"
+   "status": "todo",
+   "notes": "Next up: the Moose Stash and postgame."
   },
   {
    "id": "prog_p14",
@@ -121,7 +122,13 @@
   "The river is a current zone: any loose prop in it drifts downstream. Canoes snag on reeds at the east edge, and anything else floats out of the level.",
   "Wading sets a per-frame moose.speedScale (0.6 in the river, 0.4 in the deep pool), reset on level load.",
   "Stashed items can no longer be grabbed, so a safe spot can be in reach, such as Lou's hat on his head.",
-  "The line tangle is measured as the winding angle of the moose around the gazebo while it carries the lure. One full loop files it."
+  "The line tangle is measured as the winding angle of the moose around the gazebo while it carries the lure. One full loop files it.",
+  "The finale chains its distractions: the calves pull Marge away (pie), the pie win pulls Bev and Dale away (sash). One action unlocks the next, so the level plays as a sequence of setups.",
+  "Stashed items are immune to knocks. Before this, the moose's body brushing a table un-stashed the item, which skipped the guard puzzle.",
+  "A guard's hiding spot must sit on a surface, never inside a collider. The physics pushes props out of colliders, which un-stashes them.",
+  "Lassoing a calf takes about 3s of close pursuit, so the round-up lasts long enough to leave a real distraction window.",
+  "Parade floats have 0.3 m decks with no ramp. The moose's surface step lags, so it walked through a ramp-and-deck setup.",
+  "Parade followers speed up to as much as 5.8 m/s and march in three columns, so a trotting moose doesn't leave the town behind."
  ],
  "log": [
   "2026-12-08: Created plan.dai and progress.dai from design.dai.",
@@ -131,6 +138,7 @@
   "2026-12-08: Progress tooling moved to tools/ (progress.json is the state; tools/progress.py updates it and regenerates progress.dai).",
   "2026-12-08: P9 done. Gas Station and Motel is playable as level 3 of 3. The Chrome extension disconnected, so tests now run headless through puppeteer-core with the local Chrome.",
   "2026-12-08: P10 done. The Ranch is playable as level 4 of 4. Added farm sounds (squeak, neigh, cluck), a fence height option, and a level debug() hook for headless tests.",
-  "2026-12-08: P11 done. River Park is playable as level 5 of 5. Added audio.echo() and moose.take() (used for the trout catch)."
+  "2026-12-08: P11 done. River Park is playable as level 5 of 5. Added audio.echo() and moose.take() (used for the trout catch).",
+  "2026-12-08: P12 done. All five town levels plus the Woods prologue are playable. Added a parade march mode to the music, a stoic option for humans, and a fix for a flaky Ranch buyer route."
  ]
 }

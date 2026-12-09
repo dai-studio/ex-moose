@@ -346,7 +346,7 @@ export class World {
 
   /** Knock a prop: impulse plus tip if knockable. */
   knock(p: Prop, impulse: THREE.Vector3) {
-    if (p.heldBy || p.removed) return;
+    if (p.heldBy || p.removed || p.stashed) return;
     if (this.time - p.lastKnock < 0.35) return;
     p.lastKnock = this.time;
     const massScale = p.weight === 'small' ? 1 : p.weight === 'medium' ? 0.55 : 0.25;

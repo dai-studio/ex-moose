@@ -13,6 +13,8 @@ export class Audio {
   intensity = 0; // 0..1 target
   private level = 0; // smoothed
   musicOn = true;
+  /** Marching-band mode for the parade. */
+  parade = false;
   muted = false;
 
   /** Must be called from a user gesture. */
@@ -293,7 +295,7 @@ export class Audio {
   update(dt: number) {
     if (!this.ctx || !this.musicOn) return;
     this.level += (this.intensity - this.level) * Math.min(1, dt * 0.8);
-    const bpm = 96 + this.level * 34;
+    const bpm = this.parade ? 116 : 96 + this.level * 34;
     const spb = 60 / bpm / 2; // eighth notes
     while (this.nextBeat < this.t + 0.2) {
       this.scheduleBeat(this.nextBeat, this.beat);
@@ -307,6 +309,19 @@ export class Audio {
     const step = n % 8;
     const ch = this.chords[bar];
     const L = this.level;
+    if (this.parade) {
+      // bass drum, snare with a roll into the bar, oom-pah tuba and a brass line
+      if (step === 0 || step === 4) {
+        const o = this.osc('sine', 70, t, 0.25, 0.6, this.music, 0.002);
+        o.frequency.exponentialRampToValueAtTime(40, t + 0.2);
+      }
+      if (step === 2 || step === 6) this.noise(t, 0.12, 0.12, 'highpass', 1800, 0.7, this.music);
+      if (step === 7) for (let i = 0; i < 3; i++) this.noise(t + i * 0.05, 0.05, 0.06, 'highpass', 2200, 0.7, this.music);
+      if (step % 2 === 0) this.osc('triangle', (step % 4 === 0 ? ch[0] : ch[2]) / 2, t, 0.22, 0.3, this.music);
+      const tune = [ch[2], ch[2], ch[1], ch[2], ch[0] * 2, ch[2], ch[1], ch[0]];
+      if (step !== 7) this.osc('square', tune[step] * 2, t, step % 2 ? 0.14 : 0.24, 0.05, this.music, 0.01);
+      return;
+    }
     // bass on 1 and 5 (root, fifth), walking on 7 when busy
     if (step === 0) this.osc('triangle', ch[0] / 2, t, 0.35, 0.35, this.music);
     if (step === 4) this.osc('triangle', ch[2] / 2, t, 0.35, 0.3, this.music);
