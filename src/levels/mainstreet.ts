@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { box, cyl, group, ico, rng } from '../engine/lowpoly';
+import { asset, box, cyl, group, ico, rng } from '../engine/lowpoly';
 import { C } from '../engine/palette';
 import { addHuman, type Human } from '../game/human';
 import { Traffic } from '../game/traffic';
@@ -118,7 +118,7 @@ export function makeMainStreet(): Level {
       // barber pole
       const pole = group(cyl(0.12, 0.12, 1.3, 8, C.snow, [0, 2.2, 0]), cyl(0.125, 0.125, 0.18, 8, C.red, [0, 2.0, 0]), cyl(0.125, 0.125, 0.18, 8, C.denim, [0, 2.45, 0]), ico(0.15, 0, C.snow, [0, 2.95, 0]));
       pole.position.set(6.6, 0, 6.1);
-      w.root.add(pole);
+      w.root.add(asset(pole, 'Barber pole', 'structure'));
       // barrels for mischief
       const barrel = () => group(cyl(0.38, 0.38, 1.0, 8, C.wood, [0, 0.5, 0], undefined, 0.02), cyl(0.4, 0.4, 0.08, 8, C.black, [0, 0.25, 0]), cyl(0.4, 0.4, 0.08, 8, C.black, [0, 0.75, 0]));
       for (const [x, z] of [[-33, 5.5], [2.8, 5.6], [-11, -5.6], [5.5, -5.6], [31, 5.5]]) w.addProp(barrel(), x, 0.15, z, { name: 'barrel', weight: 'medium', radius: 0.4, height: 1.0, knockable: true });

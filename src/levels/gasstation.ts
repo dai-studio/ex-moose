@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { box, cone, cyl, group, ico, mesh, rng } from '../engine/lowpoly';
+import { asset, box, cone, cyl, group, ico, mesh, rng } from '../engine/lowpoly';
 import { C } from '../engine/palette';
 import { addHuman, type Human } from '../game/human';
 import type { Level, LevelCtx } from '../game/level';
@@ -106,7 +106,7 @@ export function makeGasStation(): Level {
 
       // ---- Gas-N-Go: forecourt, pumps, mini-mart ----
       for (const x of [-25, -19]) {
-        w.root.add(group(box(0.9, 1.8, 0.6, C.red, [0, 0.9, 0], undefined, 0.02), box(0.6, 0.4, 0.05, C.glass, [0, 1.35, 0.31]), cyl(0.04, 0.04, 1, 4, C.black, [0.5, 0.9, 0])).translateX(x).translateZ(12));
+        w.root.add(asset(group(box(0.9, 1.8, 0.6, C.red, [0, 0.9, 0], undefined, 0.02), box(0.6, 0.4, 0.05, C.glass, [0, 1.35, 0.31]), cyl(0.04, 0.04, 1, 4, C.black, [0.5, 0.9, 0])).translateX(x).translateZ(12), 'Fuel pump', 'structure'));
         w.addBox(x, 12, 1, 0.7, 1.8);
       }
       const gsign = group(cyl(0.2, 0.2, 7, 6, C.stoneDark, [0, 3.5, 0]), box(3.4, 2, 0.52, C.red, [0, 7.4, 0]));
@@ -115,7 +115,7 @@ export function makeGasStation(): Level {
       gst.rotation.y = Math.PI;
       gsign.add(gst);
       gsign.position.set(-34, 0, 6);
-      w.root.add(gsign);
+      w.root.add(asset(gsign, 'Gas-N-Go pole sign', 'structure'));
       w.addCircle(-34, 6, 0.25, 7);
 
       shop(w, { x0: -31, x1: -13, front: 19, depth: 9, dir: 1, height: 4.2, color: C.snow, trim: C.red, name: 'Gas-N-Go', doors: [[-15.5, 2.6]], windows: [[-27.5, 3.2], [-22, 2.2]], signColor: '#f6d9a6' });
@@ -132,7 +132,7 @@ export function makeGasStation(): Level {
         box(0.06, 0.5, 0.14, C.stone, [-0.12, 1.2, 0]), box(0.06, 0.5, 0.14, C.stone, [0.12, 1.2, 0]),
       );
       storeDoor.position.set(-15.5, 0, 19.15);
-      w.root.add(storeDoor);
+      w.root.add(asset(storeDoor, 'Gas-N-Go double doors', 'structure'));
       const nomoose = sign(['NO MOOSE'], 0.8, 0.26, '#f4ecd6', '#c0392b', 'bold 90px Georgia');
       nomoose.position.set(0, 0.2, -0.1);
       nomoose.rotation.y = Math.PI;
@@ -186,10 +186,10 @@ export function makeGasStation(): Level {
       for (const x of [-7.2, -2.8]) {
         const br = group(cyl(0.7, 0.7, 3.2, 8, C.denim, [0, 0, 0], undefined, 0.15), cyl(0.08, 0.08, 3.6, 4, C.stone, [0, 0, 0]));
         br.position.set(x, 1.9, 17);
-        w.root.add(br);
+        w.root.add(asset(br, 'Car wash brush', 'structure'));
         brushes.push(br);
       }
-      w.root.add(group(box(0.3, 1.1, 0.3, C.stoneDark, [0, 0.55, 0]), cyl(0.18, 0.18, 0.15, 8, C.red, [0, 1.15, 0]), box(0.5, 0.3, 0.05, C.mustard, [0, 0.8, -0.16])).translateX(0.4).translateZ(10));
+      w.root.add(asset(group(box(0.3, 1.1, 0.3, C.stoneDark, [0, 0.55, 0]), cyl(0.18, 0.18, 0.15, 8, C.red, [0, 1.15, 0]), box(0.5, 0.3, 0.05, C.mustard, [0, 0.8, -0.16])).translateX(0.4).translateZ(10), 'Car wash button', 'structure'));
       w.addCircle(0.4, 10, 0.25, 1.1);
       w.addInteractable({
         id: 'wash', pos: new THREE.Vector3(0.4, 1.15, 10), radius: 0.8, verbs: ['grab', 'swing'], enabled: true, cooldown: 1,
@@ -239,7 +239,7 @@ export function makeGasStation(): Level {
       // antlers on the sign, naturally
       for (const s of [-1, 1]) pole.add(cone(0.12, 1.4, 4, C.antler, [s * 1.6, 10.3, 0], [0, 0, -s * 0.5]), cone(0.1, 0.9, 4, C.antler, [s * 2.2, 10.1, 0], [0, 0, -s * 1.1]));
       pole.position.set(2.5, 0, 6);
-      w.root.add(pole);
+      w.root.add(asset(pole, 'Elk Horn Motel pole sign', 'structure'));
       w.addCircle(2.5, 6, 0.3, 8);
 
       shop(w, { x0: 5, x1: 11.9, front: 19, depth: 9, dir: 1, height: 4, color: C.mustard, trim: C.rust, name: 'Office', doors: [[10.8, 1.0]], windows: [[7.2, 1.8]] });
@@ -368,7 +368,7 @@ export function makeGasStation(): Level {
       });
       const lounger = () => group(box(0.7, 0.12, 2, C.snow, [0, 0.4, 0]), box(0.7, 0.6, 0.12, C.snow, [0, 0.7, -0.95], [-0.5, 0, 0]), box(0.06, 0.4, 0.06, C.stone, [0.3, 0.2, 0.8]), box(0.06, 0.4, 0.06, C.stone, [-0.3, 0.2, 0.8]));
       for (const x of [19.5, 22, 24.5]) w.addProp(lounger(), x, 0, 16.2, { name: 'pool lounger', weight: 'medium', radius: 0.6, height: 0.8, owner: 'darlene', knockable: true });
-      w.root.add(group(cyl(0.04, 0.04, 2.4, 4, C.stone, [0, 1.2, 0]), cone(1.4, 0.6, 8, C.red, [0, 2.5, 0])).translateX(29.6).translateZ(15.8));
+      w.root.add(asset(group(cyl(0.04, 0.04, 2.4, 4, C.stone, [0, 1.2, 0]), cone(1.4, 0.6, 8, C.red, [0, 2.5, 0])).translateX(29.6).translateZ(15.8), 'Pool umbrella', 'structure'));
       const torus = mesh(new THREE.TorusGeometry(0.42, 0.16, 5, 8), C.pink);
       torus.rotation.x = Math.PI / 2;
       torus.position.y = 0.16;
@@ -387,7 +387,7 @@ export function makeGasStation(): Level {
       );
       for (const [x, z] of [[-2.8, 1.3], [-2.8, -1.3], [2.8, 1.3], [2.8, -1.3]]) rv.add(cyl(0.5, 0.5, 0.35, 8, C.black, [x, 0.5, z], [Math.PI / 2, 0, 0]));
       rv.position.set(40, 0, 11);
-      w.root.add(rv);
+      w.root.add(asset(rv, 'Tourist RV', 'vehicle'));
       w.addBox(40, 11, 9, 2.7, 3.2);
       w.addInteractable({
         id: 'horn', pos: new THREE.Vector3(44.9, 1.6, 11), radius: 1.4, verbs: ['grab', 'swing'], enabled: true, cooldown: 0.7,

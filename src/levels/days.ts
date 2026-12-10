@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { box, cone, cyl, group, ico, rng } from '../engine/lowpoly';
+import { asset, box, cone, cyl, group, ico, rng } from '../engine/lowpoly';
 import { C } from '../engine/palette';
 import { addHuman, type Human } from '../game/human';
 import type { Level, LevelCtx } from '../game/level';
@@ -302,7 +302,7 @@ export function makeDays(): Level {
         }
       }
       // Rosa's hat stand
-      w.root.add(group(cyl(0.05, 0.05, 1.5, 5, C.woodDark, [0, 0.75, 0]), cyl(0.35, 0.4, 0.06, 6, C.woodDark, [0, 0.03, 0]), box(0.9, 0.06, 0.06, C.woodDark, [0, 1.5, 0])).translateX(16.5).translateZ(5.3));
+      w.root.add(asset(group(cyl(0.05, 0.05, 1.5, 5, C.woodDark, [0, 0.75, 0]), cyl(0.35, 0.4, 0.06, 6, C.woodDark, [0, 0.03, 0]), box(0.9, 0.06, 0.06, C.woodDark, [0, 1.5, 0])).translateX(16.5).translateZ(5.3), 'Rosa\'s hat stand', 'structure'));
       w.addCircle(16.5, 5.3, 0.25, 1.5);
       const deco = cowboyHat(C.woodDark);
       deco.position.set(16.05, 1.65, 5.3);
@@ -332,7 +332,7 @@ export function makeDays(): Level {
       }
       bs.add(cone(4.6, 1.6, 6, C.red, [0, 4.3, 0], [0, Math.PI / 6, 0]), cyl(4.2, 4.2, 0.35, 6, C.snow, [0, 3.4, 0], [0, Math.PI / 6, 0]));
       bs.position.set(-21, 0, -11);
-      w.root.add(bs);
+      w.root.add(asset(bs, 'Bandstand', 'building'));
       w.addOccluder(bs);
       w.addBox(-21, -11, 6.6, 6.6, 0.3, { surface: true });
       w.root.add(group(box(0.9, 1.2, 0.6, C.woodDark, [0, 0.9, 0]), box(1.0, 0.08, 0.7, C.wood, [0, 1.52, 0]), box(0.6, 0.4, 0.04, C.mustard, [0, 1.0, 0.31])).translateX(-21).translateZ(-8.8));
@@ -370,10 +370,10 @@ export function makeDays(): Level {
         w.addCircle(x, z, 0.12, 3);
       }
       for (let i = 0; i < 10; i++) tent.add(box(1, 0.12, 6.4, i % 2 ? C.snow : C.red, [-10 + 0.5 + i, 3.05, -10]));
-      w.root.add(tent);
+      w.root.add(asset(tent, 'Pie contest tent', 'building'));
       w.addOccluder(tent);
       const table = (x: number, z: number, wd: number, cloth: number) => {
-        w.root.add(group(box(wd, 0.08, 0.9, cloth, [0, 0.86, 0]), box(wd, 0.5, 0.04, cloth, [0, 0.62, 0.45]), box(0.08, 0.86, 0.8, C.woodDark, [wd / 2 - 0.2, 0.43, 0]), box(0.08, 0.86, 0.8, C.woodDark, [-wd / 2 + 0.2, 0.43, 0])).translateX(x).translateZ(z));
+        w.root.add(asset(group(box(wd, 0.08, 0.9, cloth, [0, 0.86, 0]), box(wd, 0.5, 0.04, cloth, [0, 0.62, 0.45]), box(0.08, 0.86, 0.8, C.woodDark, [wd / 2 - 0.2, 0.43, 0]), box(0.08, 0.86, 0.8, C.woodDark, [-wd / 2 + 0.2, 0.43, 0])).translateX(x).translateZ(z), 'Contest table', 'structure'));
         w.addBox(x, z, wd, 0.9, 0.9, { surface: true });
       };
       table(-7.5, -8.5, 4, C.snow);
@@ -433,7 +433,7 @@ export function makeDays(): Level {
       penGate = group(box(2.2, 0.14, 0.1, C.woodLight, [1.1, 0.5, 0]), box(2.2, 0.14, 0.1, C.woodLight, [1.1, 1.1, 0]), box(0.12, 1.3, 0.1, C.woodLight, [2.1, 0.7, 0]));
       penGate.position.set(0.4, 0, -18);
       w.root.add(cone(0.8, 0.5, 4, C.mustard, [1.5, 0.25, -21.8], [0, Math.PI / 4, 0])); // hay pile
-      w.root.add(penGate);
+      w.root.add(asset(penGate, 'Calf pen gate', 'structure'));
       const as = sign(['RODEO'], 3, 0.8, '#7a2a1a', '#fff6e0', 'bold 80px Georgia');
       as.position.set(18, 2.4, -6.9);
       as.rotation.y = Math.PI;
@@ -458,7 +458,7 @@ export function makeDays(): Level {
       const cr = rng(9);
       for (let i = 0; i < 4; i++) {
         const { g, legs } = calfModel();
-        w.root.add(g);
+        w.root.add(asset(g, 'Calf', 'animal'));
         const pos = v(-0.2 + cr() * 3.4, -22.2 + cr() * 3);
         calves.push({ obj: g, legs, pos, vel: new THREE.Vector3(), target: pos.clone(), retarget: 0, phase: cr() * 6, caught: true });
       }
@@ -497,7 +497,7 @@ export function makeDays(): Level {
         s.rotation.y = Math.PI;
         g.add(s);
         const boxes = [w.addBox(40, z, 6, 3.2, 0.3, { surface: true })];
-        w.root.add(g);
+        w.root.add(asset(g, `Parade float: ${name}`, 'vehicle'));
         floats.push({ g, boxes, x: 0 });
       };
       mkFloat(1.9, C.sage, [cyl(0.8, 0.8, 1.6, 10, C.snow, [38, 1.1, 1.9]), cyl(0.82, 0.82, 0.3, 10, C.red, [38, 1.7, 1.9]), cyl(0.84, 0.84, 0.08, 10, C.stone, [38, 1.92, 1.9])], "HANK'S HARDWARE");

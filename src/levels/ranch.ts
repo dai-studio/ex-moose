@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { box, cone, cyl, group, ico, rng } from '../engine/lowpoly';
+import { asset, box, cone, cyl, group, ico, rng } from '../engine/lowpoly';
 import { C } from '../engine/palette';
 import { addHuman, type Human } from '../game/human';
 import type { Level, LevelCtx } from '../game/level';
@@ -75,7 +75,7 @@ function horseModel() {
   );
   const legs: THREE.Group[] = [];
   for (const [x, z] of [[0.2, 0.7], [-0.2, 0.7], [0.2, -0.7], [-0.2, -0.7]]) {
-    const l = group(box(0.14, 1.15, 0.16, coat, [0, -0.55, 0]), box(0.15, 0.12, 0.18, dark, [0, -1.12, 0]));
+    const l = group(box(0.14, 1.15, 0.16, coat, [0, -0.55, 0]), box(0.19, 0.12, 0.22, dark, [0, -1.12, 0.01]));
     l.position.set(x, 1.15, z);
     g.add(l);
     legs.push(l);
@@ -185,7 +185,7 @@ export function makeRanch(): Level {
       rst.rotation.y = Math.PI;
       rs.add(rst);
       rs.position.set(GATE_X, 0, 3.6);
-      w.root.add(rs);
+      w.root.add(asset(rs, 'Bar-W Ranch gate sign', 'structure'));
 
       // ---- Hank's Feed & Seed and the hay stack ----
       shop(w, { x0: -34, x1: -20, front: 6, depth: 14, dir: 1, height: 5.5, color: C.rust, trim: C.snow, name: "Hank's Feed & Seed", solid: true });
@@ -226,7 +226,7 @@ export function makeRanch(): Level {
       gateMesh = new THREE.Group();
       gateMesh.add(box(4, 0.14, 0.1, C.woodLight, [2, 0.5, 0]), box(4, 0.14, 0.1, C.woodLight, [2, 1.1, 0]), box(0.12, 1.3, 0.1, C.woodLight, [3.9, 0.7, 0]), box(4.4, 0.12, 0.1, C.woodLight, [2, 0.8, 0], [0, 0, 0.28]));
       gateMesh.position.set(GATE_X - 2, 0, 6);
-      w.root.add(gateMesh);
+      w.root.add(asset(gateMesh, 'Corral gate', 'structure'));
       w.addInteractable({
         id: 'gate', pos: new THREE.Vector3(GATE_X, 1, 6), radius: 1.8, verbs: ['grab', 'swing'], enabled: true, cooldown: 1,
         prompt: 'E: Swing the gate shut',
@@ -241,7 +241,7 @@ export function makeRanch(): Level {
       stallCol = w.addBox(4, 22.15, 3, 0.3, 3);
       stallDoor = group(box(3, 2.6, 0.12, C.snow, [0, 1.3, 0]), box(3.2, 0.12, 0.22, C.rustDark, [0, 1.3, 0], [0, 0, 0.7]), box(3.2, 0.12, 0.22, C.rustDark, [0, 1.3, 0], [0, 0, -0.7]));
       stallDoor.position.set(4, 0, 21.95);
-      w.root.add(stallDoor);
+      w.root.add(asset(stallDoor, 'Stable stall door', 'structure'));
       for (let i = 0; i < 3; i++) w.root.add(box(1.4, 0.9, 1.4, C.mustard, [8.6, 0.45, 24.2 + i * 1.6], undefined, 0.04));
       w.addBox(8.6, 25.8, 1.4, 4.8, 0.9);
       // ribbon on the stable wall (corral side), with a plaque
@@ -272,17 +272,26 @@ export function makeRanch(): Level {
 
       // ---- Duchess ----
       const hm = horseModel();
-      w.root.add(hm.g);
+      w.root.add(asset(hm.g, 'Duchess (horse)', 'animal'));
       horse = { ...hm, pos: v(2, 13), yaw: 0, target: v(2, 13), retarget: 0, spook: 0, phase: 0, col: w.addCircle(2, 13, 0.7, 2.2) };
 
       // ---- Tractor (decor) ----
-      w.root.add(group(box(2.4, 1.2, 1.4, C.red, [0, 1.1, 0], undefined, 0.03), box(1, 1, 1.2, C.red, [-0.6, 2.1, 0]), cyl(0.75, 0.75, 0.4, 8, C.black, [-0.7, 0.75, 0.85], [Math.PI / 2, 0, 0]), cyl(0.75, 0.75, 0.4, 8, C.black, [-0.7, 0.75, -0.85], [Math.PI / 2, 0, 0]), cyl(0.45, 0.45, 0.3, 8, C.black, [0.9, 0.45, 0.8], [Math.PI / 2, 0, 0]), cyl(0.45, 0.45, 0.3, 8, C.black, [0.9, 0.45, -0.8], [Math.PI / 2, 0, 0]), cyl(0.06, 0.06, 0.8, 4, C.black, [0.6, 2, 0.3])).translateX(-2).translateZ(3.8));
+      w.root.add(asset(group(box(2.4, 1.2, 1.4, C.red, [0, 1.1, 0], undefined, 0.03), box(1, 1, 1.2, C.red, [-0.6, 2.1, 0]), cyl(0.75, 0.75, 0.4, 8, C.black, [-0.7, 0.75, 0.85], [Math.PI / 2, 0, 0]), cyl(0.75, 0.75, 0.4, 8, C.black, [-0.7, 0.75, -0.85], [Math.PI / 2, 0, 0]), cyl(0.45, 0.45, 0.3, 8, C.black, [0.9, 0.45, 0.8], [Math.PI / 2, 0, 0]), cyl(0.45, 0.45, 0.3, 8, C.black, [0.9, 0.45, -0.8], [Math.PI / 2, 0, 0]), cyl(0.06, 0.06, 0.8, 4, C.black, [0.6, 2, 0.3])).translateX(-2).translateZ(3.8), 'Tractor', 'vehicle'));
       w.addBox(-2, 3.8, 2.6, 2, 2.2);
 
       // ---- Windmill and stock tank ----
       const tower = new THREE.Group();
-      for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) tower.add(box(0.12, 8.2, 0.12, C.stone, [x * 0.55, 4, z * 0.55], [z * 0.12, 0, -x * 0.12]));
-      for (const y of [2, 4, 6]) tower.add(box(1.8 - y * 0.15, 0.08, 0.08, C.stone, [0, y, 0.85 - y * 0.08]), box(1.8 - y * 0.15, 0.08, 0.08, C.stone, [0, y, -0.85 + y * 0.08]));
+      // lattice tower: wide at the ground, narrowing to the wheel head
+      const BASE = 1.1, TOP = 0.2, TH = 8.2;
+      const legR = (y: number) => BASE + (TOP - BASE) * (y / TH);
+      const lean = Math.atan((BASE - TOP) / TH);
+      for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+        tower.add(box(0.12, Math.hypot(TH, (BASE - TOP) * Math.SQRT2), 0.12, C.stone, [x * legR(TH / 2), TH / 2, z * legR(TH / 2)], [-z * lean, 0, x * lean]));
+      }
+      for (const y of [1.6, 3.4, 5.2, 6.8]) {
+        const r = legR(y), len = 2 * r + 0.1;
+        for (const s of [-1, 1]) tower.add(box(len, 0.08, 0.08, C.stone, [0, y, s * r]), box(0.08, 0.08, len, C.stone, [s * r, y, 0]));
+      }
       blades = new THREE.Group();
       for (let i = 0; i < 8; i++) {
         const b = box(0.35, 1.6, 0.04, C.snow, [0, 0.95, 0]);
@@ -293,7 +302,7 @@ export function makeRanch(): Level {
       blades.position.set(0, 8.3, 0.5);
       tower.add(blades, box(0.3, 0.3, 0.9, C.stone, [0, 8.3, 0]), box(0.06, 0.9, 1.2, C.red, [0, 8.3, -0.9]));
       tower.position.set(20, 0, 15);
-      w.root.add(tower);
+      w.root.add(asset(tower, 'Windmill', 'structure'));
       w.addBox(20, 15, 1.4, 1.4, 8);
       w.root.add(cyl(1.7, 1.7, 1.3, 10, C.stoneDark, [20, 0.65, 10.5]));
       water = cyl(1.55, 1.55, 0.1, 10, C.water, [20, 0.9, 10.5]);
@@ -325,8 +334,8 @@ export function makeRanch(): Level {
       runCol = w.addBox(25, 18, 0.3, 2, H);
       runGate = group(box(0.1, 0.14, 2, C.woodLight, [0, 0.5, 1]), box(0.1, 0.14, 2, C.woodLight, [0, 1.1, 1]), box(0.1, 1.3, 0.12, C.woodLight, [0, 0.7, 1.9]));
       runGate.position.set(25, 0, 17);
-      w.root.add(runGate);
-      w.root.add(group(box(4, 2.2, 3, C.mustard, [0, 1.1, 0], undefined, 0.03), cone(2.9, 1.3, 4, C.rust, [0, 2.85, 0], [0, Math.PI / 4, 0]), box(0.7, 0.7, 0.05, C.black, [-1, 0.8, -1.52])).translateX(31.5).translateZ(21.5));
+      w.root.add(asset(runGate, 'Chicken run gate', 'structure'));
+      w.root.add(asset(group(box(4, 2.2, 3, C.mustard, [0, 1.1, 0], undefined, 0.03), cone(2.9, 1.3, 4, C.rust, [0, 2.85, 0], [0, Math.PI / 4, 0]), box(0.7, 0.7, 0.05, C.black, [-1, 0.8, -1.52])).translateX(31.5).translateZ(21.5), 'Chicken coop', 'building'));
       w.addBox(31.5, 21.5, 4, 3, 2.4);
       w.addInteractable({
         id: 'latch', pos: new THREE.Vector3(25, 1, 18), radius: 1.3, verbs: ['grab', 'swing'], enabled: true, cooldown: 1,
@@ -343,7 +352,7 @@ export function makeRanch(): Level {
       const cr = rng(5);
       for (let i = 0; i < 9; i++) {
         const obj = chickenModel(i % 3 === 0 ? C.rustDark : i % 3 === 1 ? C.snow : C.cream);
-        w.root.add(obj);
+        w.root.add(asset(obj, 'Chicken', 'animal'));
         const pos = v(27 + cr() * 6, 15 + cr() * 7);
         chickens.push({ obj, pos, vel: new THREE.Vector3(), target: pos.clone(), retargetT: 0, peck: cr() * 5 });
       }

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saddle Creek · Asset Viewer (dev)</title>
+    <style>
+      :root { --bg: #f4ecd6; --ink: #2a2724; --muted: #7a6f5e; --line: #d9ccb0; --accent: #a4452c; --panel: #fbf6e8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; font: 14px/1.35 Georgia, 'Times New Roman', serif; color: var(--ink); background: var(--bg); }
+      body { display: grid; grid-template-columns: 330px 1fr; height: 100vh; overflow: hidden; }
+      aside { border-right: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; min-height: 0; }
+      header { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+      header h1 { font-size: 17px; margin: 0 0 2px; }
+      header p { margin: 0; color: var(--muted); font-size: 12px; }
+      .search { margin: 10px 0 0; display: flex; gap: 6px; }
+      .search input { flex: 1; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: #fff; }
+      .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+      .chip { font-size: 11px; padding: 3px 8px; border-radius: 99px; border: 1px solid var(--line); background: #fff; cursor: pointer; user-select: none; }
+      .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+      #list { overflow: auto; flex: 1; padding: 4px 0 20px; }
+      .group { padding: 12px 16px 4px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); position: sticky; top: 0; background: var(--panel); }
+      .item { padding: 6px 16px; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; border-left: 3px solid transparent; }
+      .item:hover { background: #f1e8d2; }
+      .item.sel { background: #ecdfc1; border-left-color: var(--accent); }
+      .item .n { font-weight: bold; }
+      .item .id { grid-column: 1 / -1; font: 11px ui-monospace, Menlo, monospace; color: var(--muted); }
+      .item .k { font-size: 11px; color: var(--muted); }
+      main { position: relative; min-width: 0; }
+      canvas { display: block; width: 100%; height: 100%; }
+      .info { position: absolute; left: 16px; top: 14px; background: rgba(251, 246, 232, 0.94); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 280px; max-width: 420px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+      .info h2 { margin: 0 0 2px; font-size: 20px; }
+      .info .id { font: 12px ui-monospace, Menlo, monospace; color: var(--accent); }
+      .info dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 10px 0 0; font-size: 12.5px; }
+      .info dt { color: var(--muted); }
+      .info dd { margin: 0; font-variant-numeric: tabular-nums; }
+      .info code { font: 11.5px ui-monospace, Menlo, monospace; }
+      .bar { position: absolute; right: 16px; top: 14px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 60%; }
+      button { font: inherit; font-size: 12.5px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
+      button:hover { border-color: var(--muted); }
+      button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+      .help { position: absolute; left: 16px; bottom: 12px; font-size: 12px; color: var(--muted); background: rgba(251, 246, 232, 0.85); padding: 6px 10px; border-radius: 8px; }
+      .help b { color: var(--ink); }
+      .toast { position: absolute; right: 16px; bottom: 14px; background: var(--ink); color: #fff; font-size: 12px; padding: 6px 10px; border-radius: 6px; opacity: 0; transition: opacity 0.2s; }
+      .toast.show { opacity: 1; }
+      .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <header>
+        <h1>Saddle Creek · Asset Viewer</h1>
+        <p>Development tool. Not part of the game build.</p>
+        <div class="search"><input id="q" type="search" placeholder="Filter by name or ID…" autocomplete="off" /></div>
+        <div class="chips" id="kinds"></div>
+      </header>
+      <div id="list"></div>
+    </aside>
+    <main>
+      <canvas id="c"></canvas>
+      <div class="loading" id="loading">Building levels…</div>
+      <div class="info" id="info" hidden></div>
+      <div class="bar">
+        <button id="b-spin" class="on" title="R">Auto-rotate</button>
+        <button id="b-front" title="1">Front</button>
+        <button id="b-side" title="2">Side</button>
+        <button id="b-back" title="3">Back</button>
+        <button id="b-top" title="4">Top</button>
+        <button id="b-wire" title="W">Wireframe</button>
+        <button id="b-ref" title="H">1.8 m reference</button>
+        <button id="b-grid" class="on" title="G">Grid</button>
+        <button id="b-copy" title="C">Copy ID</button>
+      </div>
+      <div class="help"><b>Drag</b> rotate · <b>Scroll</b> zoom · <b>Right-drag</b> pan · <b>↑ ↓</b> previous / next · <b>F</b> frame · grid squares are 1 m</div>
+      <div class="toast" id="toast"></div>
+    </main>
+    <script type="module" src="./viewer.ts"></script>
+  </body>
+</html>

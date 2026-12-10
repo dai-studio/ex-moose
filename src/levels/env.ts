@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { box, cone, cyl, dodeca, group, ico, mesh, rng, textPlane } from '../engine/lowpoly';
+import { asset, box, cone, cyl, dodeca, group, ico, mesh, rng, textPlane } from '../engine/lowpoly';
 import { C } from '../engine/palette';
 import type { World } from '../game/world';
 
@@ -54,7 +54,7 @@ export function tree(w: World, x: number, z: number, s = 1, seed = 1, collide = 
     cone(0.9 * s, 2.0 * s, 6, C.pine, [0, 4.6 * s, 0], [0, seed * 3, 0], 0.15 * s, seed + 2),
   );
   g.position.set(x, 0, z);
-  w.root.add(g);
+  w.root.add(asset(g, 'Pine tree', 'scenery'));
   if (collide) w.addCircle(x, z, 0.45 * s);
   return g;
 }
@@ -62,14 +62,14 @@ export function tree(w: World, x: number, z: number, s = 1, seed = 1, collide = 
 export function rock(w: World, x: number, z: number, s = 1, seed = 1, collide = true) {
   const m = dodeca(0.8 * s, C.stone, [x, 0.3 * s, z], [1.2, 0.7, 1], 0.3 * s, seed);
   m.rotation.y = seed;
-  w.root.add(m);
+  w.root.add(asset(m, 'Boulder', 'scenery'));
   if (collide && s > 0.8) w.addCircle(x, z, 0.8 * s, 0.6 * s);
   return m;
 }
 
 export function bush(w: World, x: number, z: number, s = 1, color: number = C.grassDark, seed = 1) {
   const m = ico(0.7 * s, 0, color, [x, 0.45 * s, z], [1.2, 0.8, 1.1], 0.2 * s, seed);
-  w.root.add(m);
+  w.root.add(asset(m, 'Bush', 'scenery'));
   return m;
 }
 
@@ -77,11 +77,13 @@ export function fence(w: World, x0: number, z0: number, x1: number, z1: number, 
   const len = Math.hypot(x1 - x0, z1 - z0);
   const n = Math.max(1, Math.round(len / 2.5));
   const yaw = Math.atan2(x1 - x0, z1 - z0);
+  const f = new THREE.Group();
   for (let i = 0; i <= n; i++) {
     const t = i / n;
-    w.root.add(box(0.16, h, 0.16, C.woodDark, [x0 + (x1 - x0) * t, h / 2, z0 + (z1 - z0) * t]));
+    f.add(box(0.16, h, 0.16, C.woodDark, [x0 + (x1 - x0) * t, h / 2, z0 + (z1 - z0) * t]));
   }
-  for (const y of [h * 0.38, h * 0.8]) w.root.add(box(0.08, 0.14, len, C.wood, [(x0 + x1) / 2, y, (z0 + z1) / 2], [0, yaw, 0]));
+  for (const y of [h * 0.38, h * 0.8]) f.add(box(0.08, 0.14, len, C.wood, [(x0 + x1) / 2, y, (z0 + z1) / 2], [0, yaw, 0]));
+  w.root.add(asset(f, h > 1.3 ? 'Corral fence' : 'Split-rail fence', 'structure'));
   if (collide) {
     const minX = Math.min(x0, x1) - 0.15, maxX = Math.max(x0, x1) + 0.15, minZ = Math.min(z0, z1) - 0.15, maxZ = Math.max(z0, z1) + 0.15;
     w.boxes.push({ minX, maxX, minZ, maxZ, bottom: 0, top: h, enabled: true });
@@ -184,7 +186,7 @@ export function shop(w: World, o: ShopOpts) {
     const aw = box(width - 0.5, 0.12, 2.4, o.awning, [cx, 3.2, o.front - o.dir * 1.2], [o.dir * -0.18, 0, 0]);
     g.add(aw);
   }
-  w.root.add(g);
+  w.root.add(asset(g, `${o.name} (building)`, 'building'));
   w.addOccluder(g);
   return { group: g, cx, cz, back, face };
 }
@@ -204,10 +206,10 @@ export function boardwalk(w: World, x0: number, x1: number, z0: number, z1: numb
 }
 
 export function hitchingPost(w: World, x: number, z: number) {
-  w.root.add(box(0.15, 1.1, 0.15, C.woodDark, [x - 1, 0.55, z]), box(0.15, 1.1, 0.15, C.woodDark, [x + 1, 0.55, z]), box(2.2, 0.12, 0.12, C.wood, [x, 0.95, z]));
+  w.root.add(asset(group(box(0.15, 1.1, 0.15, C.woodDark, [x - 1, 0.55, z]), box(0.15, 1.1, 0.15, C.woodDark, [x + 1, 0.55, z]), box(2.2, 0.12, 0.12, C.wood, [x, 0.95, z])), 'Hitching post', 'structure'));
 }
 
 export function lamp(w: World, x: number, z: number) {
-  w.root.add(cyl(0.07, 0.1, 4, 6, C.black, [x, 2, z]), box(0.4, 0.5, 0.4, C.mustard, [x, 4.1, z]));
+  w.root.add(asset(group(cyl(0.07, 0.1, 4, 6, C.black, [x, 2, z]), box(0.4, 0.5, 0.4, C.mustard, [x, 4.1, z])), 'Street lamp', 'structure'));
   w.addCircle(x, z, 0.15, 4);
 }

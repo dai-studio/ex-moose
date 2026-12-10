@@ -138,3 +138,15 @@ export function textPlane(lines: string[], w: number, h: number, bg: string, fg:
   tex.anisotropy = 4;
   return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: tex, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }));
 }
+
+/** Asset-viewer categories (dev tool only: dev/viewer.html). */
+export type AssetKind = 'character' | 'animal' | 'prop' | 'vehicle' | 'building' | 'structure' | 'scenery';
+
+/**
+ * Label a model for the dev asset viewer. A plain userData tag: no effect on the game.
+ * Give the model a name a reviewer can refer to; models with the same name in a level are shown once.
+ */
+export function asset<T extends THREE.Object3D>(o: T, name: string, kind: AssetKind): T {
+  o.userData.asset = { name, kind };
+  return o;
+}

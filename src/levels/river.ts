@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { box, cone, cyl, group, ico, rng } from '../engine/lowpoly';
+import { asset, box, cone, cyl, group, ico, rng } from '../engine/lowpoly';
 import { C } from '../engine/palette';
 import { addHuman, type Human } from '../game/human';
 import type { Level, LevelCtx } from '../game/level';
@@ -32,7 +32,7 @@ function canoeModel(color: number) {
   );
 }
 
-function troutModel() {
+export function troutModel() {
   return group(
     ico(0.2, 1, C.sage, [0, 0, 0], [0.55, 0.7, 1.9], 0.02),
     box(0.04, 0.12, 0.3, C.pink, [0.08, 0, 0]),
@@ -183,7 +183,7 @@ export function makeRiver(): Level {
         }
         br.add(box(5.6, 0.5, 0.6, C.stone, [-14, 3.95, z]));
       }
-      w.root.add(br);
+      w.root.add(asset(br, 'Footbridge', 'structure'));
       w.addOccluder(br);
 
       // ---- gazebo ----
@@ -197,7 +197,7 @@ export function makeRiver(): Level {
       }
       gz.add(cone(3.9, 1.6, 8, C.rust, [0, 3.7, 0], [0, Math.PI / 8, 0]), cone(0.2, 0.6, 6, C.snow, [0, 4.7, 0]));
       gz.position.copy(GAZEBO);
-      w.root.add(gz);
+      w.root.add(asset(gz, 'Gazebo', 'building'));
       w.addOccluder(gz);
       tangleRing = new THREE.Group();
       for (let k = 0; k < 3; k++) {
@@ -213,19 +213,19 @@ export function makeRiver(): Level {
       w.root.add(tangleRing);
 
       // ---- barbecue and picnic ----
-      w.root.add(group(
+      w.root.add(asset(group(
         cyl(0.55, 0.45, 0.5, 8, C.black, [0, 0.95, 0]),
         box(0.06, 0.8, 0.06, C.black, [0.3, 0.4, 0.3]), box(0.06, 0.8, 0.06, C.black, [-0.3, 0.4, 0.3]),
         box(0.06, 0.8, 0.06, C.black, [0.3, 0.4, -0.3]), box(0.06, 0.8, 0.06, C.black, [-0.3, 0.4, -0.3]),
         cyl(0.5, 0.5, 0.03, 8, C.rustDark, [0, 1.2, 0]),
-      ).translateX(7).translateZ(5.4));
+      ).translateX(7).translateZ(5.4), 'Barbecue grill', 'structure'));
       w.addCircle(7, 5.4, 0.6, 1.2);
       const table = (x: number, z: number) => {
-        w.root.add(group(
+        w.root.add(asset(group(
           box(3, 0.12, 1.1, C.wood, [0, 0.8, 0]),
           box(3, 0.1, 0.4, C.wood, [0, 0.45, 0.85]), box(3, 0.1, 0.4, C.wood, [0, 0.45, -0.85]),
           box(0.12, 0.8, 1.9, C.woodDark, [1.1, 0.4, 0], [0.0, 0, 0]), box(0.12, 0.8, 1.9, C.woodDark, [-1.1, 0.4, 0]),
-        ).translateX(x).translateZ(z));
+        ).translateX(x).translateZ(z), 'Picnic table', 'structure'));
         w.addBox(x, z, 3, 1.1, 0.86);
       };
       table(11, 3);

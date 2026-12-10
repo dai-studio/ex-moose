@@ -141,7 +141,9 @@
   "Room 7's front is a shut, locked door, not an open 1 m doorway. The moose's head fit through the gap but its body didn't, so it wedged halfway in. The only way in is the 2.6 m back door with the key. Trying the front door gives a hint pointing to the back.",
   "Gas-N-Go jerky now needs a distraction to enter the store. Dusty keeps the 2.6 m double doors shut and shoos any moose inside. The car wash pulls him out, he leaves the doors open, and he lingers about 20 s. The jar sits on a back shelf that can't be reached through the windows. The doors close again once Dusty is home and the doorway is clear.",
   "Removed the pump canopy; its four columns were awkward to navigate between.",
-  "Duchess has a tapered, narrow-deep neck with a mane, and a long nose-down head with cheeks, muzzle, ears, eyes and a forelock, replacing the box neck."
+  "Duchess has a tapered, narrow-deep neck with a mane, and a long nose-down head with cheeks, muzzle, ears, eyes and a forelock, replacing the box neck.",
+  "The asset viewer is a dev-only page, dev/viewer.html (npm run viewer, or /dev/viewer.html on the dev server). The production build bundles only index.html, so it never ships; verified dist contains no viewer code.",
+  "The viewer builds every level for real in an off-screen World and collects its models, so it always shows exactly what the game builds. Props and people use their in-game names; animals, vehicles, buildings and scenery are labelled at their creation site with asset(obj, name, kind), a userData tag with no game effect. IDs are level/slug, e.g. ranch/duchess-horse."
  ],
  "log": [
   "2026-12-08: Created plan.dai and progress.dai from design.dai.",
@@ -159,6 +161,8 @@
   "2026-12-09: Fixed sign text cut off at the edges. A check reads every sign's canvas for text touching an edge: it found 19 of 42 signs clipped with the old code and 0 with the new.",
   "2026-12-09: Fixed the Elk Horn and Gas-N-Go pole signs: the six-sided pole's corners stuck out through the sign boards, so the boards are now deeper than the pole. Restored the motel doors and room numbers that the facade had covered. A new check casts rays at every sign's face on all levels: nothing pokes through or covers any sign.",
   "2026-12-09: Fixed the moose getting stuck halfway into Room 7. Closed the front doorway with a locked door and a hint; the TV only responds from inside the room and the front door only from outside. The back-door entry, the Gas Station final, and the z-fight and sign checks pass.",
-  "2026-12-09: Gas Station: canopy removed, store door plus distraction loop for the jerky, back shelf (1.35 m tall so the moose's body stops at it). Ranch: rebuilt Duchess's head and neck. The walk-through test reaches the shelf 10 s after the car wash with Dusty away 22 s, and the doors close again about 40 s later. Gas and Ranch tests, the z-fight check and the build pass."
+  "2026-12-09: Gas Station: canopy removed, store door plus distraction loop for the jerky, back shelf (1.35 m tall so the moose's body stops at it). Ranch: rebuilt Duchess's head and neck. The walk-through test reaches the shelf 10 s after the car wash with Dusty away 22 s, and the doors close again about 40 s later. Gas and Ranch tests, the z-fight check and the build pass.",
+  "2026-12-09: Added the asset viewer: 136 models across the moose, six levels and highway traffic. Searchable list grouped by level, type filters, orbit rotation with auto-rotate, front/side/back/top views (front detected from the side the model's sign text faces), wireframe, 1 m grid, 1.8 m person reference, and an info panel with size, triangle count, colours and source file. IDs are deep-linkable (#ranch/duchess-horse) and copyable. Also widened Duchess's hooves (sides were 5 mm from the legs). All level tests and the build pass.",
+  "2026-12-09: Fixed the upside-down windmill: the tower legs leaned outward, so it was narrow at the ground and wide at the top. Now it's 2.2 m wide at the base, narrowing to the wheel, with braces on all four faces. Ranch tests, the z-fight check and the build pass."
  ]
 }

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { box, cyl, group, ico, rng } from '../engine/lowpoly';
+import { asset, box, cyl, group, ico, rng } from '../engine/lowpoly';
 import { C } from '../engine/palette';
 import { addHuman } from '../game/human';
 import type { Level, LevelCtx } from '../game/level';
@@ -81,7 +81,7 @@ export function makeWoods(): Level {
       strip(w, [[-60, 52], [60, 52]], 6, C.road);
 
       // moose bed
-      w.root.add(group(...[0, 1, 2, 3, 4].map((i) => ico(0.5, 0, C.grassDark, [Math.cos(i * 1.3) * 1.8, 0.1, -36 + Math.sin(i * 1.3) * 1.8], [1.4, 0.35, 1]))));
+      w.root.add(asset(group(...[0, 1, 2, 3, 4].map((i) => ico(0.5, 0, C.grassDark, [Math.cos(i * 1.3) * 1.8, 0.1, -36 + Math.sin(i * 1.3) * 1.8], [1.4, 0.35, 1]))), 'Moose bed (flattened grass)', 'scenery'));
 
       // 1. huckleberry bush (eat)
       const bushObj = bush(w, 5, -22, 1.6, C.pineLight, 42);
@@ -91,7 +91,7 @@ export function makeWoods(): Level {
         w.root.add(b);
         berryMeshes.push(b);
       }
-      void bushObj;
+      asset(bushObj, 'Huckleberry bush', 'scenery');
       w.addCircle(5, -22, 0.55, 1);
       w.addInteractable({
         id: 'berries', pos: new THREE.Vector3(5, 0.6, -22), radius: 1.3, verbs: ['eat'], enabled: true,
@@ -118,7 +118,7 @@ export function makeWoods(): Level {
       nb.add(nbs);
       nb.position.set(-5, 0, -12);
       nb.rotation.y = -0.4;
-      w.root.add(nb);
+      w.root.add(asset(nb, 'Trailhead notice board', 'structure'));
       w.addBox(-5, -12, 2.2, 0.5, 2.3);
 
       w.root.add(box(0.2, 1.7, 0.2, C.woodDark, [4, 0.85, -9]));
