@@ -7,6 +7,7 @@ import { Moose } from './moose';
 import { FollowCam } from './camera';
 import { Board, Bubbles, Hud } from './ui';
 import type { Level, LevelCtx } from './level';
+import { clearSave, readSave, writeSave, type SaveData } from './save';
 
 type Mode = 'title' | 'play' | 'paused' | 'complete' | 'end';
 
@@ -28,6 +29,11 @@ export class Game {
   ctx: LevelCtx;
   private clock = new THREE.Clock();
   private transitioning = false;
+  /** False for a ?level= debug session: never touches the real save. */
+  private persist = true;
+  private debugStart = false;
+  private pending: SaveData | null = null;
+  private saveT = 0;
 
   constructor(app: HTMLElement, private levels: (() => Level)[]) {
     this.stage = new Stage(app);
@@ -62,18 +68,100 @@ export class Game {
     this.board.onComplete = () => this.completeLevel();
     this.board.onFinalUnlocked = () => this.level?.onFinalUnlocked?.(this.ctx);
     this.board.onFiled = (c) => {
+      this.save();
       this.cam.shake = 0.25;
       if (!c.final) this.hud.showHint(`Complaint filed: <i>${c.text}</i>`, 3.5);
     };
 
-    this.loadLevel(0, true);
+    this.boot();
     this.showTitle();
+    const flush = () => this.save();
+    addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && flush());
     (window as any).game = this;
     this.stage.renderer.setAnimationLoop(() => this.frame());
   }
 
+  /** Pick the starting level: ?level= (debug), else the saved game, else the Woods. */
+  private boot() {
+    const q = new URLSearchParams(location.search).get('level');
+    if (q !== null) {
+      const ids = this.levels.map((mk) => mk().id);
+      const i = /^\d+$/.test(q) ? Number(q) : ids.indexOf(q);
+      if (i >= 0 && i < this.levels.length) {
+        this.persist = false;
+        this.debugStart = true;
+        this.loadLevel(i, true);
+        return;
+      }
+      console.warn(`[saddle-creek] ?level=${q} not found. Use 0-${this.levels.length - 1} or one of: ${ids.join(', ')}`);
+    }
+    const save = readSave();
+    if (save) {
+      let i = save.level;
+      if (this.levels[i]?.().id !== save.levelId) i = this.levels.findIndex((mk) => mk().id === save.levelId);
+      if (i >= 0) {
+        this.loadLevel(i, true);
+        if (!save.fresh) {
+          this.pending = save;
+          this.levelTime = save.time ?? 0;
+          this.moose.place(save.pos[0], save.pos[2], save.yaw);
+          this.cam.configure(this.level!.camera, this.moose);
+          this.cam.orbit = save.cam ?? 0;
+          this.cam.update(0.016, this.moose, 0, this.world);
+        }
+        return;
+      }
+    }
+    this.loadLevel(0, true);
+  }
+
+  /** Re-apply a saved game once the board is up: filed complaints, carried items, level flags. */
+  private applyRestore(s: SaveData) {
+    this.board.restore(s.filed);
+    const find = (name: string) => this.world.props.find((p) => p.name === name && !p.removed && !p.heldBy);
+    for (const n of s.worn) {
+      const p = find(n);
+      if (p?.wearable) this.moose.wear(p);
+    }
+    if (s.holding) {
+      const p = find(s.holding);
+      if (p && p.weight === 'small') this.moose.take(p);
+    }
+    this.level?.restoreState?.(this.ctx, s.state ?? {});
+    if (this.board.finalUnlocked) this.level?.onFinalUnlocked?.(this.ctx);
+  }
+
+  /** Autosave the current spot. Skipped for debug sessions and outside play. */
+  save(override?: Partial<SaveData>) {
+    if (!this.persist || !this.level) return;
+    if (!override && this.mode !== 'play') return;
+    const m = this.moose;
+    writeSave({
+      v: 1,
+      level: this.levelIndex,
+      levelId: this.level.id,
+      fresh: false,
+      filed: this.board.filedIds(),
+      pos: [+m.pos.x.toFixed(2), +m.pos.y.toFixed(2), +m.pos.z.toFixed(2)],
+      yaw: +m.yaw.toFixed(3),
+      cam: +this.cam.orbit.toFixed(3),
+      worn: m.worn.map((p) => p.name),
+      holding: m.holding?.name ?? null,
+      time: Math.round(this.levelTime),
+      state: this.level.saveState?.(),
+      ...override,
+    });
+  }
+
   private showTitle() {
     this.mode = 'title';
+    const resume = this.pending || (this.levelIndex > 0 && !this.debugStart);
+    const go = this.debugStart
+      ? `Debug start: ${this.level!.title}. Progress here is not saved. Press Enter`
+      : resume
+        ? `Press Enter to continue: ${this.level!.title}`
+        : 'Press Enter to wander into town';
     this.hud.showCard(`<div class="card-inner">
       <h1>Saddle Creek</h1>
       <div class="tag">A moose. A small Wyoming town. Mischief, never malice.</div>
@@ -88,7 +176,7 @@ export class Game {
         <b>Tab</b><span>Show / hide the complaint board</span>
       </div>
       <p>Gamepad works too.</p>
-      <div class="go">Press Enter to wander into town</div>
+      <div class="go">${go}</div>
     </div>`);
     this.hud.card.onclick = () => this.startFromTitle();
   }
@@ -100,6 +188,10 @@ export class Game {
     this.hud.card.onclick = null;
     this.mode = 'play';
     this.board.load(this.level!.heading, this.level!.complaints);
+    if (this.pending) {
+      this.applyRestore(this.pending);
+      this.pending = null;
+    }
     this.hud.flashLevel(this.level!.title, this.level!.subtitle);
   }
 
@@ -128,6 +220,9 @@ export class Game {
   private completeLevel() {
     if (this.mode !== 'play') return;
     this.mode = 'complete';
+    // a returning player picks up at the start of the next level (or from the top after the finale)
+    const nextI = this.levelIndex + 1 < this.levels.length ? this.levelIndex + 1 : 0;
+    this.save({ level: nextI, levelId: this.levels[nextI]().id, fresh: true, filed: [], worn: [], holding: null, time: 0, state: undefined });
     this.audio.fanfare();
     const mins = Math.floor(this.levelTime / 60), secs = Math.floor(this.levelTime % 60);
     const last = this.levelIndex >= this.levels.length - 1;
@@ -165,6 +260,7 @@ export class Game {
       <p>${this.level!.title}: ${this.level!.subtitle}</p>
       <button id="b-resume">Resume (Esc)</button>
       <button id="b-restart" class="alt">Restart level</button>
+      <button id="b-newgame" class="alt">Start over from the beginning</button>
       <button id="b-music" class="alt">Music: ${this.audio.musicOn ? 'on' : 'off'}</button>
       <button id="b-mute" class="alt">Sound: ${this.audio.muted ? 'off' : 'on'}</button>
     </div>`);
@@ -172,6 +268,12 @@ export class Game {
     document.getElementById('b-restart')!.onclick = () => {
       this.hud.hideCard();
       this.loadLevel(this.levelIndex);
+      this.mode = 'play';
+    };
+    document.getElementById('b-newgame')!.onclick = () => {
+      if (this.persist) clearSave();
+      this.hud.hideCard();
+      this.loadLevel(0);
       this.mode = 'play';
     };
     document.getElementById('b-music')!.onclick = () => {
@@ -208,7 +310,14 @@ export class Game {
     if (simulate) {
       const w = this.world;
       w.time += dt;
-      if (this.mode === 'play') this.levelTime += dt;
+      if (this.mode === 'play') {
+        this.levelTime += dt;
+        this.saveT += dt;
+        if (this.saveT > 2) {
+          this.saveT = 0;
+          this.save();
+        }
+      }
       const live = this.mode === 'play' ? inp : { ...inp, moveX: 0, moveY: 0, grab: false, swing: false, bellow: false, trot: false, lower: false };
       this.moose.update(dt, live, this.cam.groundYaw);
       for (const h of w.humans) h.update(dt);

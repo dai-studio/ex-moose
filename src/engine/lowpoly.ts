@@ -110,20 +110,31 @@ export function rng(seed: number) {
 
 /** A canvas texture with text, for signs and the bulletin board in-world. */
 export function textPlane(lines: string[], w: number, h: number, bg: string, fg: string, font = 'bold 64px Georgia') {
+  // 1024 px wide; the font size given is its size on a 512 px-wide sign, shrunk as needed so every line fits
+  const W = 1024;
   const cv = document.createElement('canvas');
-  cv.width = 512;
-  cv.height = Math.round((512 * h) / w);
+  cv.width = W;
+  cv.height = Math.max(32, Math.round((W * h) / w));
   const ctx = cv.getContext('2d')!;
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.fillStyle = fg;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = font;
-  const lh = cv.height / (lines.length + 1);
-  lines.forEach((l, i) => ctx.fillText(l, cv.width / 2, lh * (i + 1)));
+  const m = /(\d+(?:\.\d+)?)px/.exec(font);
+  let size = (m ? Number(m[1]) : 64) * (W / 512);
+  const setSize = (px: number) => (ctx.font = m ? font.replace(m[0], `${px}px`) : `bold ${px}px Georgia`);
+  setSize(size);
+  const LEADING = 1.18;
+  const widest = Math.max(...lines.map((l) => ctx.measureText(l).width), 1);
+  const fit = Math.min(1, (cv.width * 0.88) / widest, (cv.height * 0.84) / (lines.length * size * LEADING));
+  size = Math.floor(size * fit);
+  setSize(size);
+  const lh = size * LEADING;
+  const top = cv.height / 2 - (lh * (lines.length - 1)) / 2;
+  lines.forEach((l, i) => ctx.fillText(l, cv.width / 2, top + lh * i));
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: tex }));
-  return m;
+  tex.anisotropy = 4;
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: tex, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }));
 }

@@ -41,7 +41,7 @@ export function makeWoods(): Level {
     heading: 'Trailhead Notice<small>Complaints Re: The Moose</small>',
     trophy: 'The trail mix',
     spawn: [0, -36, 0],
-    camera: { baseYaw: 0, orbitLimit: Infinity, follow: true, distance: 12, pitch: 0.72 },
+    camera: { baseYaw: 0, follow: true, distance: 12, pitch: 0.72 },
     complaints: [
       { id: 'berries', text: 'Somebody ate every huckleberry on the bush. Those were for my jam.', author: 'Ranger Pat' },
       { id: 'map', text: 'The trail map is on the ground. AGAIN.', author: 'Ranger Pat' },
@@ -113,7 +113,7 @@ export function makeWoods(): Level {
       // trailhead notice board (decor) and trail map on a post
       const nb = group(box(0.18, 2.2, 0.18, C.woodDark, [-0.9, 1.1, 0]), box(0.18, 2.2, 0.18, C.woodDark, [0.9, 1.1, 0]), box(2.2, 1.3, 0.12, C.wood, [0, 1.6, 0]), box(2.5, 0.15, 0.5, C.woodDark, [0, 2.3, 0]));
       const nbs = sign(['TRAILHEAD', 'Complaints', 'Re: The Moose'], 1.9, 1.05, '#f4ecd6', '#2a2724', 'bold 52px Georgia');
-      nbs.position.set(0, 1.6, -0.07);
+      nbs.position.set(0, 1.6, -0.13);
       nbs.rotation.y = Math.PI;
       nb.add(nbs);
       nb.position.set(-5, 0, -12);
@@ -126,7 +126,7 @@ export function makeWoods(): Level {
       w.boxes.push({ minX: 3.6, maxX: 4.4, minZ: -9.15, maxZ: -8.85, bottom: 1.69, top: 1.7, surface: true, enabled: true });
       const mapObj = group(box(0.9, 0.7, 0.06, C.wood, [0, 0.35, 0]), (() => {
         const s = sign(['TRAIL MAP', '~ you are here ~'], 0.8, 0.6, '#e9dcc0', '#2f4a35', 'bold 60px Georgia');
-        s.position.set(0, 0.35, -0.04);
+        s.position.set(0, 0.35, -0.06);
         s.rotation.y = Math.PI;
         return s;
       })());
@@ -144,7 +144,7 @@ export function makeWoods(): Level {
         ],
         barks: { calm: ['Was that a MOOSE?', 'Nobody will believe this.'], alert: ['Hello? Bear?', 'Huh?'] },
       }, 1, 0, 0);
-      const mixObj = group(box(0.28, 0.34, 0.12, C.mustard, [0, 0.17, 0]), box(0.29, 0.06, 0.13, C.rust, [0, 0.3, 0]));
+      const mixObj = group(box(0.28, 0.34, 0.12, C.mustard, [0, 0.17, 0]), box(0.29, 0.06, 0.13, C.rust, [0, 0.33, 0]));
       mix = w.addProp(mixObj, 1, 1, 0, { name: 'trail mix', weight: 'small', radius: 0.22, height: 0.34, owner: 'hiker', edible: false });
       hiker.hold(mix);
 

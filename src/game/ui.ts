@@ -66,6 +66,21 @@ export class Board {
     this.root.classList.toggle('collapsed', this.collapsed);
   }
 
+  /** Ids of the complaints filed so far. */
+  filedIds() {
+    return this.items.filter((c) => c.done).map((c) => c.id);
+  }
+
+  /** Mark complaints filed without fanfare (loading a save). */
+  restore(ids: string[]) {
+    for (const c of this.items) {
+      if (!ids.includes(c.id) || (c.final && !this.finalUnlocked)) continue;
+      c.done = true;
+      c.el?.classList.add('filed');
+    }
+    if (this.finalUnlocked) this.items.find((x) => x.final)?.el?.classList.remove('hidden');
+  }
+
   isDone(id: string) {
     return !!this.items.find((c) => c.id === id)?.done;
   }

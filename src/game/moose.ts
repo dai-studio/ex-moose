@@ -464,6 +464,15 @@ export class Moose {
     return best;
   }
 
+  /** Put a wearable prop on the moose (loading a save). */
+  wear(p: Prop) {
+    p.vel.set(0, 0, 0);
+    p.stashed = false;
+    p.everHeldByMoose = true;
+    p.heldBy = 'worn';
+    this.worn.push(p);
+  }
+
   /** Put a small prop straight into the moose's mouth (scripted catches). */
   take(p: Prop) {
     if (this.holding) this.drop();
@@ -519,7 +528,7 @@ export class Moose {
       const f = this.forward();
       p.pos.set(this.pos.x + f.x * (2.0 + p.radius * 0.6), p.pos.y, this.pos.z + f.z * (2.0 + p.radius * 0.6));
       this.world.resolve(p.pos, p.radius * 0.6, p.pos.y, p.pos.y + p.height);
-      p.pos.y = this.world.groundHeight(p.pos.x, p.pos.z, p.pos.y, 0.3);
+      p.pos.y = this.world.groundHeight(p.pos.x, p.pos.z, p.pos.y, 0.3, true);
       p.yaw = this.yaw;
       this.world.syncProp(p);
     }

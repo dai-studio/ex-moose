@@ -16,6 +16,7 @@ const RIVER = zone(0, 18, 240, 8); // z 14..22
 const POOL = { x: -27, z: 18, r: 2.6 };
 const UNDER_BRIDGE = zone(-14, 17, 6.5, 14);
 const CURRENT = 1.3;
+const WATER_FLOAT = 0.08;
 const LOU: [number, number] = [8, 15.6];
 const GAZEBO = new THREE.Vector3(-2, 0, 1);
 const DOCK_BEACH: [number, number] = [23, 12.4];
@@ -127,7 +128,7 @@ export function makeRiver(): Level {
     heading: 'River Park Bulletin<small>Complaints Re: The Moose</small>',
     trophy: 'The legendary trout',
     spawn: [-38, 0, Math.PI / 2],
-    camera: { baseYaw: 0, orbitLimit: 1.3, follow: false, distance: 16, pitch: 0.86 },
+    camera: { baseYaw: 0, follow: false, distance: 16, pitch: 0.86 },
     complaints: [
       { id: 'hat', text: 'My lucky fishing hat. Forty years of luck, walked off on a moose.', author: 'Lou, Fly Fisherman' },
       { id: 'canoe', text: 'Somebody capsized a rental canoe. On dry land. How?', author: 'Gary, River Rentals' },
@@ -146,7 +147,9 @@ export function makeRiver(): Level {
       // river, banks, deep pool
       strip(w, [[-130, 13.5], [130, 13.5]], 1.2, C.dirt, 0.025);
       strip(w, [[-130, 22.5], [130, 22.5]], 1.2, C.dirt, 0.025);
-      strip(w, [[-130, 18], [130, 18]], 8, C.water, 0.04);
+      strip(w, [[-130, 18], [130, 18]], 8, C.water, 0.04); // top at 0.06
+      // loose props float just above the water surface
+      w.boxes.push({ minX: -130, maxX: 130, minZ: 14, maxZ: 22, bottom: 0, top: WATER_FLOAT, surface: true, propsOnly: true, enabled: true });
       const pool = cyl(POOL.r, POOL.r, 0.02, 12, 0x2f5f74, [POOL.x, 0.065, POOL.z]);
       pool.castShadow = false;
       w.root.add(pool);
@@ -233,15 +236,15 @@ export function makeRiver(): Level {
       });
       blanket = w.addProp(group(
         box(2.4, 0.04, 2.4, C.red, [0, 0.02, 0]),
-        ...[-0.8, 0, 0.8].map((x) => box(0.16, 0.05, 2.4, C.snow, [x, 0.03, 0])),
-        ...[-0.8, 0, 0.8].map((z) => box(2.4, 0.05, 0.16, C.snow, [0, 0.035, z])),
+        ...[-0.8, 0, 0.8].map((x) => box(0.16, 0.05, 2.3, C.snow, [x, 0.04, 0])),
+        ...[-0.8, 0, 0.8].map((z) => box(2.3, 0.05, 0.16, C.snow, [0, 0.04, z])),
         box(0.6, 0.4, 0.4, C.woodLight, [0.5, 0.25, 0.4]),
       ), 1, 0, 9.5, { name: 'picnic blanket', weight: 'medium', radius: 1.0, height: 0.4, owner: 'pam' });
 
       // ---- River Rentals ----
       shop(w, { x0: 14, x1: 22, front: 9, depth: 6, dir: -1, height: 3.6, color: C.teal, trim: C.snow, name: 'River Rentals', solid: true });
       w.root.add(box(2, 0.25, 4.2, C.woodLight, [19, 0.3, 13.1]));
-      for (const z of [11.2, 13.1, 15]) for (const x of [18.1, 19.9]) w.root.add(box(0.18, 0.8, 0.18, C.woodDark, [x, 0.1, z]));
+      for (const z of [11.2, 13.1, 15]) for (const x of [18.2, 19.8]) w.root.add(box(0.18, 0.8, 0.18, C.woodDark, [x, 0.1, z]));
       w.addBox(19, 13.1, 2, 4.2, 0.42, { surface: true });
       w.root.add(box(0.1, 1.4, 0.1, C.woodDark, [12.4, 0.7, 10]));
       for (const [i, x] of [22.6, 25.4, 28.2].entries()) {
@@ -336,7 +339,6 @@ export function makeRiver(): Level {
         if (p.removed || p.heldBy || p.stashed || p.data.towed || !inRiver(p.pos) || p === lure) continue;
         if (p.airborne) continue;
         p.pos.x += CURRENT * dt;
-        p.pos.y += (0.07 - p.pos.y) * Math.min(1, dt * 4);
         p.yaw += Math.sin(w.time * 0.7 + p.id) * dt * 0.3;
         if (canoes.includes(p)) {
           p.tidy = false;
@@ -445,6 +447,25 @@ export function makeRiver(): Level {
         lou.say('THE LEGEND! In a... MOOSE?!', true);
         setTimeout(() => lou.say('Forty years...', true), 2200);
         b.file('final');
+      }
+    },
+
+    saveState: () => ({ tangled, trout: !!trout && trout.heldBy === 'moose' }),
+
+    restoreState(ctx, s) {
+      const w = ctx.world, m = ctx.moose;
+      if (s.tangled && !tangled) {
+        tangled = true;
+        tangleRing.visible = true;
+        if (lure.heldBy === 'moose') m.drop();
+        lure.data.noGrab = true;
+        lure.pos.set(GAZEBO.x + 2.9, 0.9, GAZEBO.z + 0.6);
+        w.syncProp(lure);
+      }
+      if (s.trout && !trout) {
+        const mouth = m.mouthWorld();
+        trout = w.addProp(troutModel(), mouth.x, mouth.y, mouth.z, { name: 'the legendary trout', weight: 'small', radius: 0.3, height: 0.3, tidy: false });
+        m.take(trout);
       }
     },
 

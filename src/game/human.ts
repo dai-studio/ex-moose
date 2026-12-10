@@ -125,13 +125,13 @@ export class Human {
       const leg = new THREE.Group();
       leg.position.set(s * 0.11, 0.85, 0);
       leg.add(box(0.15, 0.82, 0.17, pants, [0, -0.41, 0]));
-      leg.add(box(0.16, 0.1, 0.26, C.woodDark, [0, -0.8, 0.04]));
+      leg.add(box(0.18, 0.1, 0.3, C.woodDark, [0, -0.8, 0.04]));
       this.obj.add(leg);
       this.legs.push(leg);
       const arm = new THREE.Group();
       arm.position.set(s * 0.3, 1.42, 0);
       arm.add(box(0.12, 0.6, 0.13, shirt, [0, -0.28, 0]));
-      arm.add(box(0.1, 0.12, 0.11, skin, [0, -0.62, 0]));
+      arm.add(box(0.085, 0.12, 0.095, skin, [0, -0.62, 0]));
       this.obj.add(arm);
       this.arms.push(arm);
     }

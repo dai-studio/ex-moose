@@ -52,7 +52,7 @@ export function makeMainStreet(): Level {
     trophy: 'A huckleberry pie and a cowboy hat',
     spawn: [-44, 0, Math.PI / 2],
     camera: {
-      baseYaw: 0, orbitLimit: 1.3, follow: false, distance: 15, pitch: 0.86,
+      baseYaw: 0, follow: false, distance: 15, pitch: 0.86,
       distanceAt: (p) => (inZone(HARDWARE_IN, p) ? 9.5 : undefined),
     },
     complaints: [
@@ -152,9 +152,9 @@ export function makeMainStreet(): Level {
       }, -24, 11.8, Math.PI);
 
       // newspaper box across the street, belongs to the diner
-      const nb = group(box(0.7, 1.1, 0.6, C.red, [0, 0.55, 0], undefined, 0.02), box(0.6, 0.4, 0.05, C.glass, [0, 0.85, 0.31]), box(0.72, 0.08, 0.62, C.black, [0, 1.12, 0]));
+      const nb = group(box(0.7, 1.1, 0.6, C.red, [0, 0.55, 0], undefined, 0.02), box(0.6, 0.4, 0.05, C.glass, [0, 0.85, 0.31]), box(0.78, 0.08, 0.68, C.black, [0, 1.13, 0]));
       const nbt = sign(['THE GAZETTE'], 0.6, 0.14, '#c0392b', '#fff', 'bold 80px Georgia');
-      nbt.position.set(0, 0.45, 0.31);
+      nbt.position.set(0, 0.45, 0.34);
       nb.add(nbt);
       newsbox = w.addProp(nb, -24.5, 0.15, -5.2, { name: 'newspaper box', weight: 'heavy', radius: 0.45, height: 1.1, owner: 'marge', knockable: true, noise: 20 });
       newsbox.data.noGrab = true;
@@ -172,7 +172,7 @@ export function makeMainStreet(): Level {
       w.root.add(box(4, 1.1, 0.7, C.wood, [-1.5, 0.55, 8.6]));
       w.root.add(box(0.5, 0.35, 0.4, C.stoneDark, [-0.5, 1.28, 8.6]));
       loadCol = w.addBox(-8, 16.5, 3.4, 0.3, 3);
-      loadDoor = box(3.4, 2.6, 0.12, C.woodLight, [-8, 1.3, 16.55]);
+      loadDoor = box(3.4, 2.6, 0.12, C.woodLight, [-8, 1.3, 16.62]);
       w.root.add(loadDoor);
       w.root.add(box(5, 0.25, 2.2, C.stone, [-8, 0.125, 17.8]));
       w.addBox(-8, 17.8, 5, 2.2, 0.25, { surface: true });
@@ -222,7 +222,7 @@ export function makeMainStreet(): Level {
           if (bellRings >= 5 && ctx.board.file('bell')) rosa.say('Oh, come ON.', true);
         },
       });
-      w.root.add(group(box(1.6, 0.1, 0.5, C.wood, [0, 0.5, 0]), box(1.6, 0.5, 0.08, C.wood, [0, 0.8, -0.22]), box(0.1, 0.5, 0.4, C.woodDark, [-0.7, 0.25, 0]), box(0.1, 0.5, 0.4, C.woodDark, [0.7, 0.25, 0])).translateX(-13.6).translateZ(-5.6).rotateY(Math.PI));
+      w.root.add(group(box(1.6, 0.1, 0.5, C.wood, [0, 0.5, 0]), box(1.6, 0.5, 0.08, C.wood, [0, 0.8, -0.22]), box(0.1, 0.5, 0.4, C.woodDark, [-0.7, 0.25, 0]), box(0.1, 0.5, 0.4, C.woodDark, [0.7, 0.25, 0])).translateX(-13.6).translateZ(-5.68).rotateY(Math.PI));
       w.root.add(group(cyl(0.05, 0.05, 1.5, 5, C.woodDark, [0, 0.75, 0]), cyl(0.35, 0.4, 0.06, 6, C.woodDark, [0, 0.03, 0]), box(0.9, 0.06, 0.06, C.woodDark, [0, 1.5, 0])).translateX(-16.4).translateZ(-5.2));
       w.addCircle(-16.4, -5.2, 0.25, 1.5);
       const deco = cowboyHat(C.woodDark);

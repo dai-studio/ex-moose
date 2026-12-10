@@ -128,7 +128,20 @@
   "A guard's hiding spot must sit on a surface, never inside a collider. The physics pushes props out of colliders, which un-stashes them.",
   "Lassoing a calf takes about 3s of close pursuit, so the round-up lasts long enough to leave a real distraction window.",
   "Parade floats have 0.3 m decks with no ramp. The moose's surface step lags, so it walked through a ramp-and-deck setup.",
-  "Parade followers speed up to as much as 5.8 m/s and march in three columns, so a trotting moose doesn't leave the town behind."
+  "Parade followers speed up to as much as 5.8 m/s and march in three columns, so a trotting moose doesn't leave the town behind.",
+  "Progress autosaves to localStorage (saddle-creek-save-v1): the level, filed complaints, the moose's position and facing, worn and held items, and the time spent in the level. It saves every 2s during play, whenever a complaint is filed, and when the page is hidden or closed. Finishing a level saves the next level's start.",
+  "Levels persist flags of their own through optional saveState/restoreState hooks (Gas Station: Room 7 door and TV; River Park: tangled line and caught trout). Saddle Creek Days uses restoreState to call the Mayor away again if the pie has won but the sash is still on the bandstand, which would otherwise soft-lock.",
+  "Debug start: ?level=<index or id> (woods, main, gas, ranch, river, days). A debug session never reads or writes the save, so testing can't overwrite real progress.",
+  "The camera orbits a full 360\u00b0 on every level (it was limited to about \u00b175\u00b0 in town). The view stays where the player leaves it instead of drifting back, and the camera angle is saved with the rest of the progress.",
+  "No two flat surfaces of different colors share a plane. A detector run in the page checks every level: it collects all axis-aligned faces and flags different-colored pairs within 1.2 cm that overlap. All six levels are clean, ignoring bottom faces the camera never sees. Signs also get a polygonOffset depth bias.",
+  "Water is a props-only surface (StaticBox.propsOnly). Loose props float on it with no step limit; the moose, people and collisions ignore it. This fixed the picnic blanket sinking under the river and turning blue.",
+  "Shop facades get a small per-shop depth offset, because adjacent shops' widened false fronts overlapped in the same plane (the Gas Station office, motel and Room 7).",
+  "Sign text is measured and shrunk to fit inside 88% of the sign's width and 84% of its height, so long names never clip. Sign canvases are now 1024 px wide for sharper text.",
+  "Shop facades get their anti-z-fight depth offset by moving inward only, and shop() returns the facade's front plane (face) for placing decor. Moving a facade outward hid the motel doors and room numbers behind it.",
+  "Room 7's front is a shut, locked door, not an open 1 m doorway. The moose's head fit through the gap but its body didn't, so it wedged halfway in. The only way in is the 2.6 m back door with the key. Trying the front door gives a hint pointing to the back.",
+  "Gas-N-Go jerky now needs a distraction to enter the store. Dusty keeps the 2.6 m double doors shut and shoos any moose inside. The car wash pulls him out, he leaves the doors open, and he lingers about 20 s. The jar sits on a back shelf that can't be reached through the windows. The doors close again once Dusty is home and the doorway is clear.",
+  "Removed the pump canopy; its four columns were awkward to navigate between.",
+  "Duchess has a tapered, narrow-deep neck with a mane, and a long nose-down head with cheeks, muzzle, ears, eyes and a forelock, replacing the box neck."
  ],
  "log": [
   "2026-12-08: Created plan.dai and progress.dai from design.dai.",
@@ -139,6 +152,13 @@
   "2026-12-08: P9 done. Gas Station and Motel is playable as level 3 of 3. The Chrome extension disconnected, so tests now run headless through puppeteer-core with the local Chrome.",
   "2026-12-08: P10 done. The Ranch is playable as level 4 of 4. Added farm sounds (squeak, neigh, cluck), a fence height option, and a level debug() hook for headless tests.",
   "2026-12-08: P11 done. River Park is playable as level 5 of 5. Added audio.echo() and moose.take() (used for the trout catch).",
-  "2026-12-08: P12 done. All five town levels plus the Woods prologue are playable. Added a parade march mode to the music, a stoic option for humans, and a fix for a flaky Ranch buyer route."
+  "2026-12-08: P12 done. All five town levels plus the Woods prologue are playable. Added a parade march mode to the music, a stoic option for humans, and a fix for a flaky Ranch buyer route.",
+  "2026-12-09: Added save/resume and the ?level= debug start. Pause menu gained 'Start over from the beginning'. Verified headless in Chrome across reloads: debug start by id and by index, unknown ids fall back to the Woods, resume restores position, complaints, worn items and the Room 7 door, a finished level resumes at the next one, the Days soft-lock fix works, and Start over clears the save.",
+  "2026-12-09: Unlocked 360\u00b0 camera orbit. Verified headless in Chrome: a full lap with the arrow keys, the view holding still at 180\u00b0, and W walking away from the camera when viewed from behind. Level tests and the save/resume test pass.",
+  "2026-12-09: Fixed z-fighting: Gas Station walkway and forecourt at the same height, pie-tent roof stripes overlapping, signs 1 cm from their boards, Ranch stall door and oats, Room 7 TV screen and bed blanket, Days sash, hitching posts, bunting inside lamp heads, River dock posts, the blanket's stripes, the newspaper box, character shoes and hands, and the Gas-N-Go counter. All level tests, the save/resume test and the build pass.",
+  "2026-12-09: Fixed sign text cut off at the edges. A check reads every sign's canvas for text touching an edge: it found 19 of 42 signs clipped with the old code and 0 with the new.",
+  "2026-12-09: Fixed the Elk Horn and Gas-N-Go pole signs: the six-sided pole's corners stuck out through the sign boards, so the boards are now deeper than the pole. Restored the motel doors and room numbers that the facade had covered. A new check casts rays at every sign's face on all levels: nothing pokes through or covers any sign.",
+  "2026-12-09: Fixed the moose getting stuck halfway into Room 7. Closed the front doorway with a locked door and a hint; the TV only responds from inside the room and the front door only from outside. The back-door entry, the Gas Station final, and the z-fight and sign checks pass.",
+  "2026-12-09: Gas Station: canopy removed, store door plus distraction loop for the jerky, back shelf (1.35 m tall so the moose's body stops at it). Ranch: rebuilt Duchess's head and neck. The walk-through test reaches the shelf 10 s after the car wash with Dusty away 22 s, and the doors close again about 40 s later. Gas and Ranch tests, the z-fight check and the build pass."
  ]
 }

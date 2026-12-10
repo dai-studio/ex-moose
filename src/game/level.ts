@@ -32,6 +32,10 @@ export interface Level {
   build(ctx: LevelCtx): void;
   update(ctx: LevelCtx, dt: number): void;
   onFinalUnlocked?(ctx: LevelCtx): void;
+  /** Level-specific flags to persist (doors unlocked, etc.). */
+  saveState?(): Record<string, unknown>;
+  /** Re-apply saved flags after a reload; runs after the board has its filed complaints back. */
+  restoreState?(ctx: LevelCtx, state: Record<string, unknown>): void;
   /** Test hook: internal state snapshot. */
   debug?(): unknown;
 }

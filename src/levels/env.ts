@@ -156,7 +156,12 @@ export function shop(w: World, o: ShopOpts) {
   }
   // false front facade
   const ff = o.height + 2.2;
-  const fz = o.front - o.dir * 0.05;
+  // stagger each facade's depth (adjacent shops' widened fronts overlap at their shared edge).
+  // Staggered inward only, so a facade never covers decor the level placed in front of the shop.
+  const stagger = (Math.abs(Math.round(o.x0 * 7 + o.x1 * 3)) % 4) * 0.03;
+  const fz = o.front - o.dir * (0.05 - stagger);
+  /** z of the facade's outer face: put doors, numbers and other decor in front of this */
+  const face = fz - o.dir * 0.125;
   // the false front rises above the roofline (the front wall covers below it)
   const fb = o.solid ? 0 : o.height - 0.3;
   g.add(box(width + 0.4, ff - fb, 0.25, o.color, [cx, (ff + fb) / 2, fz], undefined, 0.02));
@@ -164,7 +169,7 @@ export function shop(w: World, o: ShopOpts) {
   g.add(box(width + 0.5, 0.2, 0.35, o.trim, [cx, o.height + 0.2, fz]));
   // sign
   const s = sign([o.name], Math.min(width - 1, 9), 1.3, o.signColor ?? '#f4ecd6', '#2a2724', 'bold 72px Georgia');
-  s.position.set(cx, o.height + 1.2, fz - o.dir * 0.14);
+  s.position.set(cx, o.height + 1.2, fz - o.dir * 0.17);
   s.rotation.y = o.dir === 1 ? Math.PI : 0;
   g.add(s);
   // windows and doors (visual)
@@ -181,7 +186,7 @@ export function shop(w: World, o: ShopOpts) {
   }
   w.root.add(g);
   w.addOccluder(g);
-  return { group: g, cx, cz, back };
+  return { group: g, cx, cz, back, face };
 }
 
 /** Raised wooden boardwalk (walkable surface). */
@@ -199,7 +204,7 @@ export function boardwalk(w: World, x0: number, x1: number, z0: number, z1: numb
 }
 
 export function hitchingPost(w: World, x: number, z: number) {
-  w.root.add(box(0.15, 1, 0.15, C.woodDark, [x - 1, 0.5, z]), box(0.15, 1, 0.15, C.woodDark, [x + 1, 0.5, z]), box(2.2, 0.12, 0.12, C.wood, [x, 0.95, z]));
+  w.root.add(box(0.15, 1.1, 0.15, C.woodDark, [x - 1, 0.55, z]), box(0.15, 1.1, 0.15, C.woodDark, [x + 1, 0.55, z]), box(2.2, 0.12, 0.12, C.wood, [x, 0.95, z]));
 }
 
 export function lamp(w: World, x: number, z: number) {

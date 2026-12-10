@@ -19,6 +19,8 @@ export interface StaticBox {
   surface?: boolean;
   enabled: boolean;
   tag?: string;
+  /** Water: only props float on it (no step limit); movers and collisions ignore it. */
+  propsOnly?: boolean;
 }
 
 export interface StaticCircle { x: number; z: number; r: number; top: number; enabled: boolean }
@@ -256,10 +258,14 @@ export class World {
   }
 
   /** Highest walkable surface under (x,z) that is no higher than y + step. */
-  groundHeight(x: number, z: number, y: number, step = 0.3): number {
+  groundHeight(x: number, z: number, y: number, step = 0.3, forProp = false): number {
     let h = 0;
     for (const b of this.boxes) {
       if (!b.enabled || !b.surface) continue;
+      if (b.propsOnly) {
+        if (forProp && x >= b.minX && x <= b.maxX && z >= b.minZ && z <= b.maxZ && b.top <= y + 1 && b.top > h) h = b.top;
+        continue;
+      }
       if (x >= b.minX && x <= b.maxX && z >= b.minZ && z <= b.maxZ && b.top <= y + step && b.top > h) h = b.top;
     }
     return h;
@@ -272,7 +278,7 @@ export class World {
   resolve(p: THREE.Vector3, r: number, y0: number, y1: number, headLowered = false): boolean {
     let hit = false;
     for (const b of this.boxes) {
-      if (!b.enabled) continue;
+      if (!b.enabled || b.propsOnly) continue;
       if (b.top <= y0 + 0.31 || b.bottom >= y1) continue; // step over low things, pass under high things
       if (b.lowClear && headLowered) continue;
       const cx = Math.max(b.minX, Math.min(p.x, b.maxX));
@@ -369,7 +375,7 @@ export class World {
         continue;
       }
       // gravity
-      const ground = this.groundHeight(p.pos.x, p.pos.z, p.pos.y, 0.05);
+      const ground = this.groundHeight(p.pos.x, p.pos.z, p.pos.y, 0.05, true);
       if (p.pos.y > ground + 0.001 || p.vel.y > 0) {
         p.vel.y -= G * dt;
         p.airborne = true;

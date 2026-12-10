@@ -34,7 +34,7 @@ function cowboyHat(color: number) {
 function sashModel() {
   return group(
     box(0.22, 0.04, 1.3, C.red, [0, 0.03, 0], [0, 0.6, 0]),
-    box(0.08, 0.045, 1.3, C.snow, [0, 0.035, 0], [0, 0.6, 0]),
+    box(0.08, 0.04, 1.26, C.snow, [0, 0.055, 0], [0, 0.6, 0]),
     cyl(0.13, 0.13, 0.05, 8, C.mustard, [0.25, 0.07, 0.38]),
     box(0.05, 0.03, 0.18, C.denim, [0.25, 0.05, 0.53]),
   );
@@ -247,7 +247,7 @@ export function makeDays(): Level {
     heading: 'Saddle Creek Days Committee<small>Complaints Re: The Moose</small>',
     trophy: 'The Grand Marshal sash',
     spawn: [-44, 0, Math.PI / 2],
-    camera: { baseYaw: 0, orbitLimit: 1.3, follow: false, distance: 16, pitch: 0.86 },
+    camera: { baseYaw: 0, follow: false, distance: 16, pitch: 0.86 },
     complaints: [
       { id: 'pie', text: 'My huckleberry pie won first prize. I did not enter it. A MOOSE entered it.', author: 'Marge, Prairie Rose Diner' },
       { id: 'float', text: 'There is a moose on the hardware float. It is not part of the display.', author: "Hank, Hank's Hardware" },
@@ -294,7 +294,7 @@ export function makeDays(): Level {
       const lampsX = [-33, -13, 3, 13, 31];
       for (let k = 0; k < lampsX.length - 1; k++) {
         const x0 = lampsX[k], x1 = lampsX[k + 1], n = Math.round((x1 - x0) / 0.7);
-        for (let i = 0; i <= n; i++) {
+        for (let i = 1; i < n; i++) {
           const t = i / n, x = x0 + t * (x1 - x0), y = 4.1 - Math.sin(t * Math.PI) * 0.8;
           const f = cone(0.2, 0.42, 3, flagColors[i % 4], [x, y - 0.21, 3.8], [Math.PI, 0, 0]);
           f.castShadow = false;
@@ -369,7 +369,7 @@ export function makeDays(): Level {
         tent.add(box(0.15, 3, 0.15, C.snow, [x, 1.5, z]));
         w.addCircle(x, z, 0.12, 3);
       }
-      for (let i = 0; i < 10; i++) tent.add(box(1.04, 0.12, 6.4, i % 2 ? C.snow : C.red, [-10 + 0.5 + i, 3.05, -10]));
+      for (let i = 0; i < 10; i++) tent.add(box(1, 0.12, 6.4, i % 2 ? C.snow : C.red, [-10 + 0.5 + i, 3.05, -10]));
       w.root.add(tent);
       w.addOccluder(tent);
       const table = (x: number, z: number, wd: number, cloth: number) => {
@@ -715,6 +715,16 @@ export function makeDays(): Level {
         c.m.position.addScaledVector(c.v, dt);
         c.m.rotation.x += c.spin * dt;
         c.m.rotation.z += c.spin * 0.7 * dt;
+      }
+    },
+
+    restoreState(ctx) {
+      // the pie already won but the sash is still on the bandstand: the judges call the Mayor over again
+      if (ctx.board.isDone('pie') && !ctx.board.isDone('sash')) {
+        setTimeout(() => {
+          ctx.world.humans.find((h) => h.id === 'gus')?.say('Mayor! About that pie...', true);
+          if (bev.state !== 'flee') callMayor();
+        }, 2500);
       }
     },
 

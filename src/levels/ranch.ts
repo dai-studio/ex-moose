@@ -39,15 +39,39 @@ function chickenModel(color: number) {
 }
 
 function horseModel() {
-  const coat = 0x8b4a2b, dark = 0x3b2417;
+  const coat = 0x8b4a2b, dark = 0x3b2417, muzzle = 0x6e3a22;
+  // neck: a tapered, deep-but-narrow column rising forward from the withers
+  const NECK_TILT = 0.62; // from vertical, toward the front
+  const neckBase: [number, number, number] = [0, 1.62, 0.78], NECK_LEN = 1.05;
+  const nd = [0, Math.cos(NECK_TILT), Math.sin(NECK_TILT)];
+  const neckMid: [number, number, number] = [0, neckBase[1] + nd[1] * NECK_LEN / 2, neckBase[2] + nd[2] * NECK_LEN / 2];
+  const poll: [number, number, number] = [0, neckBase[1] + nd[1] * NECK_LEN, neckBase[2] + nd[2] * NECK_LEN];
+  const neck = cyl(0.17, 0.34, NECK_LEN, 6, coat, neckMid, [NECK_TILT, 0, 0], 0.02);
+  neck.scale.x = 0.62;
+  // mane along the crest (behind/above the neck's axis)
+  const crest = [0, nd[2], -nd[1]]; // perpendicular to the neck, pointing up and back
+  const mane = box(0.07, NECK_LEN * 0.95, 0.16, dark, [0, neckMid[1] + crest[1] * 0.17, neckMid[2] + crest[2] * 0.17], [NECK_TILT, 0, 0]);
+  // head: long, angled nose-down, wide at the cheeks and narrow at the muzzle
+  const HEAD_ANGLE = 2.2; // axis rotated from +y: points forward and down
+  const HEAD_LEN = 0.78;
+  const hd = [0, Math.cos(HEAD_ANGLE), Math.sin(HEAD_ANGLE)];
+  const headStart: [number, number, number] = [0, poll[1] + 0.02, poll[2] + 0.06];
+  const headMid: [number, number, number] = [0, headStart[1] + hd[1] * HEAD_LEN / 2, headStart[2] + hd[2] * HEAD_LEN / 2];
+  const nose: [number, number, number] = [0, headStart[1] + hd[1] * HEAD_LEN, headStart[2] + hd[2] * HEAD_LEN];
+  const head = cyl(0.11, 0.17, HEAD_LEN, 6, coat, headMid, [HEAD_ANGLE, 0, 0], 0.02);
+  head.scale.x = 0.8;
   const g = group(
     ico(1, 1, coat, [0, 1.45, 0], [0.45, 0.48, 1.05], 0.03, 2),
-    box(0.32, 0.75, 0.5, coat, [0, 1.95, 0.85], [-0.6, 0, 0], 0.03),
-    box(0.26, 0.3, 0.6, coat, [0, 2.3, 1.2], [0.35, 0, 0]),
-    box(0.08, 0.5, 0.5, dark, [0, 2.15, 0.7], [-0.6, 0, 0]),
+    neck, mane,
+    ico(1, 0, coat, [0, headStart[1] - 0.06, headStart[2] + 0.02], [0.15, 0.17, 0.2]), // cheeks/jowl
+    head,
+    ico(1, 0, muzzle, nose, [0.12, 0.11, 0.13]), // soft muzzle
+    box(0.06, 0.14, 0.12, dark, [0, poll[1] + 0.12, poll[2] + 0.12], [0.9, 0, 0]), // forelock
+    cone(0.05, 0.2, 4, coat, [0.07, poll[1] + 0.17, poll[2] - 0.02], [-0.25, 0, -0.2]), // ears
+    cone(0.05, 0.2, 4, coat, [-0.07, poll[1] + 0.17, poll[2] - 0.02], [-0.25, 0, 0.2]),
+    box(0.03, 0.05, 0.06, dark, [0.13, headStart[1] - 0.04, headStart[2] + 0.12]), // eyes
+    box(0.03, 0.05, 0.06, dark, [-0.13, headStart[1] - 0.04, headStart[2] + 0.12]),
     cone(0.1, 0.7, 4, dark, [0, 1.45, -1.1], [-2.4, 0, 0]),
-    cone(0.05, 0.15, 4, coat, [0.09, 2.5, 1.0]),
-    cone(0.05, 0.15, 4, coat, [-0.09, 2.5, 1.0]),
   );
   const legs: THREE.Group[] = [];
   for (const [x, z] of [[0.2, 0.7], [-0.2, 0.7], [0.2, -0.7], [-0.2, -0.7]]) {
@@ -129,7 +153,7 @@ export function makeRanch(): Level {
     trophy: "Duchess's blue ribbon",
     spawn: [-44, 0, Math.PI / 2],
     camera: {
-      baseYaw: 0, orbitLimit: 1.3, follow: false, distance: 16, pitch: 0.86,
+      baseYaw: 0, follow: false, distance: 16, pitch: 0.86,
       distanceAt: (p) => (inZone(STALL, p) ? 10 : undefined),
     },
     complaints: [
@@ -156,8 +180,8 @@ export function makeRanch(): Level {
       for (let i = 0; i < 30; i++) tree(w, -70 + r() * 140, -12 - r() * 40, 0.7 + r() * 0.6, i + 70, false);
       for (let i = 0; i < 18; i++) bush(w, -40 + r() * 80, 26 + r() * 6, 0.5 + r() * 0.5, C.grassDark, i);
       const rs = group(box(0.2, 3.2, 0.2, C.woodDark, [-1.6, 1.6, 0]), box(0.2, 3.2, 0.2, C.woodDark, [1.6, 1.6, 0]), box(3.6, 0.9, 0.12, C.wood, [0, 3.2, 0]));
-      const rst = sign(['BAR-W RANCH'], 3.3, 0.75, '#553d2a', '#f3e8cf', 'bold 80px Georgia');
-      rst.position.set(0, 3.2, -0.07);
+      const rst = sign(['BAR-W RANCH'], 2.9, 0.75, '#553d2a', '#f3e8cf', 'bold 80px Georgia');
+      rst.position.set(0, 3.2, -0.13);
       rst.rotation.y = Math.PI;
       rs.add(rst);
       rs.position.set(GATE_X, 0, 3.6);
@@ -215,7 +239,7 @@ export function makeRanch(): Level {
 
       shop(w, { x0: -2, x1: 10, front: 22, depth: 8, dir: 1, height: 4.2, color: C.rust, trim: C.snow, name: 'Duchess', doors: [[4, 3]], backDoors: [[4, 3]], signColor: '#e9dcc0' });
       stallCol = w.addBox(4, 22.15, 3, 0.3, 3);
-      stallDoor = group(box(3, 2.6, 0.12, C.snow, [0, 1.3, 0]), box(3.2, 0.12, 0.14, C.rustDark, [0, 1.3, 0], [0, 0, 0.7]), box(3.2, 0.12, 0.14, C.rustDark, [0, 1.3, 0], [0, 0, -0.7]));
+      stallDoor = group(box(3, 2.6, 0.12, C.snow, [0, 1.3, 0]), box(3.2, 0.12, 0.22, C.rustDark, [0, 1.3, 0], [0, 0, 0.7]), box(3.2, 0.12, 0.22, C.rustDark, [0, 1.3, 0], [0, 0, -0.7]));
       stallDoor.position.set(4, 0, 21.95);
       w.root.add(stallDoor);
       for (let i = 0; i < 3; i++) w.root.add(box(1.4, 0.9, 1.4, C.mustard, [8.6, 0.45, 24.2 + i * 1.6], undefined, 0.04));
@@ -223,7 +247,7 @@ export function makeRanch(): Level {
       // ribbon on the stable wall (corral side), with a plaque
       w.root.add(box(1.2, 0.7, 0.06, C.woodDark, [0.4, 2.3, 21.9]));
       const pl = sign(['DUCHESS', '1st Prize'], 1.05, 0.55, '#553d2a', '#f3e8cf', 'bold 70px Georgia');
-      pl.position.set(0.4, 2.3, 21.86);
+      pl.position.set(0.4, 2.3, 21.84);
       pl.rotation.y = Math.PI;
       w.root.add(pl);
       w.boxes.push({ minX: 0.1, maxX: 0.7, minZ: 21.6, maxZ: 21.9, bottom: 1.59, top: 1.6, surface: true, enabled: true });
@@ -234,7 +258,7 @@ export function makeRanch(): Level {
       });
       // oats trough
       w.addBox(8.2, 20.9, 2.4, 0.7, 0.7);
-      w.root.add(box(2.4, 0.7, 0.7, C.wood, [8.2, 0.35, 20.9]), box(2.2, 0.06, 0.5, C.mustard, [8.2, 0.68, 20.9]));
+      w.root.add(box(2.4, 0.7, 0.7, C.wood, [8.2, 0.35, 20.9]), box(2.2, 0.06, 0.5, C.mustard, [8.2, 0.7, 20.9]));
       w.addInteractable({
         id: 'oats', pos: new THREE.Vector3(8.2, 0.7, 20.9), radius: 1.2, verbs: ['eat'], enabled: true, cooldown: 1,
         prompt: 'Hold C to eat the oats',

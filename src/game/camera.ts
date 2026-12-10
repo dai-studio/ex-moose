@@ -2,14 +2,12 @@ import * as THREE from 'three';
 import type { Moose } from './moose';
 import type { World } from './world';
 
-// design.dai "Camera": third-person, behind and above, high angle, limited
+// design.dai "Camera": third-person, behind and above, high angle, free 360°
 // orbit. Pulls back in the open, tightens in alleys and interiors.
 
 export interface CamConfig {
   /** Direction the camera looks (radians, 0 = +Z). */
   baseYaw: number;
-  /** Max orbit away from baseYaw. Infinity = free. */
-  orbitLimit: number;
   /** Base yaw slowly follows the moose heading. */
   follow: boolean;
   distance: number;
@@ -24,7 +22,7 @@ export class FollowCam {
   dist = 13;
   target = new THREE.Vector3();
   shake = 0;
-  cfg: CamConfig = { baseYaw: 0, orbitLimit: 1.1, follow: false, distance: 13, pitch: 0.82 };
+  cfg: CamConfig = { baseYaw: 0, follow: false, distance: 13, pitch: 0.82 };
   private ray = new THREE.Ray();
 
   constructor(public camera: THREE.PerspectiveCamera) {}
@@ -46,8 +44,8 @@ export class FollowCam {
         this.yaw += diff * Math.min(1, dt * 0.6);
       }
     } else this.yaw = c.baseYaw;
-    this.orbit = THREE.MathUtils.clamp(this.orbit + orbitInput, -c.orbitLimit, c.orbitLimit);
-    if (!c.follow && Math.abs(orbitInput) < 1e-4 && c.orbitLimit < 3) this.orbit *= Math.exp(-dt * 0.15);
+    // free 360° orbit: the view stays wherever the player leaves it
+    this.orbit = Math.atan2(Math.sin(this.orbit + orbitInput), Math.cos(this.orbit + orbitInput));
 
     const want = c.distanceAt?.(moose.pos) ?? c.distance;
     this.dist += (want - this.dist) * Math.min(1, dt * 1.5);
