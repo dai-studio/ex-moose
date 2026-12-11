@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:dai="https://dai.studio/schema/dai/1.0" id="Definitions_1" name="Saddle Creek" targetNamespace="https://dai.studio/workflow">
-  <bpmn:process id="Process_1" name="Saddle Creek" isExecutable="false">
+  <bpmn:process id="Process_1" name="Re: The Moose" isExecutable="false">
     <bpmn:extensionElements>
-      <dai:workflowMeta description="Design plan for Saddle Creek: a low-poly WebGL game about a bull moose causing mischief in a small Wyoming town." version="0.1.0">
+      <dai:workflowMeta description="Design plan for Re: The Moose: a low-poly WebGL game about a bull moose causing mischief in Saddle Creek, a small Wyoming town." version="0.1.0">
         <dai:taskTypeEntry type="dai.types.ai.context" stepType="context" description="Background knowledge, grounding data, or reference material that informs downstream steps. Does not produce output itself — it shapes how the AI reasons." />
         <dai:taskTypeEntry type="dai.types.ai.rule" stepType="rule" description="A constraint, policy, or business rule the AI must respect and enforce throughout the workflow. Scope, priority, and enforcement level determine how strictly it applies." />
       </dai:workflowMeta>

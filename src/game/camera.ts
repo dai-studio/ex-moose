@@ -22,6 +22,11 @@ export class FollowCam {
   dist = 13;
   target = new THREE.Vector3();
   shake = 0;
+  /** Title-screen portrait: 1 frames the moose close up on the right of the screen. */
+  portrait = 0;
+  portraitOn = false;
+  /** Extra yaw of the portrait shot, circling the moose. */
+  private spin = 0;
   cfg: CamConfig = { baseYaw: 0, follow: false, distance: 13, pitch: 0.82 };
   private ray = new THREE.Ray();
 
@@ -35,8 +40,21 @@ export class FollowCam {
     this.target.copy(moose.pos).add(new THREE.Vector3(0, 1.6, 0));
   }
 
+  /** Start the title-screen portrait: a slow circle that opens on the moose's three-quarter front. */
+  startPortrait(moose: Moose) {
+    this.portraitOn = true;
+    this.portrait = 1;
+    const want = moose.yaw + Math.PI - 0.75;
+    const d = want - (this.yaw + this.orbit);
+    this.spin = Math.atan2(Math.sin(d), Math.cos(d));
+  }
+
   update(dt: number, moose: Moose, orbitInput: number, world: World) {
     const c = this.cfg;
+    this.portrait += ((this.portraitOn ? 1 : 0) - this.portrait) * Math.min(1, dt * 2.2);
+    if (this.portrait < 0.002) this.portrait = 0;
+    const f = this.portrait * this.portrait * (3 - 2 * this.portrait);
+    if (this.portraitOn) this.spin += dt * 0.12;
     if (c.follow) {
       if (Math.abs(moose.speed) > 0.5 && Math.abs(orbitInput) < 1e-4) {
         let diff = moose.yaw - this.yaw;
@@ -51,16 +69,23 @@ export class FollowCam {
     this.dist += (want - this.dist) * Math.min(1, dt * 1.5);
     const look = moose.pos.clone().add(new THREE.Vector3(0, 1.6, 0)).addScaledVector(moose.forward(), Math.min(2, Math.abs(moose.speed) * 0.5));
     this.target.lerp(look, Math.min(1, dt * 4));
-    const yaw = this.yaw + this.orbit;
-    const h = Math.cos(c.pitch) * this.dist;
-    const pos = new THREE.Vector3(this.target.x - Math.sin(yaw) * h, this.target.y + Math.sin(c.pitch) * this.dist, this.target.z - Math.cos(yaw) * h);
+    const yaw = this.yaw + this.orbit + this.spin * f;
+    const dist = this.dist + (9 - this.dist) * f;
+    const pitch = c.pitch + (0.3 - c.pitch) * f;
+    // portrait: aim left of the moose so it sits in the right third, clear of the title card
+    const cam = this.camera;
+    const halfW = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.aspect * dist;
+    const side = halfW * 0.4 * f * Math.min(1, Math.max(0, (cam.aspect - 1) / 0.5));
+    const aim = this.target.clone().add(new THREE.Vector3(Math.cos(yaw) * side, -0.3 * f, -Math.sin(yaw) * side));
+    const h = Math.cos(pitch) * dist;
+    const pos = new THREE.Vector3(aim.x - Math.sin(yaw) * h, aim.y + Math.sin(pitch) * dist, aim.z - Math.cos(yaw) * h);
     if (this.shake > 0) {
       this.shake = Math.max(0, this.shake - dt);
       pos.x += (Math.random() - 0.5) * this.shake * 0.6;
       pos.y += (Math.random() - 0.5) * this.shake * 0.6;
     }
     this.camera.position.copy(pos);
-    this.camera.lookAt(this.target);
+    this.camera.lookAt(aim);
 
     // fade buildings between camera and moose
     const mp = moose.pos.clone().add(new THREE.Vector3(0, 1.5, 0));
@@ -81,6 +106,6 @@ export class FollowCam {
 
   /** Movement axes for the moose controller: the camera's ground yaw. */
   get groundYaw() {
-    return this.yaw + this.orbit;
+    return this.yaw + this.orbit + this.spin * this.portrait;
   }
 }

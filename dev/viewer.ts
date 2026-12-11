@@ -1,4 +1,4 @@
-// Saddle Creek asset viewer: development only.
+// Re: The Moose asset viewer: development only.
 // Served by the dev server at /dev/viewer.html. The production build only bundles
 // index.html, so nothing here ships with the game.
 //

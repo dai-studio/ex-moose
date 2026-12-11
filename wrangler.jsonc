@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // Saddle Creek: a static Vite build served as Workers Static Assets (no Worker script).
+  // Re: The Moose: a static Vite build served as Workers Static Assets (no Worker script).
   "name": "saddle-creek",
   "compatibility_date": "2026-12-08",
   "assets": {

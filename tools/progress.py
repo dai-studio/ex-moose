@@ -19,5 +19,6 @@ while i < len(a):
         s['log'].append(__import__('datetime').date.today().isoformat() + ': ' + a[i+1]); i += 2
     else:
         raise SystemExit('bad arg ' + a[i])
+s['updated'] = __import__('datetime').date.today().isoformat()
 json.dump(s, open(p, 'w'), indent=1)
 subprocess.run(['python3', os.path.join(S, 'progress_gen.py'), p, os.path.join(S, '..', 'progress.dai')], check=True)

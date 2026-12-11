@@ -72,6 +72,10 @@ canvas { display: block; }
   background: #f4ecd6; border: 12px solid #5a3f28; padding: 30px 46px; max-width: 620px; text-align: center; color: #2a2724;
   box-shadow: 0 14px 40px rgba(0,0,0,.45); transform: rotate(-1deg);
 }
+.card.title { justify-content: flex-start; padding-left: 4vw; background: linear-gradient(90deg, rgba(42,39,36,.6), rgba(42,39,36,.15) 55%, rgba(42,39,36,0)); }
+.card.title .card-inner { max-width: 520px; padding: 26px 36px; }
+.card.title h1 { font-size: 58px; }
+@media (max-aspect-ratio: 1/1) { .card.title { justify-content: center; padding-left: 0; } }
 .card h1 { font-size: 64px; margin: 0; color: #a4452c; letter-spacing: .03em; text-shadow: 2px 2px 0 #d9a33a; }
 .card h2 { font-size: 30px; margin: 0 0 8px; color: #a4452c; }
 .card p { font-size: 17px; line-height: 1.45; margin: 10px 0; }

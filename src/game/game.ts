@@ -94,7 +94,7 @@ export class Game {
         this.loadLevel(i, true);
         return;
       }
-      console.warn(`[saddle-creek] ?level=${q} not found. Use 0-${this.levels.length - 1} or one of: ${ids.join(', ')}`);
+      console.warn(`[re-the-moose] ?level=${q} not found. Use 0-${this.levels.length - 1} or one of: ${ids.join(', ')}`);
     }
     const save = readSave();
     if (save) {
@@ -162,9 +162,10 @@ export class Game {
       : resume
         ? `Press Enter to continue: ${this.level!.title}`
         : 'Press Enter to wander into town';
+    this.cam.startPortrait(this.moose);
     this.hud.showCard(`<div class="card-inner">
-      <h1>Saddle Creek</h1>
-      <div class="tag">A moose. A small Wyoming town. Mischief, never malice.</div>
+      <h1>Re: The Moose</h1>
+      <div class="tag">A moose. Saddle Creek, Wyoming. Mischief, never malice.</div>
       <div class="keys">
         <b>WASD</b><span>Walk (camera-relative)</span>
         <b>Shift</b><span>Trot: loud, scary, hard to stop</span>
@@ -178,6 +179,7 @@ export class Game {
       <p>Gamepad works too.</p>
       <div class="go">${go}</div>
     </div>`);
+    this.hud.card.classList.add('title');
     this.hud.card.onclick = () => this.startFromTitle();
   }
 
@@ -185,7 +187,9 @@ export class Game {
     if (this.mode !== 'title') return;
     this.audio.start();
     this.hud.hideCard();
+    this.hud.card.classList.remove('title');
     this.hud.card.onclick = null;
+    this.cam.portraitOn = false;
     this.mode = 'play';
     this.board.load(this.level!.heading, this.level!.complaints);
     if (this.pending) {
@@ -324,7 +328,7 @@ export class Game {
       w.stepProps(dt);
       if (this.mode === 'play') this.level?.update(this.ctx, dt);
       if (this.moose.isBellowing) this.cam.shake = Math.max(this.cam.shake, 0.15);
-      const orbit = this.mode === 'title' ? dt * 0.12 : live === inp ? inp.orbit : 0;
+      const orbit = live === inp ? inp.orbit : 0;
       this.cam.update(dt, this.moose, orbit, w);
       this.stage.followSun(this.moose.pos);
       // music intensity: humans upset nearby

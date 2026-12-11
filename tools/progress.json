@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-10",
  "items": [
   {
    "id": "prog_p01",
@@ -34,14 +34,14 @@
    "plan": "plan_p05",
    "name": "P5: Complaint Board and Levels",
    "status": "done",
-   "notes": "Level interface, event bus, bulletin-board UI with FILED stamp, final complaint reveal, title, pause and level-complete cards, fade transitions."
+   "notes": "Level interface, event bus, bulletin-board UI with FILED stamp, final complaint reveal, title, pause and level-complete cards, fade transitions. Title screen updated 2026-12-10: the game is now called Re: The Moose, and the title card sits on the left while a portrait camera circles the moose on the right."
   },
   {
    "id": "prog_p06",
    "plan": "plan_p06",
    "name": "P6: Camera and Audio",
    "status": "done",
-   "notes": "Follow camera with limited or free orbit, auto distance and building fade-out when buildings block the view. Procedural Web Audio: bellow, hoof clops (wood vs dirt), bell, honk, coins, stamps, barks, adaptive western loop. Audio runs without errors but has not been listened to yet."
+   "notes": "Follow camera with free 360\u00b0 orbit (saved with progress), auto distance and building fade-out when buildings block the view. Procedural Web Audio: bellow, hoof clops (wood vs dirt), bell, honk, coins, stamps, barks, adaptive western loop. Audio runs without errors but has not been listened to yet."
   },
   {
    "id": "prog_p07",
@@ -62,14 +62,14 @@
    "plan": "plan_p09",
    "name": "P9: Level 2 \u2013 Gas Station and Motel",
    "status": "done",
-   "notes": "Gas Station and Motel: highway with faster traffic; Gas-N-Go with canopy, pumps and a service-window counter; SUDS car wash with a big red button and spinning brushes; Elk Horn Motel (office, rooms 1-6, hollow Room 7 with locked back door, bed and TV); pool; ice machine; RV; Dusty, Darlene and the Tourist Family (Harold photographs the moose). Verified headless in Chrome: car wash pulls Dusty away so the moose can take the jerky; drink from the pool; honk the RV; kick over the ice machine so Darlene sweeps and leaves the key; wear the flamingo float for the photo; unlock Room 7 with the key, TV on, lie on the bed for the final. Main Street and Woods regression-tested; production build passes."
+   "notes": "Gas Station and Motel: highway with faster traffic; Gas-N-Go with pumps (canopy later removed), a service counter, and double doors Dusty keeps shut; SUDS car wash with a big red button and spinning brushes; Elk Horn Motel (office, rooms 1-6, hollow Room 7 with a locked back door and a shut front door, bed and TV); pool; ice machine; RV; Dusty, Darlene and the Tourist Family (Harold photographs the moose). Verified headless in Chrome: car wash pulls Dusty away, he leaves the store doors open, and the moose walks in and takes the jerky from the back shelf; drink from the pool; honk the RV; kick over the ice machine so Darlene sweeps and leaves the key; wear the flamingo float for the photo; unlock Room 7 with the key, TV on, lie on the bed for the final. Main Street and Woods regression-tested; production build passes."
   },
   {
    "id": "prog_p10",
    "plan": "plan_p10",
    "name": "P10: Level 3 \u2013 Feed Store and Ranch",
    "status": "done",
-   "notes": "Feed Store and Ranch: Hank's Feed & Seed with a hay stack; the Bar-W corral, gate and Duchess's stable; a windmill and stock tank; a chicken run with nine flocking chickens; Duchess the horse; Wes, Hank and a horse buyer. Verified headless in Chrome: eat the oats; knock the top hay bale off; flip the latch so the chickens escape and Wes chases them, which puts the ribbon back on the wall; wear the ribbon; shut Wes on the wrong side of his gate; pump the tank until it overflows. For the final, the buyer walks up, Wes brings him to the stall, and the moose is inside wearing the ribbon. The Gas Station now hands off to the Ranch; Gas Station, Main Street and Woods regression-tested; production build passes."
+   "notes": "Feed Store and Ranch: Hank's Feed & Seed with a hay stack; the Bar-W corral, gate and Duchess's stable; a windmill and stock tank; a chicken run with nine flocking chickens; Duchess the horse; Wes, Hank and a horse buyer. Verified headless in Chrome: eat the oats; knock the top hay bale off; flip the latch so the chickens escape and Wes chases them, which puts the ribbon back on the wall; wear the ribbon; shut Wes on the wrong side of his gate; pump the tank until it overflows. For the final, the buyer walks up, Wes brings him to the stall, and the moose is inside wearing the ribbon. The Gas Station now hands off to the Ranch; Gas Station, Main Street and Woods regression-tested; production build passes. Later rebuilt Duchess's neck and head, and fixed the upside-down windmill tower."
   },
   {
    "id": "prog_p11",
@@ -90,13 +90,21 @@
    "plan": "plan_p13",
    "name": "P13: Moose Stash and Postgame",
    "status": "todo",
-   "notes": "Next up: the Moose Stash and postgame."
+   "notes": "Next up. Save and resume in localStorage was built early (2026-12-09) and is already in the game. Still to do: the Moose Stash hub with trophies, level select, and night versions of each level with bonus complaints."
   },
   {
    "id": "prog_p14",
    "plan": "plan_p14",
    "name": "P14: Polish and Playtest",
-   "status": "todo"
+   "status": "doing",
+   "notes": "Started early, from playtest feedback (2026-12-09 to 2026-12-10). Done so far: z-fighting cleared on all six levels (with an in-page detector), sign text fitted to its board, pole signs fixed, Room 7 entry, Gas-N-Go canopy removed and store door distraction added, Duchess's head, windmill, 360\u00b0 camera, ?level= debug start, rename to Re: The Moose, and the title-screen moose. Still to do: tuning, a performance pass, accessibility (key remapping, reduced motion), clearer final-objective hints (for example naming the missing item at the parade start), and a full playthrough."
+  },
+  {
+   "id": "prog_dev",
+   "plan": "plan_dev",
+   "name": "D1: Developer Tools",
+   "status": "done",
+   "notes": "?level=<index or id> debug start that never touches the save; the dev-only asset viewer at dev/viewer.html (npm run viewer) with 136 named models, rotation, views, wireframe and deep links, never included in the production build; headless puppeteer checks for each level, z-fighting, sign clipping and sign occlusion."
   }
  ],
  "decisions": [
@@ -143,7 +151,9 @@
   "Removed the pump canopy; its four columns were awkward to navigate between.",
   "Duchess has a tapered, narrow-deep neck with a mane, and a long nose-down head with cheeks, muzzle, ears, eyes and a forelock, replacing the box neck.",
   "The asset viewer is a dev-only page, dev/viewer.html (npm run viewer, or /dev/viewer.html on the dev server). The production build bundles only index.html, so it never ships; verified dist contains no viewer code.",
-  "The viewer builds every level for real in an off-screen World and collects its models, so it always shows exactly what the game builds. Props and people use their in-game names; animals, vehicles, buildings and scenery are labelled at their creation site with asset(obj, name, kind), a userData tag with no game effect. IDs are level/slug, e.g. ranch/duchess-horse."
+  "The viewer builds every level for real in an off-screen World and collects its models, so it always shows exactly what the game builds. Props and people use their in-game names; animals, vehicles, buildings and scenery are labelled at their creation site with asset(obj, name, kind), a userData tag with no game effect. IDs are level/slug, e.g. ranch/duchess-horse.",
+  "Game renamed from Saddle Creek to Re: The Moose (title screen, page title, viewer, docs, package name). The town stays Saddle Creek and is named in the title-screen tagline. The Cloudflare Worker name (saddle-creek) and the save key are unchanged so the live domain and existing saves keep working.",
+  "Title screen shows the moose: the title card sits on the left and a portrait camera (9 m, low angle) circles the moose on the right, opening on its three-quarter front. Pressing Enter eases back to the gameplay camera. On tall or square screens the card stays centred."
  ],
  "log": [
   "2026-12-08: Created plan.dai and progress.dai from design.dai.",
@@ -163,6 +173,9 @@
   "2026-12-09: Fixed the moose getting stuck halfway into Room 7. Closed the front doorway with a locked door and a hint; the TV only responds from inside the room and the front door only from outside. The back-door entry, the Gas Station final, and the z-fight and sign checks pass.",
   "2026-12-09: Gas Station: canopy removed, store door plus distraction loop for the jerky, back shelf (1.35 m tall so the moose's body stops at it). Ranch: rebuilt Duchess's head and neck. The walk-through test reaches the shelf 10 s after the car wash with Dusty away 22 s, and the doors close again about 40 s later. Gas and Ranch tests, the z-fight check and the build pass.",
   "2026-12-09: Added the asset viewer: 136 models across the moose, six levels and highway traffic. Searchable list grouped by level, type filters, orbit rotation with auto-rotate, front/side/back/top views (front detected from the side the model's sign text faces), wireframe, 1 m grid, 1.8 m person reference, and an info panel with size, triangle count, colours and source file. IDs are deep-linkable (#ranch/duchess-horse) and copyable. Also widened Duchess's hooves (sides were 5 mm from the legs). All level tests and the build pass.",
-  "2026-12-09: Fixed the upside-down windmill: the tower legs leaned outward, so it was narrow at the ground and wide at the top. Now it's 2.2 m wide at the base, narrowing to the wheel, with braces on all four faces. Ranch tests, the z-fight check and the build pass."
+  "2026-12-09: Fixed the upside-down windmill: the tower legs leaned outward, so it was narrow at the ground and wide at the top. Now it's 2.2 m wide at the base, narrowing to the wheel, with braces on all four faces. Ranch tests, the z-fight check and the build pass.",
+  "2026-12-10: Renamed the game to Re: The Moose.",
+  "2026-12-10: Title screen now frames the moose beside the title card.",
+  "2026-12-10: Updated plan.dai and progress.dai: P14 Polish marked In Progress (playtest fixes so far), P13 notes that save/resume is already built, new D1 Developer Tools card, and P5/P6/P9/P10 updated for the title screen, 360\u00b0 camera, store door and Ranch model fixes."
  ]
 }

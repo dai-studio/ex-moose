@@ -37,11 +37,11 @@ tasks.append(f'    <bpmn:task id="prog_log" name="Work Log" dai:type="dai.types.
 shapes.append('      <bpmndi:BPMNShape id="prog_log_di" bpmnElement="prog_log"><dc:Bounds x="409" y="60" width="160" height="120" /></bpmndi:BPMNShape>')
 
 done = sum(1 for i in state["items"] if i["status"] == "done")
-desc = f"Progress tracker for Saddle Creek (plan.dai). {done}/{len(state['items'])} plan steps done. Updated {state['updated']}."
+desc = f"Progress tracker for Re: The Moose (plan.dai). {done}/{len(state['items'])} plan steps done. Updated {state['updated']}."
 
 xml = f'''<?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:dai="https://dai.studio/schema/dai/1.0" id="Definitions_progress" targetNamespace="https://dai.studio/workflow">
-  <bpmn:process id="Process_progress" name="Saddle Creek – Progress" isExecutable="false">
+  <bpmn:process id="Process_progress" name="Re: The Moose – Progress" isExecutable="false">
     <bpmn:extensionElements>
       <dai:workflowMeta description={attr(desc)} version="0.1.0">
         <dai:taskTypeEntry type="dai.types.ai.context" stepType="context" description="Background knowledge, grounding data, or reference material that informs downstream steps. Does not produce output itself — it shapes how the AI reasons." />
