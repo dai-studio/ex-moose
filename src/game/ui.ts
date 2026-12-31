@@ -24,6 +24,21 @@ function el(tag: string, cls: string, parent?: HTMLElement, html?: string) {
   return e;
 }
 
+/** Repeatable random numbers from a string, so a note hangs the same way after a reload. */
+function rngFrom(text: string) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return () => {
+    h = (h + 0x6d2b79f5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Steepest a note hangs, in degrees. Any more and neighbours cover each other's text. */
+const MAX_TILT = 3.6;
+
 export class Board {
   root: HTMLElement;
   private list: HTMLElement;
@@ -45,9 +60,25 @@ export class Board {
     this.header.innerHTML = heading;
     this.list.innerHTML = '';
     this.items = defs.map((d) => ({ ...d, done: false }));
-    this.items.forEach((c, i) => {
+    let last = 0, lean = 0;
+    this.items.forEach((c) => {
       const note = el('div', 'note' + (c.final ? ' final hidden' : ''), this.list);
-      note.style.setProperty('--tilt', `${((i * 37) % 7) - 3}deg`);
+      // pinned up by hand: every note sits a little differently, and never quite like the one above
+      const r = rngFrom(c.text);
+      const between = (a: number, b: number) => a + r() * (b - a);
+      let tilt = 0;
+      // try again if it matches the note above, or if the whole board starts to lean one way
+      for (let n = 0; n < 30; n++) {
+        tilt = between(-MAX_TILT, MAX_TILT);
+        if (Math.abs(tilt - last) > 1.2 && Math.abs(Math.abs(tilt) - Math.abs(last)) > 0.5 && Math.abs(lean + tilt) < 3.8) break;
+      }
+      lean += tilt;
+      last = tilt;
+      note.style.setProperty('--tilt', `${tilt.toFixed(2)}deg`);
+      note.style.setProperty('--shift', `${between(-5, 5).toFixed(1)}px`);
+      note.style.setProperty('--pin', `${between(38, 62).toFixed(0)}%`);
+      note.style.setProperty('--stamp-tilt', `${between(-24, 9).toFixed(1)}deg`);
+      note.style.setProperty('--stamp-right', `${between(4, 46).toFixed(0)}px`);
       el('div', 'pin', note);
       el('div', 'note-text', note, c.text);
       el('div', 'note-author', note, '— ' + c.author);

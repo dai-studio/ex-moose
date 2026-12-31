@@ -18,23 +18,24 @@ canvas { display: block; }
 .board-list { display: flex; flex-direction: column; gap: 8px; }
 .board-foot { color: #e7d6b5; opacity: .7; font-size: 11px; text-align: right; margin-top: 6px; }
 .note {
-  position: relative; background: #f4ecd6; padding: 9px 12px 7px; transform: rotate(var(--tilt));
+  position: relative; background: #f4ecd6; padding: 9px 12px 7px;
+  transform: translateX(var(--shift)) rotate(var(--tilt)); transform-origin: var(--pin) 0;
   box-shadow: 0 2px 5px rgba(0,0,0,.3); color: #2a2724; font-size: 14px; line-height: 1.25;
 }
 .note:nth-child(3n) { background: #f0e3b8; }
 .note:nth-child(3n+1) { background: #ece9df; }
 .note.final { background: #f6d9a6; border: 2px dashed #a4452c; font-weight: bold; }
 .note.reveal { animation: reveal .7s ease; }
-.pin { position: absolute; top: -4px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: #a4452c; box-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.pin { position: absolute; top: -4px; left: var(--pin); width: 10px; height: 10px; border-radius: 50%; background: #a4452c; box-shadow: 0 1px 2px rgba(0,0,0,.5); }
 .note-author { font-style: italic; font-size: 12px; color: #6b5a45; text-align: right; margin-top: 3px; }
 .stamp {
-  position: absolute; right: 8px; top: 50%; transform: translateY(-50%) rotate(-14deg) scale(2.4); opacity: 0;
+  position: absolute; right: var(--stamp-right); top: 50%; transform: translateY(-50%) rotate(var(--stamp-tilt)) scale(2.4); opacity: 0;
   color: #b3261e; border: 3px solid #b3261e; padding: 1px 7px; font-weight: bold; font-family: 'Courier New', monospace; letter-spacing: .1em;
   font-size: 15px; transition: transform .25s cubic-bezier(.3,1.6,.6,1), opacity .2s;
 }
-.note.filed .stamp { opacity: .85; transform: translateY(-50%) rotate(-14deg) scale(1); }
+.note.filed .stamp { opacity: .85; transform: translateY(-50%) rotate(var(--stamp-tilt)) scale(1); }
 .note.filed .note-text { color: #7a6f63; }
-@keyframes reveal { from { transform: scale(.2) rotate(20deg); opacity: 0; } to { transform: rotate(var(--tilt)); opacity: 1; } }
+@keyframes reveal { from { transform: scale(.2) rotate(20deg); opacity: 0; } to { transform: translateX(var(--shift)) rotate(var(--tilt)); opacity: 1; } }
 
 /* ---------- bubbles / hud ---------- */
 .bubble {
