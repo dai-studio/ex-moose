@@ -27,10 +27,13 @@ export class Input {
   private padPrev: boolean[] = [];
   /** A pad only drives the game after one of its buttons is pressed (ignores idle stick drift). */
   private padActive = false;
+  /** While a dialog is open, keys and pads belong to it. */
+  private blocked = false;
   state: InputState = this.empty();
 
   constructor(el: HTMLElement) {
     window.addEventListener('keydown', (e) => {
+      if (this.blocked) return;
       if (PREVENT.has(e.code)) e.preventDefault();
       if (!e.repeat) this.pressed.add(e.code);
       this.keys.add(e.code);
@@ -46,11 +49,18 @@ export class Input {
     el.addEventListener('contextmenu', (e) => e.preventDefault());
   }
 
+  setBlocked(on: boolean) {
+    this.blocked = on;
+    this.keys.clear();
+    this.pressed.clear();
+  }
+
   private empty(): InputState {
     return { moveX: 0, moveY: 0, trot: false, grab: false, swing: false, bellow: false, lower: false, orbit: 0, confirm: false, board: false, pause: false, any: false };
   }
 
   poll(dt: number) {
+    if (this.blocked) return (this.state = this.empty());
     const k = (c: string) => this.keys.has(c);
     const p = (c: string) => this.pressed.has(c);
     const s = this.empty();
