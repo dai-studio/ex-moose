@@ -167,7 +167,7 @@ export function makeWoods(): Level {
       void dt;
       const t = w.time;
       // tutorial hints, in order of the trail
-      if (t > 1.5) hint(ctx, 'move', '<b>WASD</b> to walk. Hold <b>Shift</b> to trot. Drag the mouse to look around.');
+      if (t > 1.5) hint(ctx, 'move', '<b>WASD</b> or <b>arrow keys</b> to walk. Hold <b>Shift</b> to trot. Drag the mouse to look around.');
       if (m.pos.z > -27 && !b.isDone('berries')) hint(ctx, 'eat', 'Huckleberries! Walk up to the bush and hold <b>C</b> to lower your head and graze.');
       if (m.pos.z > -14) hint(ctx, 'swing', 'A trail map on a post. Press <b>Space</b> to swing your antlers.');
       if (m.pos.z > -4 && !b.isDone('mix')) hint(ctx, 'bellow', 'A hiker with trail mix. Press <b>Q</b> to bellow. People drop things when startled.');

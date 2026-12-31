@@ -1,4 +1,5 @@
 // Keyboard, mouse and gamepad input (design.dai "Movement and Controls").
+// Walk is on WASD and the arrow keys; the keyboard camera is on Z / X.
 // Lower Head is on C, not Ctrl: Ctrl+W would close the browser tab.
 
 export interface InputState {
@@ -53,14 +54,14 @@ export class Input {
     const k = (c: string) => this.keys.has(c);
     const p = (c: string) => this.pressed.has(c);
     const s = this.empty();
-    s.moveX = (k('KeyD') ? 1 : 0) - (k('KeyA') ? 1 : 0);
-    s.moveY = (k('KeyW') ? 1 : 0) - (k('KeyS') ? 1 : 0);
+    s.moveX = (k('KeyD') || k('ArrowRight') ? 1 : 0) - (k('KeyA') || k('ArrowLeft') ? 1 : 0);
+    s.moveY = (k('KeyW') || k('ArrowUp') ? 1 : 0) - (k('KeyS') || k('ArrowDown') ? 1 : 0);
     s.trot = k('ShiftLeft') || k('ShiftRight');
     s.grab = p('KeyE');
     s.swing = p('Space');
     s.bellow = p('KeyQ');
     s.lower = k('KeyC');
-    s.orbit = -this.mouseDX * 0.006 + ((k('ArrowLeft') ? 1 : 0) - (k('ArrowRight') ? 1 : 0)) * 2.0 * dt;
+    s.orbit = -this.mouseDX * 0.006 + ((k('KeyZ') ? 1 : 0) - (k('KeyX') ? 1 : 0)) * 2.0 * dt;
     s.confirm = p('Enter') || p('Space');
     s.board = p('Tab');
     s.pause = p('Escape') || p('KeyP');
