@@ -153,7 +153,7 @@ export function makeRanch(): Level {
     trophy: "Duchess's blue ribbon",
     spawn: [-44, 0, Math.PI / 2],
     camera: {
-      baseYaw: 0, follow: false, distance: 16, pitch: 0.86,
+      distance: 16, pitch: 0.86,
       distanceAt: (p) => (inZone(STALL, p) ? 10 : undefined),
     },
     complaints: [

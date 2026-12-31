@@ -247,7 +247,7 @@ export function makeDays(): Level {
     heading: 'Saddle Creek Days Committee<small>Complaints Re: The Moose</small>',
     trophy: 'The Grand Marshal sash',
     spawn: [-44, 0, Math.PI / 2],
-    camera: { baseYaw: 0, follow: false, distance: 16, pitch: 0.86 },
+    camera: { distance: 16, pitch: 0.86 },
     complaints: [
       { id: 'pie', text: 'My huckleberry pie won first prize. I did not enter it. A MOOSE entered it.', author: 'Marge, Prairie Rose Diner' },
       { id: 'float', text: 'There is a moose on the hardware float. It is not part of the display.', author: "Hank, Hank's Hardware" },
