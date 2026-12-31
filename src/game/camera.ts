@@ -96,7 +96,10 @@ export class FollowCam {
     this.ray.set(pos, dir.normalize());
     const hit = new THREE.Vector3();
     for (const o of world.occluders) {
-      const blocking = !!this.ray.intersectBox(o.box, hit) && hit.distanceTo(pos) < len - 0.5;
+      // Up close the camera can sit inside the box itself (above the ceiling, below the top of a
+      // false front). The ray then only reports where it leaves the box, so check for that first.
+      const inside = o.box.distanceToPoint(pos) < 0.3;
+      const blocking = inside || (!!this.ray.intersectBox(o.box, hit) && hit.distanceTo(pos) < len - 0.5);
       const t = blocking ? 0.07 : 1;
       o.opacity += (t - o.opacity) * Math.min(1, dt * 6);
       for (const m of o.mats) {
