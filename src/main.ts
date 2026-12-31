@@ -1,3 +1,4 @@
+import { setUpBuiltWith } from './builtWith';
 import { Game } from './game/game';
 import { makeWoods } from './levels/woods';
 import { makeMainStreet } from './levels/mainstreet';
@@ -6,4 +7,5 @@ import { makeRanch } from './levels/ranch';
 import { makeRiver } from './levels/river';
 import { makeDays } from './levels/days';
 
-new Game(document.getElementById('app')!, [makeWoods, makeMainStreet, makeGasStation, makeRanch, makeRiver, makeDays]);
+const game = new Game(document.getElementById('app')!, [makeWoods, makeMainStreet, makeGasStation, makeRanch, makeRiver, makeDays]);
+setUpBuiltWith(document.querySelector<HTMLAnchorElement>('#built-with')!, (open) => game.setDialogOpen(open));

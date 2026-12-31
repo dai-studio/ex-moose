@@ -288,6 +288,12 @@ export class Game {
     };
   }
 
+  /** The "Built with" dialog covers the game: pause it and leave the keys to the dialog. */
+  setDialogOpen(open: boolean) {
+    this.input.setBlocked(open);
+    if (open && this.mode === 'play') this.pause();
+  }
+
   private resume() {
     this.hud.hideCard();
     this.mode = 'play';
