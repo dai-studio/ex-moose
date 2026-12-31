@@ -10,8 +10,6 @@ export interface SaveData {
   filed: string[];
   pos: [number, number, number];
   yaw: number;
-  /** Camera orbit around the level's base view. */
-  cam?: number;
   worn: string[];
   holding: string | null;
   time: number;

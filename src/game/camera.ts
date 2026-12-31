@@ -2,14 +2,19 @@ import * as THREE from 'three';
 import type { Moose } from './moose';
 import type { World } from './world';
 
-// design.dai "Camera": third-person, behind and above, high angle, free 360°
-// orbit. Pulls back in the open, tightens in alleys and interiors.
+// design.dai "Camera": third-person, behind and above, high angle. Trails the
+// moose, and can be turned a full 360° to look around. Pulls back in the open,
+// tightens in alleys and interiors.
+
+/** Seconds of walking before the camera trails again after the player turns it. */
+const LOOK_HOLD = 1.2;
+/** How eagerly the view swings behind the moose (per second), walking and standing. */
+const TRAIL_WALK = 0.55;
+const TRAIL_IDLE = 1.6;
+/** Fastest the view swings by itself (radians per second). */
+const TRAIL_MAX = 1.6;
 
 export interface CamConfig {
-  /** Direction the camera looks (radians, 0 = +Z). */
-  baseYaw: number;
-  /** The view slowly settles behind the moose while it walks away from the camera. */
-  follow: boolean;
   distance: number;
   pitch: number;
   /** Optional per-position distance override (tight spaces). */
@@ -17,8 +22,12 @@ export interface CamConfig {
 }
 
 export class FollowCam {
+  /** Ground direction the camera looks (radians, 0 = +Z). */
   yaw = 0;
-  orbit = 0;
+  /** Counts down while walking after the player turns the camera; trailing waits for it. */
+  private lookT = 0;
+  /** Current speed of the automatic swing, eased so it never jerks. */
+  private swing = 0;
   dist = 13;
   target = new THREE.Vector3();
   shake = 0;
@@ -27,15 +36,16 @@ export class FollowCam {
   portraitOn = false;
   /** Extra yaw of the portrait shot, circling the moose. */
   private spin = 0;
-  cfg: CamConfig = { baseYaw: 0, follow: false, distance: 13, pitch: 0.82 };
+  cfg: CamConfig = { distance: 13, pitch: 0.82 };
   private ray = new THREE.Ray();
 
   constructor(public camera: THREE.PerspectiveCamera) {}
 
   configure(cfg: CamConfig, moose: Moose) {
     this.cfg = cfg;
-    this.yaw = cfg.follow ? moose.yaw : cfg.baseYaw;
-    this.orbit = 0;
+    this.yaw = moose.yaw;
+    this.lookT = 0;
+    this.swing = 0;
     this.dist = cfg.distance;
     this.target.copy(moose.pos).add(new THREE.Vector3(0, 1.6, 0));
   }
@@ -45,34 +55,23 @@ export class FollowCam {
     this.portraitOn = true;
     this.portrait = 1;
     const want = moose.yaw + Math.PI - 0.75;
-    const d = want - (this.yaw + this.orbit);
+    const d = want - this.yaw;
     this.spin = Math.atan2(Math.sin(d), Math.cos(d));
   }
 
-  update(dt: number, moose: Moose, orbitInput: number, world: World) {
+  update(dt: number, moose: Moose, orbitInput: number, move: { x: number; y: number }, world: World) {
     const c = this.cfg;
     this.portrait += ((this.portraitOn ? 1 : 0) - this.portrait) * Math.min(1, dt * 2.2);
     if (this.portrait < 0.002) this.portrait = 0;
     const f = this.portrait * this.portrait * (3 - 2 * this.portrait);
     if (this.portraitOn) this.spin += dt * 0.12;
-    if (c.follow) {
-      if (Math.abs(moose.speed) > 0.5 && Math.abs(orbitInput) < 1e-4) {
-        // Settle the whole view (yaw + orbit) behind the moose. Chasing with yaw alone keeps the
-        // orbit offset, and since walking is camera-relative the moose would circle forever.
-        // Walking sideways or toward the camera doesn't turn the view, for the same reason.
-        let diff = moose.yaw - (this.yaw + this.orbit);
-        diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-        this.yaw += diff * Math.max(0, Math.cos(diff)) * Math.min(1, dt * 0.6);
-      }
-    } else this.yaw = c.baseYaw;
-    // free 360° orbit: the view stays wherever the player leaves it
-    this.orbit = Math.atan2(Math.sin(this.orbit + orbitInput), Math.cos(this.orbit + orbitInput));
+    this.trail(dt, moose, orbitInput, move);
 
     const want = c.distanceAt?.(moose.pos) ?? c.distance;
     this.dist += (want - this.dist) * Math.min(1, dt * 1.5);
     const look = moose.pos.clone().add(new THREE.Vector3(0, 1.6, 0)).addScaledVector(moose.forward(), Math.min(2, Math.abs(moose.speed) * 0.5));
     this.target.lerp(look, Math.min(1, dt * 4));
-    const yaw = this.yaw + this.orbit + this.spin * f;
+    const yaw = this.yaw + this.spin * f;
     const dist = this.dist + (9 - this.dist) * f;
     const pitch = c.pitch + (0.3 - c.pitch) * f;
     // portrait: aim left of the moose so it sits in the right third, clear of the title card
@@ -107,8 +106,31 @@ export class FollowCam {
     }
   }
 
-  /** Movement axes for the moose controller: the camera's ground yaw. */
+  /** Swing behind the moose, unless the player is looking around or walking toward the camera. */
+  private trail(dt: number, moose: Moose, orbitInput: number, move: { x: number; y: number }) {
+    const walking = Math.hypot(move.x, move.y) > 0.1;
+    let want = 0;
+    if (Math.abs(orbitInput) > 1e-4) {
+      this.yaw += orbitInput;
+      this.lookT = LOOK_HOLD;
+      this.swing = 0;
+    } else {
+      // standing still, a view the player chose stays put
+      if (walking) this.lookT = Math.max(0, this.lookT - dt);
+      if (this.lookT === 0) {
+        const d = moose.yaw - this.yaw;
+        const diff = Math.atan2(Math.sin(d), Math.cos(d));
+        // Walking is camera-relative: trailing while the moose heads for the camera would spin both forever.
+        const ease = walking ? Math.max(0, 1 + 1.5 * Math.min(0, move.y)) * TRAIL_WALK : TRAIL_IDLE;
+        want = THREE.MathUtils.clamp(diff * ease, -TRAIL_MAX, TRAIL_MAX);
+      }
+    }
+    this.swing += (want - this.swing) * Math.min(1, dt * 6);
+    this.yaw += this.swing * dt;
+  }
+
+  /** Movement axes for the moose controller: the camera's ground yaw (ignoring the title-screen sweep). */
   get groundYaw() {
-    return this.yaw + this.orbit + this.spin * this.portrait;
+    return this.yaw;
   }
 }

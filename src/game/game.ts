@@ -107,8 +107,7 @@ export class Game {
           this.levelTime = save.time ?? 0;
           this.moose.place(save.pos[0], save.pos[2], save.yaw);
           this.cam.configure(this.level!.camera, this.moose);
-          this.cam.orbit = save.cam ?? 0;
-          this.cam.update(0.016, this.moose, 0, this.world);
+          this.cam.update(0.016, this.moose, 0, { x: 0, y: 0 }, this.world);
         }
         return;
       }
@@ -145,7 +144,6 @@ export class Game {
       filed: this.board.filedIds(),
       pos: [+m.pos.x.toFixed(2), +m.pos.y.toFixed(2), +m.pos.z.toFixed(2)],
       yaw: +m.yaw.toFixed(3),
-      cam: +this.cam.orbit.toFixed(3),
       worn: m.worn.map((p) => p.name),
       holding: m.holding?.name ?? null,
       time: Math.round(this.levelTime),
@@ -214,7 +212,7 @@ export class Game {
     this.moose.frozen = false;
     this.moose.addTo(this.world.root);
     this.cam.configure(level.camera, this.moose);
-    this.cam.update(0.016, this.moose, 0, this.world);
+    this.cam.update(0.016, this.moose, 0, { x: 0, y: 0 }, this.world);
     if (!silent) {
       this.board.load(level.heading, level.complaints);
       this.hud.flashLevel(level.title, level.subtitle);
@@ -330,7 +328,7 @@ export class Game {
       if (this.mode === 'play') this.level?.update(this.ctx, dt);
       if (this.moose.isBellowing) this.cam.shake = Math.max(this.cam.shake, 0.15);
       const orbit = live === inp ? inp.orbit : 0;
-      this.cam.update(dt, this.moose, orbit, w);
+      this.cam.update(dt, this.moose, orbit, { x: live.moveX, y: live.moveY }, w);
       this.stage.followSun(this.moose.pos);
       // music intensity: humans upset nearby
       let upset = 0;

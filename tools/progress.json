@@ -154,7 +154,8 @@
   "The viewer builds every level for real in an off-screen World and collects its models, so it always shows exactly what the game builds. Props and people use their in-game names; animals, vehicles, buildings and scenery are labelled at their creation site with asset(obj, name, kind), a userData tag with no game effect. IDs are level/slug, e.g. ranch/duchess-horse.",
   "Game renamed from Saddle Creek to Re: The Moose (title screen, page title, viewer, docs, package name). The town stays Saddle Creek and is named in the title-screen tagline. The Cloudflare Worker name (saddle-creek) and the save key are unchanged so the live domain and existing saves keep working.",
   "Title screen shows the moose: the title card sits on the left and a portrait camera (9 m, low angle) circles the moose on the right, opening on its three-quarter front. Pressing Enter eases back to the gameplay camera. On tall or square screens the card stays centred.",
-  "Walking is on WASD and the arrow keys. The keyboard camera orbit moved from Left / Right arrows to Z / X so the arrows could walk; mouse drag is unchanged."
+  "Walking is on WASD and the arrow keys. The keyboard camera orbit moved from Left / Right arrows to Z / X so the arrows could walk; mouse drag is unchanged.",
+  "The camera trails the moose on every level. This replaces the earlier rule that the view stays where the player leaves it, and the camera angle is no longer saved. Up walks straight, Left / Right steer and the view swings round, and walking toward the camera holds the view until the moose stops. Turning the camera by hand pauses trailing until the moose has walked for 1.2 s."
  ],
  "log": [
   "2026-12-08: Created plan.dai and progress.dai from design.dai.",
@@ -178,6 +179,7 @@
   "2026-12-10: Renamed the game to Re: The Moose.",
   "2026-12-10: Title screen now frames the moose beside the title card.",
   "2026-12-10: Updated plan.dai and progress.dai: P14 Polish marked In Progress (playtest fixes so far), P13 notes that save/resume is already built, new D1 Developer Tools card, and P5/P6/P9/P10 updated for the title screen, 360\u00b0 camera, store door and Ranch model fixes.",
-  "2026-12-31: Added arrow keys for walking alongside WASD, moved the keyboard camera to Z / X, and updated the title screen, controls bar, tutorial hint and README. Input checks and the build pass."
+  "2026-12-31: Added arrow keys for walking alongside WASD, moved the keyboard camera to Z / X, and updated the title screen, controls bar, tutorial hint and README. Input checks and the build pass.",
+  "2026-12-31: Made the camera trail the moose on all levels. Checked by simulating every direction at walk and trot, and by playing Main Street in headless Chrome: 60 fps and a clean console. The build passes."
  ]
 }

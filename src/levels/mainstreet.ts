@@ -52,7 +52,7 @@ export function makeMainStreet(): Level {
     trophy: 'A huckleberry pie and a cowboy hat',
     spawn: [-44, 0, Math.PI / 2],
     camera: {
-      baseYaw: 0, follow: false, distance: 15, pitch: 0.86,
+      distance: 15, pitch: 0.86,
       distanceAt: (p) => (inZone(HARDWARE_IN, p) ? 9.5 : undefined),
     },
     complaints: [

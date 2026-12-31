@@ -24,7 +24,7 @@ Being a moose also helps. People are afraid to get close, and your antlers knock
 | Space | Antler swing |
 | Q | Bellow |
 | C | Lower head |
-| Mouse drag, or Z and X | Turn the camera |
+| Mouse drag, or Z and X | Look around (the camera trails the moose by itself) |
 | Tab | Show or hide the complaint board |
 | Esc | Pause |
 
