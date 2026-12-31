@@ -8,7 +8,7 @@ import type { World } from './world';
 export interface CamConfig {
   /** Direction the camera looks (radians, 0 = +Z). */
   baseYaw: number;
-  /** Base yaw slowly follows the moose heading. */
+  /** The view slowly settles behind the moose while it walks away from the camera. */
   follow: boolean;
   distance: number;
   pitch: number;
@@ -57,9 +57,12 @@ export class FollowCam {
     if (this.portraitOn) this.spin += dt * 0.12;
     if (c.follow) {
       if (Math.abs(moose.speed) > 0.5 && Math.abs(orbitInput) < 1e-4) {
-        let diff = moose.yaw - this.yaw;
+        // Settle the whole view (yaw + orbit) behind the moose. Chasing with yaw alone keeps the
+        // orbit offset, and since walking is camera-relative the moose would circle forever.
+        // Walking sideways or toward the camera doesn't turn the view, for the same reason.
+        let diff = moose.yaw - (this.yaw + this.orbit);
         diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-        this.yaw += diff * Math.min(1, dt * 0.6);
+        this.yaw += diff * Math.max(0, Math.cos(diff)) * Math.min(1, dt * 0.6);
       }
     } else this.yaw = c.baseYaw;
     // free 360° orbit: the view stays wherever the player leaves it
