@@ -41,7 +41,7 @@ export function makeWoods(): Level {
     heading: 'Trailhead Notice<small>Complaints Re: The Moose</small>',
     trophy: 'The trail mix',
     spawn: [0, -36, 0],
-    camera: { distance: 12, pitch: 0.72 },
+    camera: { distance: 10, pitch: 0.7 },
     complaints: [
       { id: 'berries', text: 'Somebody ate every huckleberry on the bush. Those were for my jam.', author: 'Ranger Pat' },
       { id: 'map', text: 'The trail map is on the ground. AGAIN.', author: 'Ranger Pat' },

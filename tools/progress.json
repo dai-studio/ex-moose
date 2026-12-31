@@ -181,6 +181,7 @@
   "2026-12-10: Updated plan.dai and progress.dai: P14 Polish marked In Progress (playtest fixes so far), P13 notes that save/resume is already built, new D1 Developer Tools card, and P5/P6/P9/P10 updated for the title screen, 360\u00b0 camera, store door and Ranch model fixes.",
   "2026-12-31: Added arrow keys for walking alongside WASD, moved the keyboard camera to Z / X, and updated the title screen, controls bar, tutorial hint and README. Input checks and the build pass.",
   "2026-12-31: Made the camera trail the moose on all levels. Checked by simulating every direction at walk and trot, and by playing Main Street in headless Chrome: 60 fps and a clean console. The build passes.",
-  "2026-12-31: Added the Built with DAI Studio badge (top left) and its dialog, matching ex-fireplace. Opening it pauses the game and keeps keys away from the moose. Checked in headless Chrome."
+  "2026-12-31: Added the Built with DAI Studio badge (top left) and its dialog, matching ex-fireplace. Opening it pauses the game and keeps keys away from the moose. Checked in headless Chrome.",
+  "2026-12-31: Moved the camera about a third closer and slightly lower on every level (10 to 10.5 m at 40 degrees, 8 m indoors), because the awning hid the pie on the diner windowsill. Buildings in front of the moose now fade to 7% instead of 22%. Checked with screenshots of all six levels plus the hardware store, Room 7 and the horse stall."
  ]
 }

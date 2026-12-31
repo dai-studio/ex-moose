@@ -128,7 +128,7 @@ export function makeRiver(): Level {
     heading: 'River Park Bulletin<small>Complaints Re: The Moose</small>',
     trophy: 'The legendary trout',
     spawn: [-38, 0, Math.PI / 2],
-    camera: { distance: 16, pitch: 0.86 },
+    camera: { distance: 10.5, pitch: 0.7 },
     complaints: [
       { id: 'hat', text: 'My lucky fishing hat. Forty years of luck, walked off on a moose.', author: 'Lou, Fly Fisherman' },
       { id: 'canoe', text: 'Somebody capsized a rental canoe. On dry land. How?', author: 'Gary, River Rentals' },
