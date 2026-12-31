@@ -27,7 +27,7 @@ export class Game {
   levelIndex = 0;
   levelTime = 0;
   ctx: LevelCtx;
-  private clock = new THREE.Clock();
+  private timer = new THREE.Timer();
   private transitioning = false;
   /** False for a ?level= debug session: never touches the real save. */
   private persist = true;
@@ -296,7 +296,8 @@ export class Game {
   }
 
   private frame() {
-    const dt = Math.min(this.clock.getDelta(), 1 / 20);
+    this.timer.update();
+    const dt = Math.min(this.timer.getDelta(), 1 / 20);
     const inp = this.input.poll(dt);
 
     if (this.mode === 'title') {
