@@ -1,106 +1,481 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:dai="https://dai.studio/schema/dai/1.0" id="Definitions_1" name="Saddle Creek" targetNamespace="https://dai.studio/workflow">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:dai="https://dai.studio/schema/dai/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" name="Saddle Creek" targetNamespace="https://dai.studio/workflow">
   <bpmn:process id="Process_1" name="Re: The Moose" isExecutable="false">
     <bpmn:extensionElements>
-      <dai:workflowMeta description="Design plan for Re: The Moose: a low-poly WebGL game about a bull moose causing mischief in Saddle Creek, a small Wyoming town." version="0.1.0">
+      <dai:workflowMeta description="Design for Re: The Moose, a low-poly browser game about a bull moose causing mischief in Saddle Creek, a small Wyoming town. Read the groups in order: the game, its characters, playing the moose, the living town, goals and progress, the six levels, and what comes after the story. Look and Sound, and Technology and Quality, apply throughout. Anything not built yet is marked as planned." version="0.1.0">
         <dai:taskTypeEntry type="dai.types.ai.context" stepType="context" description="Background knowledge, grounding data, or reference material that informs downstream steps. Does not produce output itself — it shapes how the AI reasons." />
         <dai:taskTypeEntry type="dai.types.ai.rule" stepType="rule" description="A constraint, policy, or business rule the AI must respect and enforce throughout the workflow. Scope, priority, and enforcement level determine how strictly it applies." />
       </dai:workflowMeta>
     </bpmn:extensionElements>
-    <bpmn:task id="task_zgxukumu" name="Game" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="You are a low polygon moose and each level you are given a task to complete. Each level has you entering the town, causing mayhem as you slowly walk around. Some puzzles require you to trick humans by disturbing something in order to get something else. This is the pattern." />
-    <bpmn:task id="task_xfol14t2" name="Low Polygon" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="The entire world is made of low polygon WebGL models. The polygon edges are visible between polygon colors.&#10;" />
-    <bpmn:task id="task_3sszj3oa" name="Town" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="The game takes place in a small town in Wyoming. The downtown is old-time storefronts across a two-lane road. The moose lives in the woods just outside the town and walks into town to start the game.&#10;The town is called Saddle Creek (pop. 412)." />
-    <bpmn:task id="task_moose001" name="The Moose" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="The player character is an adult bull moose, taller than any human at the shoulder: huge, slow and unbothered. It has wide palmate antlers, a long face, a dangling dewlap and knobby knees. The moose is not evil, just curious, hungry and stubborn.&#10;Its size is its superpower and its problem: humans are afraid to get close, normal doors and alleys are too narrow (only barn doors, garage doors and gates fit), and anything near the antlers gets knocked over when it turns." />
-    <bpmn:task id="task_tone0001" name="Tone" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:content="Mischief, never malice. The moose never injures anyone and nothing truly bad happens. The humor is slapstick and situational. Humans react with exasperation, panic or grudging awe. No blood, no weapons fired and no animal harm. The moose has no dialogue. Humans speak in short text barks such as &#39;Oh, come ON.&#39; or &#39;Not again...&#39;." />
-    <bpmn:task id="task_cast0001" name="Cast" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Recurring townsfolk of Saddle Creek:&#10;- Sheriff Dale: big mustache and wide hat, always trying to write the moose a ticket.&#10;- Marge: runs the Prairie Rose Diner and guards her pies.&#10;- Hank: owns the hardware and feed store and is obsessed with tidy displays.&#10;- Wes: elderly rancher with a prize horse and a squeaky gate.&#10;- The Tourist Family: travel in an RV and want a wildlife photo more than anything.&#10;- Lou: fly fisherman at the river who never catches anything.&#10;- Mayor Bev: organizes the annual Saddle Creek Days rodeo and parade.&#10;Characters reappear in later levels and remember what the moose did to them." />
-    <bpmn:task id="task_ctrl0001" name="Movement and Controls" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:content="Moose movement is slow and weighty: momentum, a wide turning circle and no jumping.&#10;Controls (keyboard / gamepad):&#10;- Move: WASD / left stick (walk). Hold Shift / RT to trot, which is louder, scares humans and is harder to stop.&#10;- Grab: E / A picks up a small object in the mouth. Hold it to drag a heavier object.&#10;- Antler Swing: Space / X sweeps the head sideways and knocks things off tables and shelves.&#10;- Bellow: Q / Y is a deep moose call that startles humans nearby and makes them drop what they hold.&#10;- Lower Head: Ctrl / B grazes, makes the moose slightly quieter and lets it pass under awnings.&#10;- Camera: mouse / right stick, with limited orbit.&#10;The antlers have their own hitbox. Bumping things while turning in tight spaces is a feature." />
-    <bpmn:task id="task_humai001" name="Human AI" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:content="Every human runs a daily routine loop, such as sweeping the porch, serving coffee or fixing a truck. Each human has these awareness states:&#10;1. Routine: unaware of the moose.&#10;2. Alert: notices the moose or a disturbance and goes to investigate.&#10;3. Shoo: keeps a safe distance and tries to drive the moose off by waving a broom, banging a pot or honking.&#10;4. Retrieve: walks to a moved object and puts it back.&#10;5. Flee: if the moose trots at them or bellows up close, they run and leave their post empty.&#10;Humans never physically fight the moose because they are scared of it. They always fix the most recent disturbance first, and the puzzles exploit this." />
-    <bpmn:task id="task_puzz0001" name="Puzzle Pattern" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:content="The core puzzle pattern is Disturb, Distract, Take. To get object B that a human is guarding, the player disturbs object A somewhere else. The human leaves to deal with A, and the moose takes B. Chains can be 2 to 3 steps deep.&#10;Each level must also include:&#10;- at least one puzzle solved with the moose&#39;s size, such as blocking a doorway or scaring someone off their post&#10;- at least one puzzle solved by delivering a stolen item somewhere it does not belong." />
-    <bpmn:task id="task_board001" name="Complaint Board" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:content="Objectives appear as complaints pinned to the town&#39;s community bulletin board, under the heading &#39;Complaints Re: The Moose&#39;. Each level has 5 to 7 complaints written in the voice of a townsperson. Completing a complaint stamps it &#39;FILED&#39;. When every complaint is filed, a final big complaint appears that needs items or knowledge from the earlier ones. Optional bonus complaints unlock after the player clears a level." />
-    <bpmn:task id="task_lvlst001" name="Level Structure" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:content="Every level follows the same arc. The moose walks in from the edge of the area, explores and learns the routines, solves the complaints in any order, completes the final complaint and exits toward the next area. Each area is a self-contained part of town, linked to the next by a gate the moose shoves open. Items the moose carries out of a level go to the Moose Stash in the woods." />
-    <bpmn:task id="task_objs0001" name="Objects" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:content="Objects come in three weight classes:&#10;- Small: carried in the mouth (hats, pies, keys, fish).&#10;- Medium: dragged (chairs, coolers, sandwich-board signs).&#10;- Heavy: pushed with the body (trash cans, carts, wheelbarrows, an unattended ATV).&#10;All objects are physics-driven. Every object a human owns has a home position, and the owner will try to return it there." />
-    <bpmn:task id="task_cam00001" name="Camera" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:content="Third-person camera behind and above the moose, at a high angle so the whole low-poly scene of each area reads clearly. Orbit is limited. The camera pulls back automatically in open streets and moves closer in alleys and interiors." />
-    <bpmn:task id="task_art00001" name="Art Direction" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:content="Flat-shaded low poly with every facet visible and no smoothing. Limited palette: sage green, dark pine green, rust red, mustard, weathered wood brown, Wyoming sky blue and snow white. Distant jagged mountains are flat low-poly silhouettes. A soft directional sun and light distance fog give depth. Humans are simple faceted figures with minimal faces and readable silhouettes from their hats and props." />
-    <bpmn:task id="task_audio001" name="Audio" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:content="A dynamic western score of sparse acoustic guitar, upright bass and harmonica reacts to the moose. It stays quiet while the moose sneaks and builds to a full hoedown when humans give chase. Diegetic sounds include hooves clopping on the wooden boardwalk, the bellow, screen doors slapping and townsfolk muttering." />
-    <bpmn:task id="task_tech0001" name="Tech Stack" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Suggested stack: Three.js (WebGL) with TypeScript and Vite. Use MeshLambertMaterial or MeshStandardMaterial with flatShading: true on non-indexed geometry so facet edges show. Rapier (WASM) for physics. Low-poly models authored in Blender and exported as glTF. Human AI as simple finite-state machines driven by a per-level schedule. Target 60 fps in a desktop browser." />
-    <bpmn:task id="task_lvl00001" name="Level 0: The Woods" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Tutorial. The moose wakes in the forest outside Saddle Creek. Natural obstacles teach walking, grabbing, antler swing and bellow. The complaints are posted on a ranger&#39;s trailhead sign.&#10;Complaints:&#10;- Eat the huckleberries.&#10;- Knock the trail map off its post.&#10;- Startle a hiker and take their trail mix.&#10;- Drag a log across the trail.&#10;Final: Flatten the &#39;Welcome to Saddle Creek, Pop. 412&#39; sign and walk into town." />
-    <bpmn:task id="task_lvl01001" name="Level 1: Main Street" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="A two-lane road lined with old false-front storefronts: the Prairie Rose Diner, Hank&#39;s Hardware, the barber shop, the old saloon (now a souvenir shop), the post office, and a wooden boardwalk with hitching posts.&#10;Complaints:&#10;- Get inside Hank&#39;s Hardware through the loading door.&#10;- Steal a pie cooling on the diner windowsill.&#10;- Bellow mid-haircut so the barber botches a customer&#39;s haircut.&#10;- Ring the bell above the saloon door 5 times.&#10;- Spill the coins from a parking meter.&#10;- Wear a cowboy hat from the souvenir shop.&#10;Trick: Marge watches the pies through the window. Knock over the newspaper box across the street so she goes out to pick it up, then grab the pie.&#10;Final: Stop traffic. Stand in the middle of the road wearing the hat and holding the pie while Sheriff Dale tries to wave cars around you." />
-    <bpmn:task id="task_lvl02001" name="Level 2: Gas Station and Motel" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="On the highway at the edge of town: a two-pump gas station, a mini-mart, the Elk Horn Motel with an ice machine and a small pool, and the Tourist Family&#39;s parked RV.&#10;Complaints:&#10;- Get photographed by the tourists in a ridiculous pose.&#10;- Honk the RV horn.&#10;- Get the ice machine to dump ice all over the walkway.&#10;- Steal a jerky stick from the mini-mart.&#10;- Drink from the motel pool.&#10;- Take the key to Room 7.&#10;Trick: The clerk guards the jerky. Start the car wash so the clerk runs out to shut it off.&#10;Final: Check in. Use the key, get into Room 7 through the wide back door, and lie on the bed while the TV plays." />
-    <bpmn:task id="task_lvl03001" name="Level 3: Feed Store and Ranch" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Hank&#39;s feed barn and Wes&#39;s ranch: stacked hay bales, a corral with a prize horse, a chicken coop, a tractor, a squeaky gate and a windmill water tank.&#10;Complaints:&#10;- Eat the horse&#39;s oats.&#10;- Let the chickens out.&#10;- Lock Wes on the wrong side of his own gate.&#10;- Knock a hay bale off the top of the stack.&#10;- Make the windmill tank overflow.&#10;- Take the blue ribbon from the horse&#39;s stall.&#10;Trick: Wes guards the ribbon. Open the chicken coop so he runs off to round up the chickens.&#10;Final: A buyer arrives to see the prize horse. Be standing in the stall, wearing the blue ribbon, when Wes proudly opens the door." />
-    <bpmn:task id="task_lvl04001" name="Level 4: River Park" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="A riverside park below the old bridge: picnic tables, a gazebo, a canoe rental shack, a family barbecue, and Lou fly-fishing in the shallows.&#10;Complaints:&#10;- Steal Lou&#39;s fishing hat.&#10;- Tip over a rental canoe.&#10;- Steal a hot dog off the grill.&#10;- Drag the picnic blanket into the river.&#10;- Bellow under the bridge to make an echo.&#10;- Tangle Lou&#39;s line around the gazebo.&#10;Trick: Lou never leaves the river. Push a canoe off downstream so the rental owner yells for help and Lou wades out to chase it.&#10;Final: Wade into the deep pool where the legendary trout hides, lower your head to catch it, and parade it past Lou." />
-    <bpmn:task id="task_lvl05001" name="Level 5: Saddle Creek Days" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Finale. Main Street is transformed for the annual rodeo and parade: floats, a rodeo arena, a bandstand, a pie contest and Mayor Bev&#39;s podium. Every character returns and remembers the moose, so their routines are more guarded.&#10;Complaints:&#10;- Win the pie contest by delivering a stolen pie to the judges&#39; table.&#10;- Get onto a parade float.&#10;- Drown out the Mayor&#39;s speech with a bellow.&#10;- Open the rodeo calf pen.&#10;- Knock over the rodeo clown&#39;s barrel.&#10;- Steal the Grand Marshal sash.&#10;Final: Become Grand Marshal. Lead the parade down Main Street wearing the sash and the cowboy hat while the whole town follows." />
-    <bpmn:task id="task_stash001" name="Moose Stash" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="The moose&#39;s hideout in the woods and the hub between levels. Every item carried out of a level is displayed here, including the pie tin, cowboy hat, Room 7 key, blue ribbon, fishing hat and Grand Marshal sash. Finishing the game unlocks a postgame in which the moose revisits each level at night, with new bonus complaints and sleepier, slower humans." />
+    <bpmn:subProcess id="task_f6o5n1w2" name="1. The Game" dai:notes="What the game is, where it happens and how it should feel.">
+      <bpmn:outgoing>flow_7xv3g64c</bpmn:outgoing>
+      <bpmn:task id="task_zgxukumu" name="Game" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Re: The Moose is a single-player, low-poly comedy game for desktop browsers. You are a bull moose who wanders into the small town of Saddle Creek and causes trouble.&#10;Each level is a small part of town with its own people, routines and objects. The townsfolk&#39;s complaints about you are your to-do list.&#10;Most complaints are small puzzles: watch what people do, then disturb one thing to get at another.&#10;The fun comes from being enormous, slow and completely unbothered while everyone around you is not.&#10;There is no way to lose: no health, no timer and no game over. If a plan fails, the town resets itself and you try again." />
+      <bpmn:task id="task_3tur5pwx" name="Core Loop" dai:type="dai.types.ai.context" dai:stepType="context" dai:scope="global" dai:content="1. Read the complaint board to see what the town will complain about.&#10;2. Watch the people: who guards what, and what makes them leave.&#10;3. Disturb something, or use your size, to open a gap.&#10;4. Do the deed. The complaint is stamped FILED and the town reacts.&#10;5. Repeat in any order until every complaint is filed.&#10;6. Pull off the final complaint, a bigger set piece that uses what you learned or collected.&#10;7. Walk on to the next part of town." />
+      <bpmn:task id="task_3sszj3oa" name="Town" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Saddle Creek, Wyoming (pop. 412). Old false-front storefronts face each other across a two-lane road, with jagged mountains behind.&#10;The moose lives in the woods outside town and works its way through it:&#10;- The Woods: the trail that leads into town.&#10;- Main Street: diner, hardware store, barber and souvenir shop.&#10;- The highway edge: Gas-N-Go, car wash and the Elk Horn Motel.&#10;- Out past the edge: Hank&#39;s Feed &#38; Seed and Wes&#39;s Bar-W Ranch.&#10;- River Park: down by the old bridge.&#10;- Main Street again, dressed for the annual Saddle Creek Days." />
+      <bpmn:task id="task_tone0001" name="Tone" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="Mischief, never malice. The moose never injures anyone and nothing truly bad happens.&#10;- The humor is slapstick and situational. The moose is always deadpan; the people do the panicking.&#10;- People react with exasperation, panic or grudging awe.&#10;- No blood, no weapons fired, no animal harm.&#10;- The moose has no dialogue and no thoughts on screen.&#10;- People speak in short text barks of a few words, such as &#39;Oh, come ON.&#39; or &#39;Not again...&#39;.&#10;- Complaints are dry, wounded and specific: &#39;Our picnic blanket is floating to Nebraska.&#39;&#10;- Hints nudge with a straight face: &#39;It would be a shame if something startled him...&#39;" dai:scope="global" dai:rulePriority="critical" dai:enforcement="hard" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="task_fh5lao26" name="2. Characters" dai:notes="The moose and the people of Saddle Creek.">
+      <bpmn:incoming>flow_7xv3g64c</bpmn:incoming>
+      <bpmn:outgoing>flow_3wjz4uwx</bpmn:outgoing>
+      <bpmn:task id="task_moose001" name="The Moose" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="The player character is an adult bull moose, taller than any human at the shoulder: huge, slow and unbothered. Not evil, just curious, hungry and stubborn.&#10;Look: dark brown body with a shoulder hump, pale knobby legs, a long face with a big muzzle, a dangling dewlap and wide, pale palmate antlers.&#10;Size is its superpower:&#10;- People are afraid to get close and never touch it.&#10;- It blocks roads and doorways just by standing there.&#10;- Anything near the antlers gets knocked over when it turns.&#10;Size is also its problem:&#10;- Normal doors and alleys are too narrow. Only barn doors, loading doors, garage doors and gates fit.&#10;- It turns in a wide circle and takes a moment to stop.&#10;It can wear things: a cowboy hat, a flamingo pool float, a blue ribbon, a fishing hat, a Grand Marshal sash. Worn items stay on while it carries something else in its mouth." />
+      <bpmn:task id="task_cast0001" name="Cast" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Every person has a name, a readable silhouette (hat, apron, colors), a voice pitch, a routine, something they care about and their own lines.&#10;Each one has a weakness the player can discover. The cards beside this one describe them.&#10;Characters reappear in later levels. Hank and Wes return in the Ranch and the finale, and at Saddle Creek Days everyone recognizes the moose the first time it comes near.&#10;Passers-by with one job: the Hiker (The Woods), the Customer (Main Street), the Buyer (Ranch) and the parade spectators.&#10;Ranger Pat is never seen, only read: the trailhead complaints are signed by Pat." />
+      <bpmn:task id="task_n25mdxgy" name="Main Street Folk" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="- Marge runs the Prairie Rose Diner and guards her huckleberry pies. Weakness: her newspaper box across the street must stay upright.&#10;- Hank owns the hardware store and the feed store, and is obsessed with tidy displays. Weakness: any mess in his stock. By the finale: &#39;I KNOW you!&#39;&#10;- Gus is the barber, cutting hair out on the sidewalk. Weakness: sudden noises. &#39;Steady hands, Gus.&#39;&#10;- Rosa runs Old Saloon Souvenirs and guards the hat rack from her bench. Weakness: she startles easily and drops what she holds.&#10;- Sheriff Dale has a wide hat and a star, looks after the parking meters and always wants to write the moose a ticket. &#39;Move along, sir. Ma&#39;am. Moose.&#39;" />
+      <bpmn:task id="task_sq3i6cyt" name="Highway and Ranch Folk" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="- Dusty minds the Gas-N-Go and keeps the doors shut on moose. Weakness: he has to run out and shut off the car wash.&#10;- Darlene runs the Elk Horn Motel and never leaves the front desk. Weakness: a mess on her walkway.&#10;- The Tourist Family (Harold, Linda and the Kid) drove 900 miles in an RV for one wildlife photo. Harold photographs any moose he sees, but only a silly one is worth keeping.&#10;- Wes is the elderly owner of the Bar-W Ranch, hugely proud of his horse. Weakness: his chickens, and his own gate.&#10;- Duchess is Wes&#39;s prize horse. She wanders the corral and bolts when the moose comes near or bellows." />
+      <bpmn:task id="task_izcfk27i" name="River and Festival Folk" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="- Lou has fly-fished here for forty years and never caught a thing. Nothing scares him out of the river. Weakness: he is a good neighbor and will help Gary.&#10;- Gary runs River Rentals and is protective of his canoes.&#10;- Ray and Pam are picnickers. Ray holds his hot dog tight, but a surprise loosens his grip.&#10;- Mayor Bev organizes Saddle Creek Days and guards the Grand Marshal sash. She loves a long speech.&#10;- Buckles is the rodeo clown. His barrel is his career.&#10;- The calves are penned at the arena and head for the pie tent once they are loose." />
+    </bpmn:subProcess>
+    <bpmn:sequenceFlow id="flow_7xv3g64c" sourceRef="task_f6o5n1w2" targetRef="task_fh5lao26" />
+    <bpmn:subProcess id="task_cwkot00z" name="3. Playing the Moose" dai:notes="Everything the player does directly: moving, acting and looking around.">
+      <bpmn:incoming>flow_3wjz4uwx</bpmn:incoming>
+      <bpmn:outgoing>flow_j4grhwqj</bpmn:outgoing>
+      <bpmn:task id="task_ctrl0001" name="Movement and Controls" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="Movement is slow and weighty: momentum, a wide turning circle and no jumping. It is relative to the camera.&#10;Keyboard / gamepad:&#10;- Walk: WASD or arrow keys / left stick&#10;- Trot: hold Shift / right trigger&#10;- Grab, drag or use: E / A&#10;- Antler swing: Space / X&#10;- Bellow: Q / Y&#10;- Lower head: hold C / B&#10;- Look around: drag the mouse, or Z and X / right stick&#10;- Complaint board: Tab / Back&#10;- Pause: Esc or P / Start&#10;Speeds: walk 2.4 m/s, trot 5.2 m/s, head lowered 1.1 m/s. Dragging cuts speed to 55%, wading to 60% and the deep pool to 40%.&#10;Trotting turns more slowly than walking and is harder to stop.&#10;Lower Head is on C, not Ctrl, because Ctrl+W closes the browser tab.&#10;A gamepad only takes over after one of its buttons is pressed, so stick drift can&#39;t steer the moose.&#10;The antlers have their own hitbox. Bumping things while turning in tight spaces is a feature." dai:scope="global" dai:rulePriority="critical" dai:enforcement="hard" />
+      <bpmn:task id="task_rh7vh081" name="Moose Actions" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="- Grab: picks up a small object in the mouth, puts on a wearable, or takes hold of a medium object to drag. Press again to let go. If the moose is holding something that works on a nearby object, such as the key at Room 7, Grab uses it instead of dropping it.&#10;- Antler swing: sweeps an arc in front of the head and knocks over what it hits, high or low. It also works buttons, bells, latches and levers.&#10;- Bellow: startles people. Anyone within 7 m drops what they hold and flees; others within 14 m come to look. Short cooldown of about 2 seconds.&#10;- Lower head: grazes, drinks and eats, and ducks under awnings. Standing still with the head lowered for about a second makes the moose lie down.&#10;- Trot: loud. People within 5 m in its path flee, and it can flatten heavy objects.&#10;- Body: pushes loose objects aside just by walking.&#10;A prompt appears whenever an object can be used." dai:scope="global" dai:rulePriority="high" dai:enforcement="hard" />
+      <bpmn:task id="task_cam00001" name="Camera" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="A third-person camera that trails behind and above the moose.&#10;- Up walks straight ahead with the camera behind. Left and Right steer, and the camera swings round with the moose.&#10;- Walking toward the camera holds the view still. It swings back behind when the moose stops.&#10;- The player can look around a full 360 degrees. The view then stays put until the moose has walked for 1.2 seconds.&#10;- Distance: 10 to 10.5 m outdoors and 8 m inside the hardware store, Room 7 and the horse stall. It looks down about 40 degrees, low enough to see under awnings.&#10;- Buildings between the camera and the moose fade almost completely.&#10;- The camera must never make the moose walk in circles when one direction is held toward or away from it.&#10;- A bellow shakes the view slightly." dai:scope="global" dai:rulePriority="high" dai:enforcement="hard" />
+    </bpmn:subProcess>
+    <bpmn:sequenceFlow id="flow_3wjz4uwx" sourceRef="task_fh5lao26" targetRef="task_cwkot00z" />
+    <bpmn:subProcess id="task_cwi3c3gl" name="4. The Living Town" dai:notes="The systems that make the town react, and that every puzzle is built from.">
+      <bpmn:incoming>flow_j4grhwqj</bpmn:incoming>
+      <bpmn:outgoing>flow_8ooq66ag</bpmn:outgoing>
+      <bpmn:task id="task_humai001" name="Human AI" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="Every person runs a routine loop, such as sweeping the porch, serving coffee or cutting hair, and is always in one of these states:&#10;1. Routine: goes about their day.&#10;2. Alert: heard something. Walks over, looks around, then goes back to work.&#10;3. Shoo: the moose is in the area they look after. Keeps about 3 to 5 m away, waves and complains until it leaves or they give up after about 9 seconds.&#10;4. Retrieve: one of their things has moved. Fetches it and puts it back where it belongs. If the moose has it, they follow at a distance, complain, then give up.&#10;5. Flee: a bellow up close or a trotting moose. They drop what they hold, run, and calm down after about 5 seconds.&#10;Puzzles add scripted errands on top, such as Dusty shutting off the car wash.&#10;Rules:&#10;- People are scared of the moose. They never touch or fight it.&#10;- They always deal with the most recent disturbance first.&#10;- Some people are stoic (Lou never flees) or passive (a seated customer never reacts).&#10;- Nobody may get stuck: anyone who can&#39;t reach their goal gives up and returns to their routine." dai:scope="global" dai:rulePriority="critical" dai:enforcement="hard" />
+      <bpmn:task id="task_xmfz4e67" name="Guarding" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="Guarded items are the heart of the puzzles. An owner within about 6.5 m of a guarded item snatches it when the moose&#39;s mouth gets close.&#10;Two styles:&#10;- Stash: the owner puts it somewhere safe (Marge&#39;s pie). Solved by drawing the owner away.&#10;- Hold: the owner clutches it (Rosa&#39;s hat). Solved by startling them so they drop it.&#10;The item goes back on display when the owner is called away, or a few seconds after the moose leaves.&#10;Rules:&#10;- A stashed item can&#39;t be grabbed or knocked loose.&#10;- Trying to grab first and distracting second must still work. The player can never lock themselves out.&#10;- The first failed grab shows a hint about what might work." dai:scope="global" dai:rulePriority="critical" dai:enforcement="hard" />
+      <bpmn:task id="task_objs0001" name="Objects" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="Three weight classes:&#10;- Small: carried in the mouth or worn (hats, pies, keys, hot dogs, paint cans).&#10;- Medium: dragged (logs, barrels, hay bales, canoes, picnic blankets).&#10;- Heavy: pushed with the body, and knocked over by a trot or an antler swing (newspaper box, parking meters, ice machine, welcome sign).&#10;Objects fall, slide, tip over and make noise that people hear. Heavier things are louder.&#10;Every object a person owns has a home position, and its owner tries to return it there.&#10;Fixed objects can be used in place: bells, buttons, levers, latches, doors, food and water.&#10;The river carries anything loose downstream." dai:scope="global" dai:rulePriority="high" dai:enforcement="hard" />
+      <bpmn:task id="task_nbmoe05l" name="Noise and Attention" dai:type="dai.types.ai.context" dai:stepType="context" dai:scope="global" dai:content="Noise is how the player moves people around. Each noise has a radius, and everyone inside it who isn&#39;t busy comes to look.&#10;Typical radius:&#10;- Trotting: 8 m&#10;- Paint can: 9 m&#10;- Bellow: 14 m&#10;- RV horn: 14 m&#10;- Newspaper box: 20 m&#10;- Ice machine: 28 m&#10;- Bellow under the bridge: 40 m&#10;If the noise came from something a person owns, they go and fix it." />
+      <bpmn:task id="task_qrdpq1qn" name="Traffic" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Pickup trucks drive the two-lane road on Main Street and the highway by the motel.&#10;They never hit anything. They brake for the moose, people, heavy objects and the truck ahead, then honk.&#10;Light objects get shoved off the road.&#10;Traffic is what makes the Main Street final work: with the final complaint open, trucks come more often and queue up behind the moose." />
+      <bpmn:task id="task_puzz0001" name="Puzzle Pattern" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="The core pattern is Disturb, Distract, Take. To get object B that a person is guarding, disturb object A somewhere else. The person leaves to deal with A, and the moose takes B. Chains can be 2 to 3 steps deep.&#10;Each level should also include:&#10;- a puzzle solved with the moose&#39;s size or voice, such as blocking a road or scaring someone off their post&#10;- a puzzle about putting something where it does not belong&#10;- a few simple complaints that need no trick, so there is always something to do&#10;Fairness:&#10;- The distraction is visible from, or close to, the thing it unlocks.&#10;- The time it buys is long enough for a walking moose.&#10;- Every step can be repeated. Nothing needed can be lost for good.&#10;- Complaints work in any order." dai:scope="global" dai:rulePriority="critical" dai:enforcement="hard" />
+    </bpmn:subProcess>
+    <bpmn:sequenceFlow id="flow_j4grhwqj" sourceRef="task_cwkot00z" targetRef="task_cwi3c3gl" />
+    <bpmn:subProcess id="task_i7h5wr7w" name="5. Goals and Progress" dai:notes="How the player knows what to do, and how progress is kept.">
+      <bpmn:incoming>flow_8ooq66ag</bpmn:incoming>
+      <bpmn:outgoing>flow_57ssjaco</bpmn:outgoing>
+      <bpmn:task id="task_board001" name="Complaint Board" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="Objectives appear as complaints pinned to a wooden notice board at the top right, headed &#39;Complaints Re: The Moose&#39;. Tab shows or hides it.&#10;- Each level has its own board name, such as &#39;Trailhead Notice&#39; or &#39;Elk Horn Motel Guest Feedback&#39;.&#10;- Each complaint is a paper note in the voice of a townsperson, with their name. It is written as if it already happened, so it hints at the deed without giving instructions.&#10;- Doing the deed stamps the note FILED in red, with a thump.&#10;- When every complaint is filed, one final, bigger complaint is pinned up.&#10;- Levels have 4 to 6 complaints plus the final one.&#10;Planned: bonus complaints that unlock after a level is cleared." dai:scope="global" dai:rulePriority="high" dai:enforcement="hard" />
+      <bpmn:task id="task_lvlst001" name="Level Structure" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="Every level follows the same arc:&#10;1. The moose walks in from the edge of the area while the level&#39;s name appears.&#10;2. The player explores and learns the routines.&#10;3. Complaints are solved in any order.&#10;4. The final complaint appears, with a hint explaining it.&#10;5. Completing it ends the level with a card, the trophy the moose takes away, and the way to the next level.&#10;Each area is a self-contained part of town with clear edges. Order: The Woods, Main Street, Gas Station and Motel, Feed Store and Ranch, River Park, Saddle Creek Days.&#10;Difficulty grows from single actions, to one distraction, to chained distractions in the finale." dai:scope="global" dai:rulePriority="high" dai:enforcement="hard" />
+      <bpmn:task id="task_p5cwy5v0" name="Hints and Prompts" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="The game teaches without a manual.&#10;- Prompts name the key and the deed when something can be used: &#39;E: Push the big red button&#39;.&#10;- Hints are paper notes at the top of the screen, a line or two long, that fade by themselves.&#10;- A hint appears when it is useful: on entering a level, near something important, after a failed grab, or when a guard has just left (&#39;Now&#39;s your chance!&#39;).&#10;- Hints point at the idea and let the player work out the rest.&#10;- If a final complaint is missing something, the hint says what." dai:scope="global" dai:rulePriority="high" dai:enforcement="soft" />
+      <bpmn:task id="task_k07b9tg9" name="Screens" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="- Title: the title card on the left with the controls, and a slow, low camera circling the moose on the right. Enter starts or continues.&#10;- In play: the complaint board top right, hints top center, prompts and a one-line controls bar at the bottom, and speech bubbles over people&#39;s heads.&#10;- Pause: resume, restart the level, start over, and switches for music and sound.&#10;- Level complete: what was achieved and the trophy.&#10;- Built with DAI Studio: a badge top left that opens a dialog about how the game was made. Opening it pauses the game." />
+      <bpmn:task id="task_6cfgvmcx" name="Saving" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="Progress saves by itself in the browser. There are no save slots, accounts or servers.&#10;- Saved: the level, filed complaints, the moose&#39;s position and direction, what it wears and holds, time spent, and level facts such as Room 7 being unlocked.&#10;- When: every 2 seconds in play, whenever a complaint is filed, and when the page is hidden or closed.&#10;- Finishing a level saves the start of the next one.&#10;- A reload must never leave a level impossible to finish.&#10;- If storage is blocked, the game still plays." dai:scope="global" dai:rulePriority="high" dai:enforcement="hard" />
+    </bpmn:subProcess>
+    <bpmn:sequenceFlow id="flow_8ooq66ag" sourceRef="task_cwi3c3gl" targetRef="task_i7h5wr7w" />
+    <bpmn:subProcess id="task_n61w0nbu" name="6. Levels" dai:notes="Six levels, played in order. Each has an overview, its complaints with their solutions, and a final complaint.">
+      <bpmn:incoming>flow_57ssjaco</bpmn:incoming>
+      <bpmn:outgoing>flow_g8m85z3c</bpmn:outgoing>
+      <bpmn:subProcess id="task_u9bq9p67" name="The Woods">
+        <bpmn:outgoing>flow_2tcw5wem</bpmn:outgoing>
+        <bpmn:task id="task_lvl00001" name="Level 0: The Woods" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Tutorial. &#39;Just outside Saddle Creek.&#39;&#10;The moose wakes in its bed in the forest and follows a trail north to town. The path meets one new action at a time, in order: walk, graze, antler swing, bellow, drag.&#10;Place: a winding dirt trail through pines, a huckleberry bush, a trailhead notice board, a trail map on a post, a log beside the trail, and the &#39;Welcome to Saddle Creek, Pop. 412&#39; sign with the town beyond.&#10;People: one Hiker with trail mix, walking the trail.&#10;Trophy: the trail mix.">
+          <bpmn:outgoing>flow_od3y5a2e</bpmn:outgoing>
+        </bpmn:task>
+        <bpmn:task id="task_u594mm3x" name="The Woods: Complaints" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="- Berries (Ranger Pat): &#39;Somebody ate every huckleberry on the bush. Those were for my jam.&#39; Hold C at the bush until it is bare.&#10;- Map (Ranger Pat): &#39;The trail map is on the ground. AGAIN.&#39; Swing the antlers at the post.&#10;- Trail mix (A hiker): &#39;A moose took my trail mix. Right out of my hand!&#39; Bellow so the Hiker drops it, then grab it.&#10;- Log (Ranger Pat): &#39;There is a log across the trail. It was not there this morning.&#39; Drag the log onto the trail and let go.">
+          <bpmn:incoming>flow_od3y5a2e</bpmn:incoming>
+          <bpmn:outgoing>flow_v5ur8k4g</bpmn:outgoing>
+        </bpmn:task>
+        <bpmn:sequenceFlow id="flow_od3y5a2e" sourceRef="task_lvl00001" targetRef="task_u594mm3x" />
+        <bpmn:task id="task_asjnx5sm" name="The Woods: Final" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="&#39;The &#34;Welcome to Saddle Creek&#34; sign is flat on the ground, and a moose is headed into town.&#39;&#10;Flatten the sign by trotting into it or swinging at it, then walk past it into town.&#10;Arriving early gets a reminder that there are still complaints on the board.">
+          <bpmn:incoming>flow_v5ur8k4g</bpmn:incoming>
+        </bpmn:task>
+        <bpmn:sequenceFlow id="flow_v5ur8k4g" sourceRef="task_u594mm3x" targetRef="task_asjnx5sm" />
+      </bpmn:subProcess>
+      <bpmn:subProcess id="task_sfgbmik1" name="Main Street">
+        <bpmn:incoming>flow_2tcw5wem</bpmn:incoming>
+        <bpmn:outgoing>flow_pfdbjxn1</bpmn:outgoing>
+        <bpmn:task id="task_lvl01001" name="Level 1: Main Street" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="&#39;Downtown Saddle Creek.&#39; The first real level: people with routines, guarded items and traffic.&#10;Place: a two-lane road with a boardwalk on both sides. North: the Prairie Rose Diner, Hank&#39;s Hardware and Gus&#39;s Barber. South: Old Saloon Souvenirs and other storefronts. Parking meters, hitching posts, barrels and street lamps. An alley leads to the back of the shops.&#10;People: Marge, Hank, Gus and his Customer, Rosa, Sheriff Dale.&#10;The street front is too narrow for a moose; the hardware store&#39;s loading door is round the back.&#10;Trophy: a huckleberry pie and a cowboy hat.">
+          <bpmn:outgoing>flow_5x5fvev7</bpmn:outgoing>
+        </bpmn:task>
+        <bpmn:task id="task_ycldlgfy" name="Main Street: Complaints" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="- Hardware (Hank): &#39;There was a MOOSE in my hardware store. Inside. Near the paint.&#39; Go down the alley and in through the loading door.&#10;- Pie (Marge): &#39;A moose took a huckleberry pie right off my windowsill.&#39; Marge stashes the pie if she is close. Knock over her newspaper box across the street; while she fixes it, take the pie.&#10;- Haircut (A customer): &#39;I asked for &#34;a little off the top.&#34; The moose had other ideas.&#39; Bellow near Gus while he is cutting.&#10;- Bell (Rosa): &#39;Somebody rang the shop bell five times and nobody came in.&#39; Ring the bell over the saloon door 5 times.&#10;- Meter (Sheriff Dale): &#39;Parking meter knocked flat. Coins everywhere. Suspect: large, brown.&#39; Knock over any parking meter.&#10;- Hat (Rosa): &#39;One cowboy hat missing from the rack. Last seen on a moose.&#39; Rosa clutches the hat when the moose comes near. Bellow so she drops it, then put it on.">
+          <bpmn:incoming>flow_5x5fvev7</bpmn:incoming>
+          <bpmn:outgoing>flow_c04p61pe</bpmn:outgoing>
+        </bpmn:task>
+        <bpmn:sequenceFlow id="flow_5x5fvev7" sourceRef="task_lvl01001" targetRef="task_ycldlgfy" />
+        <bpmn:task id="task_uvqhmvwd" name="Main Street: Final" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="&#39;Moose standing in the middle of Main Street, in a hat, holding a pie. Traffic backed up to the county line.&#39;&#10;Stand in the road wearing the cowboy hat and holding the pie. At least 2 trucks must be stopped by the moose for about 4 seconds.&#10;Sheriff Dale runs over and tries to wave them around: &#39;Sir, this is a road.&#39;&#10;Ends with Dale: &#39;Well, I&#39;ll be...&#39;">
+          <bpmn:incoming>flow_c04p61pe</bpmn:incoming>
+        </bpmn:task>
+        <bpmn:sequenceFlow id="flow_c04p61pe" sourceRef="task_ycldlgfy" targetRef="task_uvqhmvwd" />
+      </bpmn:subProcess>
+      <bpmn:sequenceFlow id="flow_2tcw5wem" sourceRef="task_u9bq9p67" targetRef="task_sfgbmik1" />
+      <bpmn:subProcess id="task_xiimcnra" name="Gas Station and Motel">
+        <bpmn:incoming>flow_pfdbjxn1</bpmn:incoming>
+        <bpmn:outgoing>flow_8eyjbj54</bpmn:outgoing>
+        <bpmn:task id="task_lvl02001" name="Level 2: Gas Station and Motel" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="&#39;Where the highway leaves town.&#39;&#10;Place, west to east along the highway: the Gas-N-Go pumps and mini-mart, a car wash, the Elk Horn Motel office, rooms 1 to 6 and Room 7. The pool and the Tourist Family&#39;s RV are in the motel lot.&#10;People: Dusty, Darlene, Harold, Linda and the Kid.&#10;Two guards, two different distractions: the car wash moves Dusty, a mess moves Darlene.&#10;Extras: walking through the running car wash gets you a &#39;Squeaky clean moose.&#39;&#10;Trophy: the Room 7 key and a flamingo pool float.">
+          <bpmn:outgoing>flow_hlnhb4d6</bpmn:outgoing>
+        </bpmn:task>
+        <bpmn:task id="task_ib3jwftm" name="Motel: Complaints" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="- Photo (The Tourist Family): &#39;We drove 900 miles for a wildlife photo. We got a moose in a flamingo float.&#39; Put on the flamingo float from the pool, then let Harold take the picture. A plain moose is &#39;Kind of boring.&#39;&#10;- Horn (The Tourist Family): &#39;Somebody honked our RV horn. We checked. It was a moose.&#39; Use the RV horn.&#10;- Ice (Darlene): &#39;Ice all over my walkway. The machine was KICKED over.&#39; Knock over the ice machine.&#10;- Jerky (Dusty): &#39;One jar of jerky, stolen. Unpaid. The suspect has antlers.&#39; Dusty keeps the store shut. Push the car wash&#39;s big red button; he rushes out and leaves the doors open. Take the jar from the back shelf.&#10;- Pool (Darlene): &#39;Something drank from the pool. It&#39;s down two inches.&#39; Hold C at the pool.&#10;- Key (Darlene): &#39;The key to Room 7 is missing from the front desk.&#39; While Darlene sweeps up the ice, take the key from the desk.">
+          <bpmn:incoming>flow_hlnhb4d6</bpmn:incoming>
+          <bpmn:outgoing>flow_ef8ls1j2</bpmn:outgoing>
+        </bpmn:task>
+        <bpmn:sequenceFlow id="flow_hlnhb4d6" sourceRef="task_lvl02001" targetRef="task_ib3jwftm" />
+        <bpmn:task id="task_jvo8k35o" name="Motel: Final" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="&#39;A moose checked into Room 7. It is lying on the bed watching TV. It did not pay.&#39;&#10;The front door of Room 7 is locked and chained. Carry the key to the wide back door and use it, turn on the TV, then stand on the bed and hold C to lie down.&#10;The order of TV and bed doesn&#39;t matter. Lying down with the TV off gives a hint.&#10;Ends with Darlene at the door: &#39;Checkout is at eleven.&#39;">
+          <bpmn:incoming>flow_ef8ls1j2</bpmn:incoming>
+        </bpmn:task>
+        <bpmn:sequenceFlow id="flow_ef8ls1j2" sourceRef="task_ib3jwftm" targetRef="task_jvo8k35o" />
+      </bpmn:subProcess>
+      <bpmn:sequenceFlow id="flow_pfdbjxn1" sourceRef="task_sfgbmik1" targetRef="task_xiimcnra" />
+      <bpmn:subProcess id="task_j302gr0g" name="Feed Store and Ranch">
+        <bpmn:incoming>flow_8eyjbj54</bpmn:incoming>
+        <bpmn:outgoing>flow_42itrubj</bpmn:outgoing>
+        <bpmn:task id="task_lvl03001" name="Level 3: Feed Store and Ranch" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="&#39;Out past the edge of town.&#39;&#10;Place: a dirt lane with Hank&#39;s Feed &#38; Seed and his hay stack to the west, the Bar-W corral with Duchess&#39;s stable in the center, and the windmill water tank and chicken run to the east. A tractor stands in the lane.&#10;People and animals: Wes, Hank, Duchess and a flock of chickens. A Buyer arrives for the final.&#10;Animals are a new kind of character: chickens flock, scatter from the moose and wander off when their run is open.&#10;Trophy: Duchess&#39;s blue ribbon.">
+          <bpmn:outgoing>flow_37fpa64x</bpmn:outgoing>
+        </bpmn:task>
+        <bpmn:task id="task_jiqv6hy6" name="Ranch: Complaints" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="- Oats (Wes): &#39;Something ate Duchess&#39;s oats. Duchess is a horse. The something was not.&#39; Hold C at the trough in the corral.&#10;- Chickens (Wes): &#39;Who let my chickens out?! They&#39;re in the lane. One is on the tractor.&#39; Flip the latch on the chicken run; at least 3 must get out.&#10;- Gate (Wes): &#39;Got stuck on the wrong side of my own gate. A moose shut it.&#39; Shut the corral gate when Wes needs to be on the other side. He fumbles with the latch for about 6 seconds.&#10;- Hay (Hank): &#39;Top bale knocked clean off the stack. Antler marks on it.&#39; Swing at the top bales, which sit at antler height.&#10;- Tank (Wes): &#39;Stock tank overflowed. The north pasture is now a swamp.&#39; Yank the windmill&#39;s pump lever and wait.&#10;- Ribbon (Wes): &#39;Duchess&#39;s blue ribbon is missing from the stable wall.&#39; Wes guards it. Let the chickens out so he chases them, then put the ribbon on.">
+          <bpmn:incoming>flow_37fpa64x</bpmn:incoming>
+          <bpmn:outgoing>flow_umiuv78z</bpmn:outgoing>
+        </bpmn:task>
+        <bpmn:sequenceFlow id="flow_37fpa64x" sourceRef="task_lvl03001" targetRef="task_jiqv6hy6" />
+        <bpmn:task id="task_7bv40dsk" name="Ranch: Final" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="&#39;Showed my prize horse to a buyer. Opened the stall. Moose. Wearing the ribbon.&#39;&#10;A Buyer walks up the lane and Wes leads him to the stable. Get into the stall through the stable&#39;s back door, wearing the ribbon, before Wes opens the front.&#10;If the stall is empty, Wes shuts it and tries again, so the player can&#39;t miss it for good: &#39;It&#39;s an empty stall, Wes.&#39;&#10;Ends with the Buyer: &#39;That... is a moose.&#39; Then Wes: &#39;...Duchess?&#39;">
+          <bpmn:incoming>flow_umiuv78z</bpmn:incoming>
+        </bpmn:task>
+        <bpmn:sequenceFlow id="flow_umiuv78z" sourceRef="task_jiqv6hy6" targetRef="task_7bv40dsk" />
+      </bpmn:subProcess>
+      <bpmn:sequenceFlow id="flow_8eyjbj54" sourceRef="task_xiimcnra" targetRef="task_j302gr0g" />
+      <bpmn:subProcess id="task_z173t1gr" name="River Park">
+        <bpmn:incoming>flow_42itrubj</bpmn:incoming>
+        <bpmn:outgoing>flow_dg6wsun6</bpmn:outgoing>
+        <bpmn:task id="task_lvl04001" name="Level 4: River Park" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="&#39;Down by the old bridge.&#39;&#10;Place: a river flowing east past a grassy park. On the bank: a gazebo, a barbecue, a picnic blanket, and River Rentals with its canoes and dock. The old bridge crosses upstream, with a deep pool beyond it.&#10;People: Lou in the shallows, Gary, Ray and Pam.&#10;The river is the new idea: wading slows the moose, and anything loose drifts downstream.&#10;Lou breaks the usual rule. He can&#39;t be scared, only asked for help.&#10;Trophy: the legendary trout.">
+          <bpmn:outgoing>flow_3u6bthix</bpmn:outgoing>
+        </bpmn:task>
+        <bpmn:task id="task_bn4oe9tb" name="River: Complaints" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="- Hat (Lou): &#39;My lucky fishing hat. Forty years of luck, walked off on a moose.&#39; Lou takes his hat off the stump when the moose comes near. Send a canoe down the river; Lou goes to help Gary, and the hat is unguarded.&#10;- Canoe (Gary): &#39;Somebody capsized a rental canoe. On dry land. How?&#39; Knock over a canoe.&#10;- Hot dog (Ray): &#39;A moose took a hot dog right off my fork. I had ketchup ready.&#39; Bellow so Ray drops it, then grab it.&#10;- Blanket (Pam): &#39;Our picnic blanket is floating to Nebraska.&#39; Drag the blanket into the river and let go.&#10;- Echo (Mayor Bev): &#39;Something under the old bridge sounded like the end of the world. Twice.&#39; Bellow under the bridge.&#10;- Tangle (Lou): &#39;My line is wrapped three times around the gazebo. Felt like a record catch.&#39; Grab the end of Lou&#39;s line and walk one full loop around the gazebo. Going too far away makes it slip.">
+          <bpmn:incoming>flow_3u6bthix</bpmn:incoming>
+          <bpmn:outgoing>flow_ujhstogy</bpmn:outgoing>
+        </bpmn:task>
+        <bpmn:sequenceFlow id="flow_3u6bthix" sourceRef="task_lvl04001" targetRef="task_bn4oe9tb" />
+        <bpmn:task id="task_8nw21fa6" name="River: Final" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="&#39;Forty years I&#39;ve been after that trout. A MOOSE paraded it right past me.&#39;&#10;The legendary trout is a big shadow circling in the deep pool, visible from the start. Wade in, hold C over it for about 2 seconds to catch it, then carry it past Lou.&#10;Ends with Lou: &#39;THE LEGEND! In a... MOOSE?!&#39; Then: &#39;Forty years...&#39;">
+          <bpmn:incoming>flow_ujhstogy</bpmn:incoming>
+        </bpmn:task>
+        <bpmn:sequenceFlow id="flow_ujhstogy" sourceRef="task_bn4oe9tb" targetRef="task_8nw21fa6" />
+      </bpmn:subProcess>
+      <bpmn:sequenceFlow id="flow_42itrubj" sourceRef="task_j302gr0g" targetRef="task_z173t1gr" />
+      <bpmn:subProcess id="task_j8zirbhr" name="Saddle Creek Days">
+        <bpmn:incoming>flow_dg6wsun6</bpmn:incoming>
+        <bpmn:task id="task_lvl05001" name="Level 5: Saddle Creek Days" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Finale. &#39;The annual rodeo and parade.&#39; Mayor Bev opens the 87th Saddle Creek Days.&#10;Place: Main Street closed for the parade, with bunting, floats and painted start and finish lines. Along the south side: the bandstand and podium, the pie contest tent, and a rodeo arena with a calf pen. Rosa has a hat stand by the shops.&#10;People: Bev, Dale, Marge, Hank, Rosa, Wes, Buckles, the pie judges, the Tourist Family and a crowd.&#10;Everyone remembers the moose, says so when it first comes near, and is more on guard.&#10;The distractions chain: the calves pull Marge away from her pie, and the winning pie pulls Bev and Dale away from the sash.&#10;Trophy: the Grand Marshal sash.">
+          <bpmn:outgoing>flow_jxk72qs9</bpmn:outgoing>
+        </bpmn:task>
+        <bpmn:task id="task_lbhd1g15" name="Festival: Complaints" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="- Calves (Wes): &#39;Somebody opened the calf pen in the middle of the rodeo. The calves are in the pie tent.&#39; Lift the latch while Wes is helping Buckles in the arena.&#10;- Pie (Marge): &#39;My huckleberry pie won first prize. I did not enter it. A MOOSE entered it.&#39; While Marge deals with the calves, take her pie and drop it on the judges&#39; table.&#10;- Sash (Mayor Bev): &#39;The Grand Marshal sash is missing from the bandstand. Again: we have no Grand Marshal.&#39; The winning pie calls Bev and Dale to the tent. Put on the sash.&#10;- Speech (Mayor Bev): &#39;My welcome speech was drowned out by a bellow. It was a very good speech.&#39; Bellow near the podium while she is speaking.&#10;- Barrel (Buckles): &#39;Somebody knocked over my barrel. I am a professional. That barrel is my career.&#39; Easiest while he is rounding up calves.&#10;- Float (Hank): &#39;There is a moose on the hardware float. It is not part of the display.&#39; Climb onto a float. Messing up Hank&#39;s display keeps him busy.">
+          <bpmn:incoming>flow_jxk72qs9</bpmn:incoming>
+          <bpmn:outgoing>flow_k8cwa4op</bpmn:outgoing>
+        </bpmn:task>
+        <bpmn:sequenceFlow id="flow_jxk72qs9" sourceRef="task_lvl05001" targetRef="task_lbhd1g15" />
+        <bpmn:task id="task_4ujshzow" name="Festival: Final" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="&#39;Our Grand Marshal this year was a moose. The whole town followed it. Nobody can explain why.&#39;&#10;Wear the sash and a cowboy hat (Rosa has one at her stand, and still startles easily), then go to the parade start at the east end.&#10;Lead the parade west to the bandstand. The town falls in behind, the floats roll, and the music becomes a marching band.&#10;Ends with confetti and Bev: &#39;Saddle Creek, I give you... your GRAND MARSHAL!&#39; Then Dale: &#39;Somebody write that moose a ticket.&#39;">
+          <bpmn:incoming>flow_k8cwa4op</bpmn:incoming>
+        </bpmn:task>
+        <bpmn:sequenceFlow id="flow_k8cwa4op" sourceRef="task_lbhd1g15" targetRef="task_4ujshzow" />
+      </bpmn:subProcess>
+      <bpmn:sequenceFlow id="flow_dg6wsun6" sourceRef="task_z173t1gr" targetRef="task_j8zirbhr" />
+    </bpmn:subProcess>
+    <bpmn:sequenceFlow id="flow_57ssjaco" sourceRef="task_i7h5wr7w" targetRef="task_n61w0nbu" />
+    <bpmn:subProcess id="task_zsxcr6j6" name="7. After the Story" dai:notes="Planned. Not built yet.">
+      <bpmn:incoming>flow_g8m85z3c</bpmn:incoming>
+      <bpmn:task id="task_stash001" name="Moose Stash" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Status: planned, not built yet.&#10;The moose&#39;s hideout in the woods and the hub between levels. Every trophy is displayed here:&#10;- The Woods: the trail mix&#10;- Main Street: a pie tin and the cowboy hat&#10;- Motel: the Room 7 key and the flamingo float&#10;- Ranch: the blue ribbon&#10;- River: the legendary trout&#10;- Festival: the Grand Marshal sash&#10;Walking up to a trophy lets the player replay its level, so the Stash is also the level select.">
+        <bpmn:outgoing>flow_onie4zip</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="task_mtbqayvc" name="Night Levels" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Status: planned, not built yet.&#10;Finishing the story unlocks a night version of each level: the same places by moonlight and lamplight.&#10;People are sleepier and slower, and some have gone home.&#10;Each night level has its own bonus complaints.">
+        <bpmn:incoming>flow_onie4zip</bpmn:incoming>
+      </bpmn:task>
+      <bpmn:sequenceFlow id="flow_onie4zip" sourceRef="task_stash001" targetRef="task_mtbqayvc" />
+    </bpmn:subProcess>
+    <bpmn:sequenceFlow id="flow_g8m85z3c" sourceRef="task_n61w0nbu" targetRef="task_zsxcr6j6" />
+    <bpmn:subProcess id="task_zzqdvomr" name="8. Look and Sound" dai:notes="Applies to every level.">
+      <bpmn:task id="task_xfol14t2" name="Low Polygon" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="The entire world is made of low polygon WebGL models. The polygon edges are visible between polygon colors.&#10;- One flat color per face. No textures except painted sign text, and no smooth shading.&#10;- Simple shapes (boxes, cones, cylinders, rough spheres) with corners nudged slightly so facets catch the light.&#10;- Models are built in code, not imported.&#10;- Two flat surfaces of different colors never share a plane, so nothing flickers." dai:scope="global" dai:rulePriority="critical" dai:enforcement="hard" />
+      <bpmn:task id="task_art00001" name="Art Direction" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="A warm, sunny storybook Wyoming.&#10;- A small shared palette (see Palette). New colors are mixes of the core ones.&#10;- Low, warm sun with soft shadows, a pale blue sky and light distance fog.&#10;- Distant jagged mountains are flat low-poly silhouettes.&#10;- People are simple faceted figures with minimal faces, told apart by hats, aprons, beards and colors.&#10;- Things that matter to a puzzle stand out from their surroundings by color or position.&#10;- Signs are readable and fit their boards.&#10;- The interface looks like the town: paper notes, wooden boards, rubber stamps and a serif typeface." dai:scope="global" dai:rulePriority="high" dai:enforcement="hard" />
+      <bpmn:task id="task_audio001" name="Audio" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="All sound is made in the browser by code. There are no audio files.&#10;Music: a western loop in G of sparse guitar and upright bass.&#10;- It reacts to the moose. The more people nearby are upset, the faster and fuller it gets, adding brushed snare and then harmonica.&#10;- It calms down again when they do.&#10;- The parade has its own marching-band version.&#10;Sounds: hooves (different on wood and dirt), the bellow, bells, horns, coins, splashes, ice, squeaky gates, clucks, neighs, camera shutters and the FILED stamp.&#10;Voices: people mumble a few notes at their own pitch with each speech bubble.&#10;Sound starts with the player&#39;s first key press. Music and sound can be switched off separately in the pause menu." dai:scope="global" dai:rulePriority="medium" dai:enforcement="hard" />
+      <bpmn:task id="task_szjs5dar" name="Palette" dai:type="dai.types.ai.context" dai:stepType="context" dai:scope="global" dai:content="Core:&#10;- Sage #9AAB7F&#10;- Dark pine #2F4A35&#10;- Rust red #A4452C&#10;- Mustard #D9A33A&#10;- Weathered wood #7A5A3C&#10;- Wyoming sky #9CCBE8&#10;- Snow #F3F1EA&#10;Ground: grass #8FA76A, dirt #B69469, road #5E5A55, water #5FB3C9&#10;Moose: body #4B3425, dark #3A281C, legs #8A7660, antlers #DCCBA3&#10;Huckleberry: #4B3F8F, used almost nowhere else so pies and berries stand out." />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="task_h0qu2gxq" name="9. Technology and Quality" dai:notes="How the game is built and what it must live up to.">
+      <bpmn:task id="task_tech0001" name="Tech Stack" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="- Three.js (WebGL) with TypeScript and Vite. Three.js is the only runtime dependency.&#10;- Flat-shaded Lambert materials on non-indexed geometry, so facet edges show.&#10;- Physics is a small custom solver: boxes, circles, gravity, friction and tipping. That is all the game needs, and it avoids a large physics library.&#10;- Models, sounds and music are generated in code, so there are no asset files to load.&#10;- People are simple state machines that find their way between waypoints placed in each level.&#10;- Each level is one file with a shared interface: build, update, complaints, and optional save and restore.&#10;- The game is a static site on Cloudflare, with no server code." />
+      <bpmn:task id="task_t16oea0o" name="Quality Bar" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="- 60 frames per second in a current desktop browser.&#10;- No console errors or warnings.&#10;- Every level can be finished from start to end, in any order of complaints, and after a reload at any point.&#10;- No person, animal or object gets stuck where the player needs it.&#10;- The moose always does what the held direction suggests, whatever the camera is doing.&#10;- Every sign, prompt and hint is readable at normal window sizes." dai:scope="global" dai:rulePriority="high" dai:enforcement="hard" />
+      <bpmn:task id="task_tdqt9zvn" name="Accessibility" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="Built:&#10;- Playable with the keyboard alone, with no mouse needed, or with a gamepad&#10;- No time pressure and no failure&#10;- Important sounds also show on screen, as speech bubbles, stamps or movement&#10;- Separate switches for music and sound&#10;Planned:&#10;- Remappable keys&#10;- A reduced-motion option for camera shake, flashes and the title camera" dai:scope="global" dai:rulePriority="medium" dai:enforcement="soft" />
+      <bpmn:task id="task_jpp1pet1" name="Developer Tools" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Not part of the shipped game&#39;s design, but every level relies on them.&#10;- ?level= opens a level directly (woods, main, gas, ranch, river, days) without touching saved progress.&#10;- The model viewer (npm run viewer) shows every model with its name, size and colors, from any side." />
+    </bpmn:subProcess>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1">
       <bpmndi:BPMNShape id="task_zgxukumu_di" bpmnElement="task_zgxukumu">
-        <dc:Bounds x="-91" y="-82" width="100" height="80" />
+        <dc:Bounds x="60" y="104" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_xfol14t2_di" bpmnElement="task_xfol14t2">
-        <dc:Bounds x="28" y="-82" width="100" height="80" />
+        <dc:Bounds x="60" y="1916" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_3sszj3oa_di" bpmnElement="task_3sszj3oa">
-        <dc:Bounds x="150" y="-80" width="100" height="80" />
+        <dc:Bounds x="200" y="104" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_moose001_di" bpmnElement="task_moose001">
-        <dc:Bounds x="270" y="-82" width="100" height="80" />
+        <dc:Bounds x="60" y="348" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_tone0001_di" bpmnElement="task_tone0001">
-        <dc:Bounds x="390" y="-82" width="100" height="80" />
+        <dc:Bounds x="340" y="104" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_cast0001_di" bpmnElement="task_cast0001">
-        <dc:Bounds x="510" y="-82" width="100" height="80" />
+        <dc:Bounds x="200" y="348" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_ctrl0001_di" bpmnElement="task_ctrl0001">
-        <dc:Bounds x="-91" y="30" width="100" height="80" />
+        <dc:Bounds x="60" y="592" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_humai001_di" bpmnElement="task_humai001">
-        <dc:Bounds x="29" y="30" width="100" height="80" />
+        <dc:Bounds x="60" y="836" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_puzz0001_di" bpmnElement="task_puzz0001">
-        <dc:Bounds x="149" y="30" width="100" height="80" />
+        <dc:Bounds x="340" y="836" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_board001_di" bpmnElement="task_board001">
-        <dc:Bounds x="269" y="30" width="100" height="80" />
+        <dc:Bounds x="60" y="1080" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_lvlst001_di" bpmnElement="task_lvlst001">
-        <dc:Bounds x="389" y="30" width="100" height="80" />
+        <dc:Bounds x="200" y="1080" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_objs0001_di" bpmnElement="task_objs0001">
-        <dc:Bounds x="509" y="30" width="100" height="80" />
+        <dc:Bounds x="200" y="836" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_cam00001_di" bpmnElement="task_cam00001">
-        <dc:Bounds x="-91" y="140" width="100" height="80" />
+        <dc:Bounds x="200" y="592" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_art00001_di" bpmnElement="task_art00001">
-        <dc:Bounds x="29" y="140" width="100" height="80" />
+        <dc:Bounds x="60" y="2036" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_audio001_di" bpmnElement="task_audio001">
-        <dc:Bounds x="149" y="140" width="100" height="80" />
+        <dc:Bounds x="200" y="2036" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_tech0001_di" bpmnElement="task_tech0001">
-        <dc:Bounds x="269" y="140" width="100" height="80" />
+        <dc:Bounds x="60" y="2280" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_lvl00001_di" bpmnElement="task_lvl00001">
-        <dc:Bounds x="-91" y="250" width="100" height="80" />
+        <dc:Bounds x="100" y="1388" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_lvl01001_di" bpmnElement="task_lvl01001">
-        <dc:Bounds x="29" y="250" width="100" height="80" />
+        <dc:Bounds x="600" y="1388" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_lvl02001_di" bpmnElement="task_lvl02001">
-        <dc:Bounds x="149" y="250" width="100" height="80" />
+        <dc:Bounds x="1100" y="1388" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_lvl03001_di" bpmnElement="task_lvl03001">
-        <dc:Bounds x="269" y="250" width="100" height="80" />
+        <dc:Bounds x="1600" y="1388" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_lvl04001_di" bpmnElement="task_lvl04001">
-        <dc:Bounds x="389" y="250" width="100" height="80" />
+        <dc:Bounds x="2100" y="1388" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_lvl05001_di" bpmnElement="task_lvl05001">
-        <dc:Bounds x="509" y="250" width="100" height="80" />
+        <dc:Bounds x="2600" y="1388" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="task_stash001_di" bpmnElement="task_stash001">
-        <dc:Bounds x="629" y="250" width="100" height="80" />
+        <dc:Bounds x="60" y="1672" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_f6o5n1w2_di" bpmnElement="task_f6o5n1w2" isExpanded="true">
+        <dc:Bounds x="20" y="40" width="600" height="184" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_fh5lao26_di" bpmnElement="task_fh5lao26" isExpanded="true">
+        <dc:Bounds x="20" y="284" width="740" height="184" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_7xv3g64c_di" bpmnElement="flow_7xv3g64c">
+        <di:waypoint x="180" y="224" />
+        <di:waypoint x="180" y="284" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_cwkot00z_di" bpmnElement="task_cwkot00z" isExpanded="true">
+        <dc:Bounds x="20" y="528" width="460" height="184" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_3wjz4uwx_di" bpmnElement="flow_3wjz4uwx">
+        <di:waypoint x="180" y="468" />
+        <di:waypoint x="180" y="528" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_cwi3c3gl_di" bpmnElement="task_cwi3c3gl" isExpanded="true">
+        <dc:Bounds x="20" y="772" width="880" height="184" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_j4grhwqj_di" bpmnElement="flow_j4grhwqj">
+        <di:waypoint x="180" y="712" />
+        <di:waypoint x="180" y="772" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_i7h5wr7w_di" bpmnElement="task_i7h5wr7w" isExpanded="true">
+        <dc:Bounds x="20" y="1016" width="740" height="184" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_8ooq66ag_di" bpmnElement="flow_8ooq66ag">
+        <di:waypoint x="180" y="956" />
+        <di:waypoint x="180" y="1016" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_n61w0nbu_di" bpmnElement="task_n61w0nbu" isExpanded="true">
+        <dc:Bounds x="20" y="1260" width="3040" height="288" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_57ssjaco_di" bpmnElement="flow_57ssjaco">
+        <di:waypoint x="180" y="1200" />
+        <di:waypoint x="180" y="1260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_zsxcr6j6_di" bpmnElement="task_zsxcr6j6" isExpanded="true">
+        <dc:Bounds x="20" y="1608" width="320" height="184" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_g8m85z3c_di" bpmnElement="flow_g8m85z3c">
+        <di:waypoint x="180" y="1548" />
+        <di:waypoint x="180" y="1608" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_zzqdvomr_di" bpmnElement="task_zzqdvomr" isExpanded="true">
+        <dc:Bounds x="20" y="1852" width="460" height="304" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_h0qu2gxq_di" bpmnElement="task_h0qu2gxq" isExpanded="true">
+        <dc:Bounds x="20" y="2216" width="600" height="184" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_3tur5pwx_di" bpmnElement="task_3tur5pwx">
+        <dc:Bounds x="480" y="104" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_n25mdxgy_di" bpmnElement="task_n25mdxgy">
+        <dc:Bounds x="340" y="348" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_sq3i6cyt_di" bpmnElement="task_sq3i6cyt">
+        <dc:Bounds x="480" y="348" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_izcfk27i_di" bpmnElement="task_izcfk27i">
+        <dc:Bounds x="620" y="348" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_rh7vh081_di" bpmnElement="task_rh7vh081">
+        <dc:Bounds x="340" y="592" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_xmfz4e67_di" bpmnElement="task_xmfz4e67">
+        <dc:Bounds x="480" y="836" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_nbmoe05l_di" bpmnElement="task_nbmoe05l">
+        <dc:Bounds x="620" y="836" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_qrdpq1qn_di" bpmnElement="task_qrdpq1qn">
+        <dc:Bounds x="760" y="836" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_p5cwy5v0_di" bpmnElement="task_p5cwy5v0">
+        <dc:Bounds x="340" y="1080" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_k07b9tg9_di" bpmnElement="task_k07b9tg9">
+        <dc:Bounds x="480" y="1080" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_6cfgvmcx_di" bpmnElement="task_6cfgvmcx">
+        <dc:Bounds x="620" y="1080" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_u9bq9p67_di" bpmnElement="task_u9bq9p67" isExpanded="true">
+        <dc:Bounds x="60" y="1324" width="460" height="184" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_sfgbmik1_di" bpmnElement="task_sfgbmik1" isExpanded="true">
+        <dc:Bounds x="560" y="1324" width="460" height="184" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_2tcw5wem_di" bpmnElement="flow_2tcw5wem">
+        <di:waypoint x="520" y="1416" />
+        <di:waypoint x="560" y="1416" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_xiimcnra_di" bpmnElement="task_xiimcnra" isExpanded="true">
+        <dc:Bounds x="1060" y="1324" width="460" height="184" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_pfdbjxn1_di" bpmnElement="flow_pfdbjxn1">
+        <di:waypoint x="1020" y="1416" />
+        <di:waypoint x="1060" y="1416" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_j302gr0g_di" bpmnElement="task_j302gr0g" isExpanded="true">
+        <dc:Bounds x="1560" y="1324" width="460" height="184" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_8eyjbj54_di" bpmnElement="flow_8eyjbj54">
+        <di:waypoint x="1520" y="1416" />
+        <di:waypoint x="1560" y="1416" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_z173t1gr_di" bpmnElement="task_z173t1gr" isExpanded="true">
+        <dc:Bounds x="2060" y="1324" width="460" height="184" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_42itrubj_di" bpmnElement="flow_42itrubj">
+        <di:waypoint x="2020" y="1416" />
+        <di:waypoint x="2060" y="1416" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_j8zirbhr_di" bpmnElement="task_j8zirbhr" isExpanded="true">
+        <dc:Bounds x="2560" y="1324" width="460" height="184" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_dg6wsun6_di" bpmnElement="flow_dg6wsun6">
+        <di:waypoint x="2520" y="1416" />
+        <di:waypoint x="2560" y="1416" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_u594mm3x_di" bpmnElement="task_u594mm3x">
+        <dc:Bounds x="240" y="1388" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_od3y5a2e_di" bpmnElement="flow_od3y5a2e">
+        <di:waypoint x="200" y="1428" />
+        <di:waypoint x="240" y="1428" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_asjnx5sm_di" bpmnElement="task_asjnx5sm">
+        <dc:Bounds x="380" y="1388" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_v5ur8k4g_di" bpmnElement="flow_v5ur8k4g">
+        <di:waypoint x="340" y="1428" />
+        <di:waypoint x="380" y="1428" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_ycldlgfy_di" bpmnElement="task_ycldlgfy">
+        <dc:Bounds x="740" y="1388" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_5x5fvev7_di" bpmnElement="flow_5x5fvev7">
+        <di:waypoint x="700" y="1428" />
+        <di:waypoint x="740" y="1428" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_uvqhmvwd_di" bpmnElement="task_uvqhmvwd">
+        <dc:Bounds x="880" y="1388" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_c04p61pe_di" bpmnElement="flow_c04p61pe">
+        <di:waypoint x="840" y="1428" />
+        <di:waypoint x="880" y="1428" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_ib3jwftm_di" bpmnElement="task_ib3jwftm">
+        <dc:Bounds x="1240" y="1388" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_hlnhb4d6_di" bpmnElement="flow_hlnhb4d6">
+        <di:waypoint x="1200" y="1428" />
+        <di:waypoint x="1240" y="1428" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_jvo8k35o_di" bpmnElement="task_jvo8k35o">
+        <dc:Bounds x="1380" y="1388" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_ef8ls1j2_di" bpmnElement="flow_ef8ls1j2">
+        <di:waypoint x="1340" y="1428" />
+        <di:waypoint x="1380" y="1428" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_jiqv6hy6_di" bpmnElement="task_jiqv6hy6">
+        <dc:Bounds x="1740" y="1388" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_37fpa64x_di" bpmnElement="flow_37fpa64x">
+        <di:waypoint x="1700" y="1428" />
+        <di:waypoint x="1740" y="1428" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_7bv40dsk_di" bpmnElement="task_7bv40dsk">
+        <dc:Bounds x="1880" y="1388" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_umiuv78z_di" bpmnElement="flow_umiuv78z">
+        <di:waypoint x="1840" y="1428" />
+        <di:waypoint x="1880" y="1428" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_bn4oe9tb_di" bpmnElement="task_bn4oe9tb">
+        <dc:Bounds x="2240" y="1388" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_3u6bthix_di" bpmnElement="flow_3u6bthix">
+        <di:waypoint x="2200" y="1428" />
+        <di:waypoint x="2240" y="1428" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_8nw21fa6_di" bpmnElement="task_8nw21fa6">
+        <dc:Bounds x="2380" y="1388" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_ujhstogy_di" bpmnElement="flow_ujhstogy">
+        <di:waypoint x="2340" y="1428" />
+        <di:waypoint x="2380" y="1428" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_lbhd1g15_di" bpmnElement="task_lbhd1g15">
+        <dc:Bounds x="2740" y="1388" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_jxk72qs9_di" bpmnElement="flow_jxk72qs9">
+        <di:waypoint x="2700" y="1428" />
+        <di:waypoint x="2740" y="1428" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_4ujshzow_di" bpmnElement="task_4ujshzow">
+        <dc:Bounds x="2880" y="1388" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_k8cwa4op_di" bpmnElement="flow_k8cwa4op">
+        <di:waypoint x="2840" y="1428" />
+        <di:waypoint x="2880" y="1428" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_mtbqayvc_di" bpmnElement="task_mtbqayvc">
+        <dc:Bounds x="200" y="1672" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_onie4zip_di" bpmnElement="flow_onie4zip">
+        <di:waypoint x="160" y="1712" />
+        <di:waypoint x="200" y="1712" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_szjs5dar_di" bpmnElement="task_szjs5dar">
+        <dc:Bounds x="340" y="2036" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_t16oea0o_di" bpmnElement="task_t16oea0o">
+        <dc:Bounds x="200" y="2280" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_tdqt9zvn_di" bpmnElement="task_tdqt9zvn">
+        <dc:Bounds x="340" y="2280" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_jpp1pet1_di" bpmnElement="task_jpp1pet1">
+        <dc:Bounds x="480" y="2280" width="100" height="80" />
       </bpmndi:BPMNShape>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
