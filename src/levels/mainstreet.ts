@@ -52,8 +52,8 @@ export function makeMainStreet(): Level {
     trophy: 'A huckleberry pie and a cowboy hat',
     spawn: [-44, 0, Math.PI / 2],
     camera: {
-      distance: 15, pitch: 0.86,
-      distanceAt: (p) => (inZone(HARDWARE_IN, p) ? 9.5 : undefined),
+      distance: 10, pitch: 0.7,
+      distanceAt: (p) => (inZone(HARDWARE_IN, p) ? 8 : undefined),
     },
     complaints: [
       { id: 'hardware', text: 'There was a MOOSE in my hardware store. Inside. Near the paint.', author: "Hank, Hank's Hardware" },

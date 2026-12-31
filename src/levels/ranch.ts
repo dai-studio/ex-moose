@@ -153,8 +153,8 @@ export function makeRanch(): Level {
     trophy: "Duchess's blue ribbon",
     spawn: [-44, 0, Math.PI / 2],
     camera: {
-      distance: 16, pitch: 0.86,
-      distanceAt: (p) => (inZone(STALL, p) ? 10 : undefined),
+      distance: 10.5, pitch: 0.7,
+      distanceAt: (p) => (inZone(STALL, p) ? 8 : undefined),
     },
     complaints: [
       { id: 'oats', text: 'Something ate Duchess\'s oats. Duchess is a horse. The something was not.', author: 'Wes, Bar-W Ranch' },

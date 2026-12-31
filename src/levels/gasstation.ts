@@ -53,8 +53,8 @@ export function makeGasStation(): Level {
     trophy: 'The Room 7 key and a flamingo pool float',
     spawn: [-44, 0, Math.PI / 2],
     camera: {
-      distance: 15, pitch: 0.86,
-      distanceAt: (p) => (inZone(ROOM7, p) ? 9 : undefined),
+      distance: 10, pitch: 0.7,
+      distanceAt: (p) => (inZone(ROOM7, p) ? 8 : undefined),
     },
     complaints: [
       { id: 'photo', text: 'We drove 900 miles for a wildlife photo. We got a moose in a flamingo float.', author: 'The Tourist Family' },
