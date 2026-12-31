@@ -167,13 +167,13 @@ export class Game {
       <h1>Re: The Moose</h1>
       <div class="tag">A moose. Saddle Creek, Wyoming. Mischief, never malice.</div>
       <div class="keys">
-        <b>WASD</b><span>Walk (camera-relative)</span>
+        <b>WASD / arrows</b><span>Walk (camera-relative)</span>
         <b>Shift</b><span>Trot: loud, scary, hard to stop</span>
         <b>E</b><span>Grab / drag / let go</span>
         <b>Space</b><span>Antler swing</span>
         <b>Q</b><span>Bellow</span>
         <b>C</b><span>Lower head: graze, sneak, duck</span>
-        <b>Drag mouse / ← →</b><span>Orbit camera</span>
+        <b>Drag mouse / Z X</b><span>Orbit camera</span>
         <b>Tab</b><span>Show / hide the complaint board</span>
       </div>
       <p>Gamepad works too.</p>

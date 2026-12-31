@@ -171,7 +171,7 @@ export class Hud {
       'div',
       'controls',
       parent,
-      `<b>WASD</b> walk · <b>Shift</b> trot · <b>E</b> grab · <b>Space</b> antler swing · <b>Q</b> bellow · <b>C</b> lower head · <b>Drag / ← →</b> camera · <b>Esc</b> pause`,
+      `<b>WASD / arrows</b> walk · <b>Shift</b> trot · <b>E</b> grab · <b>Space</b> antler swing · <b>Q</b> bellow · <b>C</b> lower head · <b>Drag / Z X</b> camera · <b>Esc</b> pause`,
     );
     this.card = el('div', 'card hidden', parent);
     this.flashEl = el('div', 'camflash', parent);
