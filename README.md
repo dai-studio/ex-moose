@@ -98,3 +98,5 @@ All six levels are playable. Still to come:
 ## License
 
 [BSD 2-Clause](LICENSE) © 2026 DAI Studio
+
+The built game includes Three.js, which is under the MIT license. Its notice ships with the game in [`third-party-licenses.txt`](public/third-party-licenses.txt).
